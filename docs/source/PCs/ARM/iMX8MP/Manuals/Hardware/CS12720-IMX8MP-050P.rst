@@ -148,6 +148,8 @@
 
 .. include:: Resources/mechanical
 
+.. include:: /PCs/Shared/Hardware/cutout/050
+
 .. rst-class:: text-center
 
    |dimension_img|
