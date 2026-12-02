@@ -1023,6 +1023,14 @@
   "type": "hmi display",
   "revision": ""
  },
+ "PCs/ESP32/P4/Manuals/Hardware/CS12720-ESP32P4-050P": {
+  "html": "PCs/ESP32/P4/Manuals/Hardware/CS12720-ESP32P4-050P.html",
+  "pdf": "PCs/ESP32/P4/Manuals/Hardware/PPC-ESP32P4-050.pdf",
+  "title": "PPC-ESP32P4-050",
+  "subtitle": "PN: CS12720-ESP32P4-050P",
+  "type": "hmi display",
+  "revision": ""
+ },
  "PCs/ESP32/P4/Manuals/Hardware/CS12800-ESP32P4-101A": {
   "html": "PCs/ESP32/P4/Manuals/Hardware/CS12800-ESP32P4-101A.html",
   "pdf": "PCs/ESP32/P4/Manuals/Hardware/AIO-ESP32P4-101.pdf",

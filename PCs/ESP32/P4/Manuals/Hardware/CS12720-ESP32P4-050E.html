@@ -50,7 +50,7 @@
     <link rel="icon" href="../../../../../_static/favicon.webp"/>
     <link rel="index" title="Index" href="../../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../../search.html" />
-    <link rel="next" title="EPC-ESP32P4-070" href="CS10600-ESP32P4-070E.html" />
+    <link rel="next" title="PPC-ESP32P4-050" href="CS12720-ESP32P4-050P.html" />
     <link rel="prev" title="Industrial HMI Displays Powered by Espressif" href="../../../index.html" />
     
   
@@ -459,7 +459,7 @@
 <td><p>1 x MIPI-CSI (2-lane) interface for connecting a MIPI-CSI (2-lane) 15-pin 1.0mm camera such as a Raspberry Pi (OV5647) Camera V1.3 <strong>(optional, not mounted by default)</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>GPIO</strong></p></td>
-<td><p>N/A</p></td>
+<td><p>0 x GPIO <strong>(default)</strong>; up to 10 x 3.3V GPIO <strong>(optional, by configuring 2 x RS232, 2 x RS485 and 1 x CAN to 10 x 3.3V GPIO)</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>RS232</strong></p></td>
 <td><p>2 x RS232 <strong>(default)</strong>; up to 4 x RS232 <strong>(optional, by configuring RS485 to RS232)</strong></p></td>
@@ -667,6 +667,7 @@
 <li><p>Pin 1 is 5V by default, if you need 3.3V, you can <a class="reference external" href="https://chipsee.com/contact/"><strong>Contact us</strong></a> before shipping.</p></li>
 <li><p>RS485_3, RS485_4 automatically control input/output direction. They do not require software control.</p></li>
 <li><p>The 120 Ω termination resistor for the RS485 is <strong>not mounted</strong> by default.</p></li>
+<li><p>Each RS232, RS485, and CAN interface can be individually configured as 3.3V GPIOs (2 x 3.3V GPIOs per interface, up to 10 x 3.3V GPIOs in total).</p></li>
 <li><p>If you need a different configuration, you can <a class="reference external" href="https://chipsee.com/contact/"><strong>Contact us</strong></a> before shipping, we can make a customized version of these pins for you.</p></li>
 </ol>
 </div>
@@ -1008,12 +1009,12 @@
             </a>
           
           
-            <a href="CS10600-ESP32P4-070E.html" title="EPC-ESP32P4-070"
+            <a href="CS12720-ESP32P4-050P.html" title="PPC-ESP32P4-050"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> Next </span> EPC-ESP32P4-070 </span>
+                class="md-footer-nav__direction"> Next </span> PPC-ESP32P4-050 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -1031,7 +1032,7 @@
               
           </div>
             Last updated on
-              Nov 25, 2026.
+              Dec 02, 2026.
             <br/>
         </div>
       </div>

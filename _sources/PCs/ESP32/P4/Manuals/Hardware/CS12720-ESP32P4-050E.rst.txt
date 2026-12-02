@@ -105,15 +105,15 @@
 
 .. include:: Resources/HW_features
 
-.. include:: Resources/EPC-ESP32P4-050/table
+.. include:: Resources/EPC_PPC_050_Shared/table
 
 .. include:: Resources/opt_features
 
-.. include:: Resources/EPC-ESP32P4-050/power
+.. include:: Resources/EPC_PPC_050_Shared/power
 
 .. include:: Resources/connectivity
 
-.. include:: Resources/EPC-ESP32P4-050/rs232_485_can
+.. include:: Resources/EPC_PPC_050_Shared/rs232_485_can
 
 .. include:: Resources/EPC-ESP32P4-050/i2c
 
@@ -131,12 +131,12 @@
 
 .. include:: Resources/tf
 
-.. include:: Resources/EPC-ESP32P4-050/audio
+.. include:: Resources/EPC_PPC_050_Shared/audio
 
-.. include:: Resources/EPC-ESP32P4-050/boot_btn
+.. include:: Resources/EPC_PPC_050_Shared/boot_btn
 
 .. include:: Resources/EPC-ESP32P4-050/mounting
 
-.. include:: Resources/EPC-ESP32P4-050/mechanical
+.. include:: Resources/EPC_PPC_050_Shared/mechanical
 
 .. include:: /PCs/Shared/support
