@@ -138,6 +138,8 @@
 
 .. include:: Resources/mechanical
 
+.. include:: /PCs/Shared/Hardware/cutout/050
+
 Please refer to the technical drawing in the figure below for details related to the specific product measurements.
 
 .. figure:: /Media/Shared/Hardware/CS12720-050-TD.webp

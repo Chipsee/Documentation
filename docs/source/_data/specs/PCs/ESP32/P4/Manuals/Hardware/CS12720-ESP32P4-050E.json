@@ -91,7 +91,7 @@
     },
     {
       "name": "GPIO",
-      "value": "N/A"
+      "value": "0 x GPIO (default); up to 10 x 3.3V GPIO (optional, by configuring 2 x RS232, 2 x RS485 and 1 x CAN to 10 x 3.3V GPIO)"
     },
     {
       "name": "RS232",

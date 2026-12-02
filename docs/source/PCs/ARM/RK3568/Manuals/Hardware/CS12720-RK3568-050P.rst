@@ -161,6 +161,8 @@ Mechanical Specifications
 The outer mechanical dimensions of |productP| are |spec:Dimensions:P| (W x L x H). Please refer to the technical drawing in the figure below for details related to the specific
 product measurements.
 
+.. include:: /PCs/Shared/Hardware/cutout/050
+
 .. figure:: /Media/Shared/Hardware/CS12720-050-TD.webp
    :align: center
    :figclass: align-center

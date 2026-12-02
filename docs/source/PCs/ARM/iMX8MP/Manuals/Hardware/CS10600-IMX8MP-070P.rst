@@ -155,6 +155,8 @@
 
 .. include:: Resources/mechanical
 
+.. include:: /PCs/Shared/Hardware/cutout/070dual
+
 .. rst-class:: text-center
 
    |dimension_img|

@@ -77,6 +77,7 @@ The product provides the following serial and CAN interfaces through a 12-pin co
    #) Pin 1 is 5V by default, if you need 3.3V, you can |contact|_ before shipping.
    #) RS485_3, RS485_4 automatically control input/output direction. They do not require software control.
    #) The 120 Ω termination resistor for the RS485 is **not mounted** by default.
+   #) Each RS232, RS485, and CAN interface can be individually configured as 3.3V GPIOs (2 x 3.3V GPIOs per interface, up to 10 x 3.3V GPIOs in total).
    #) If you need a different configuration, you can |contact|_ before shipping, we can make a customized version of these pins for you.
 
 :pagebreak:`True`
