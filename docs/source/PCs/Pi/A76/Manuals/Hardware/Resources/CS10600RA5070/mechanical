@@ -5,6 +5,8 @@ Mechanical Specifications
 ----------
 For |productP|, the outer mechanical dimensions are |spec:Dimensions:P| (W x L x H).
 
+.. include:: /PCs/Shared/Hardware/cutout/070
+
 .. rst-class:: text-center
 
   |td_img_p|
