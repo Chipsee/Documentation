@@ -87,7 +87,7 @@
     },
     {
       "name": "GPIO",
-      "value": "8 channels isolated I/O, 4 x input and 4 x output. 4 x direct ESP32-P4 GPIO (non-isolated, 3.3V)"
+      "value": "8 channels isolated I/O, 4 x input and 4 x output. 4 x direct ESP32-P4 GPIO (non-isolated, 3.3V) (default); up to 14 x 3.3V GPIO (optional, by configuring 2 x RS232, 2 x RS485 and 1 x CAN to 10 x 3.3V GPIO)"
     },
     {
       "name": "RS232",
