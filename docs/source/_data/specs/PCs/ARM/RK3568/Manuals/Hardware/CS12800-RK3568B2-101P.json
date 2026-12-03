@@ -119,7 +119,7 @@
     },
     {
       "name": "Working Temperature",
-      "value": "From 0°C to +50°C"
+      "value": "From -20°C to +70°C"
     },
     {
       "name": "OS",
