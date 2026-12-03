@@ -1,30 +1,22 @@
-FAN Connectors
-==============
+Fan
+===
 
-|Product| supports 4 pin fan header as shown in the figure below.
+A 5V fan connector is located inside the enclosure.
 
-.. rst-class:: text-center
+- **Jetson Orin Nano**: Uses passive cooling (fanless).
+- **Jetson Orin NX**: Because power consumption can reach up to 60W, it uses an external cooling fan.
 
-   |fan_img|
+..
+   .. rst-class:: text-center
 
-   *FAN Connectors*
+      |fanless_img|
 
-It serves as an external fan interface for connecting an off board fan, supporting PWM speed control and tachometer speed monitoring.
-Check the below table to know the pin description.
+      *Without External Fan (Orin Nano)*
 
-.. table:: 4Pin Fan Connector Pinout
-    :widths: 8, 22, 45
+   .. rst-class:: text-center
 
-    +------+---------------------+----------------------------------------+
-    | Pin  | Net Name            | Description                            |
-    +======+=====================+========================================+
-    | 1    | GND                 | Power ground                           |
-    +------+---------------------+----------------------------------------+
-    | 2    | VDD_12V             | 12V fan power supply positive          |
-    +------+---------------------+----------------------------------------+
-    | 3    | TACH (FAN_TACH)     | Fan tachometer speed feedback signal   |
-    +------+---------------------+----------------------------------------+
-    | 4    | PWM (FAN_PWM)       | Fan speed PWM control signal           |
-    +------+---------------------+----------------------------------------+
-   
+      |fan_img|
+
+      *With External Fan (Orin NX)*
+
 :pagebreak:`True`

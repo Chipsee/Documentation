@@ -18,8 +18,7 @@ The PPC-JETORIN series |product| is a rugged, high-quality NEMA 4X/IP65-complian
 Equipped with a broad range of connectivity options, it satisfies demanding application requirements
 in harsh industrial and outdoor environments.
 
-A specially designed magnesium-aluminum alloy housing with fins for increased heat dissipation serves as a passive cooler, eliminating the need for built-in fans. 
-The fan-less design reduces noise, as well as the maintenance costs and efforts, increasing reliability at the same time.
+A specially designed magnesium-aluminum alloy housing with fins enhances heat dissipation. For **Jetson Orin Nano** modules, the housing serves as a passive cooler for a quiet, low-maintenance fanless design. For **Jetson Orin NX** modules, an external cooling fan is added to support higher power loads up to 60W.
 
 .. caution::
 

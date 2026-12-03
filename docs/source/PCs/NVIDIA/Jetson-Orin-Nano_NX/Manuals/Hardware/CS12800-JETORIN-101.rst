@@ -68,9 +68,13 @@
                  :align: middle
                  :width: 200
 
-.. |fan_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-FAN.png
+.. |fanless_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-NoFan.jpg
                  :align: middle
-                 :width: 200
+                 :width: 480
+
+.. |fan_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-Fan.jpg
+                 :align: middle
+                 :width: 480
 
 .. _PPC-JETORIN-101:
 
@@ -94,7 +98,7 @@
 
 .. include:: Resources/power
 
-.. include:: Resources/cap_screen
+.. include:: Resources/CS12800-JETORIN-101/cap_screen
 
 .. include:: Resources/connectivity
 
@@ -107,6 +111,8 @@
 .. include:: Resources/WiFi_BT
 
 .. include:: Resources/4G_com
+
+.. include:: Resources/gps
 
 .. include:: Resources/audio
 
