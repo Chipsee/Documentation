@@ -62,6 +62,10 @@
       "value": "Optional, module available from the Chipsee store"
     },
     {
+      "name": "GPS/GNSS",
+      "value": "Optional, not mounted by default"
+    },
+    {
       "name": "WiFi/BT",
       "value": "Optional, module available from the Chipsee store"
     },
