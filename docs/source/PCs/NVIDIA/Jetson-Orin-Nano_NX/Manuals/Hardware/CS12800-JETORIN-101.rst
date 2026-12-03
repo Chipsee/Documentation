@@ -60,6 +60,18 @@
                  :align: middle
                  :width: 200
 
+.. |usb_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-USB.png
+                 :align: middle
+                 :width: 200
+
+.. |audio_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-AUDIO.png
+                 :align: middle
+                 :width: 200
+
+.. |fan_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-FAN.png
+                 :align: middle
+                 :width: 200
+
 .. _PPC-JETORIN-101:
 
 |product|
