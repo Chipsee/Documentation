@@ -7,7 +7,10 @@
 
 .. |Product| replace:: The |product| fully rugged laptop
 
-.. _product_link: https://chipsee.com/product/ppc-156-b1x/
+..
+  .. _product_link: https://chipsee.com/product/ppc-156-b1x/
+
+.. _product_link: https://chipsee.com
 
 .. |product_link| replace:: |product|
 
