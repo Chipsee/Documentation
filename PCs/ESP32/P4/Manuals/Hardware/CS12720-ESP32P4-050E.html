@@ -274,6 +274,8 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#product-overview" class="md-nav__link">Product Overview</a>
         </li>
+        <li class="md-nav__item"><a href="#software-source-code-and-pin-definitions" class="md-nav__link">Software Source Code and Pin Definitions</a>
+        </li>
         <li class="md-nav__item"><a href="#ordering-options" class="md-nav__link">Ordering Options</a>
         </li>
         <li class="md-nav__item"><a href="#hardware-features" class="md-nav__link">Hardware Features</a><nav class="md-nav">
@@ -379,6 +381,86 @@
 <p>The product can be programmed with ESP-IDF, ESPHome and other ESP32 ecosystem tools and frameworks that support the ESP32-P4. We  provide the firmware source code written in ESP-IDF to customers who need it.</p>
 <p><p class="page-break" style="margin: 0"></p></p>
 </section>
+<section id="software-source-code-and-pin-definitions">
+<h2 id="software-source-code-and-pin-definitions">Software Source Code and Pin Definitions<a class="headerlink" href="#software-source-code-and-pin-definitions" title="Link to this heading">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>We provide source code of the firmware to you when you place an order.</strong> Please contact <a class="reference external" href="mailto:support%40chipsee.com">support<span>@</span>chipsee<span>.</span>com</a>, provide your order number and username to obtain the source code. If you have other questions you can ask us too.</p>
+</div>
+<p>The source code includes:</p>
+<ol class="arabic simple">
+<li><p>How to build and flash the firmware for development; how to merge-bin a single firmware file for mass production</p></li>
+<li><p>ESP-IDF driver components for each peripheral</p></li>
+</ol>
+<table id="id1" style="width: 100%">
+<caption><span class="caption-number">Table 505 </span><span class="caption-text">Peripheral Driver Components (ESP-IDF)</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 33.0%"/>
+<col style="width: 33.0%"/>
+<col style="width: 34.0%"/>
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>MIPI-DSI Display &amp; Backlight</p></td>
+<td><p>Touch</p></td>
+<td><p>Audio chip</p></td>
+</tr>
+<tr class="row-even"><td><p>Buzzer</p></td>
+<td><p>Wi-Fi/Bluetooth (ESP32-C6)</p></td>
+<td><p>RTC</p></td>
+</tr>
+<tr class="row-odd"><td><p>MicroSD Card</p></td>
+<td><p>RS232</p></td>
+<td><p>RS485</p></td>
+</tr>
+<tr class="row-even"><td><p>CAN</p></td>
+<td><p>USB Hub Host</p></td>
+<td><p>Ethernet</p></td>
+</tr>
+<tr class="row-odd"><td><p>Status LED</p></td>
+<td><p>External &amp; 3.3V GPIO (if applicable)</p></td>
+<td><p>IO expander (if applicable)</p></td>
+</tr>
+<tr class="row-even"><td><p>Relay (optional)</p></td>
+<td><p>Gyroscope (optional)</p></td>
+<td><p>4G/LTE (optional)</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPS/GNSS (optional)</p></td>
+<td><p>FRAM (optional)</p></td>
+<td><p>Camera (if applicable)</p></td>
+</tr>
+</tbody>
+</table>
+<ol class="arabic simple" start="3">
+<li><p>GUI demo code for common usages:</p></li>
+</ol>
+<table id="id2" style="width: 100%">
+<caption><span class="caption-number">Table 506 </span><span class="caption-text">GUI Demo Code</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 33.0%"/>
+<col style="width: 33.0%"/>
+<col style="width: 34.0%"/>
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>Playing audio</p></td>
+<td><p>Recording audio</p></td>
+<td><p>Video playback</p></td>
+</tr>
+<tr class="row-even"><td><p>BLE</p></td>
+<td><p>ESP32-C6 firmware OTA (via SDIO)</p></td>
+<td><p>Modbus</p></td>
+</tr>
+<tr class="row-odd"><td><p>4G/LTE connection</p></td>
+<td><p>GPS location</p></td>
+<td><p>Camera &amp; face detection (if applicable)</p></td>
+</tr>
+<tr class="row-even"><td><p>And more</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The source code documents the exact ESP32-P4 IO pins and I2C addresses used by each peripheral, along with working examples in our firmware. You can refer to it to write your own app manually or with the help of a capable AI coding agent.</p>
+</section>
 <section id="ordering-options">
 <h2 id="ordering-options">Ordering Options<a class="headerlink" href="#ordering-options" title="Link to this heading">¶</a></h2>
 <p>Chipsee products can be customized during the ordering process. The product will be shipped with the pre-installed factory defaults if no extra requirements are specified. The table in the <a class="reference internal" href="#hardware-features">Hardware Features</a> section provides information about the default options bundled with the product.</p>
@@ -391,8 +473,8 @@
 <section id="hardware-features">
 <h2 id="hardware-features">Hardware Features<a class="headerlink" href="#hardware-features" title="Link to this heading">¶</a></h2>
 <p>The EPC-ESP32P4-050 Embedded HMI Display offers a broad range of performance and connectivity features for flexible integration. Some of the key features are listed below.</p>
-<table id="id1" style="width: 100%">
-<caption><span class="caption-number">Table 505 </span><span class="caption-text">Key Features</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<table id="id3" style="width: 100%">
+<caption><span class="caption-number">Table 507 </span><span class="caption-text">Key Features</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 25.0%"/>
 <col style="width: 75.0%"/>
@@ -535,8 +617,8 @@
 <p class="text-center"><a class="reference internal" href="../../../../../_images/CS12720-ESP32P4-050E-Power-ConnUsb.jpg"><img alt="power_usb_img" class="align-middle" src="../../../../../_images/CS12720-ESP32P4-050E-Power-ConnUsb.jpg" width="480"/></a></p>
 <p class="text-center"><em>USB Power Input</em></p>
 <p>Note that the “<strong>+</strong>” sign represents the positive power input, the “<strong>-</strong>” terminal is shorted to the ground.</p>
-<table id="id2" style="width: 100%">
-<caption><span class="caption-number">Table 506 </span><span class="caption-text">Power Connector</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<table id="id4" style="width: 100%">
+<caption><span class="caption-number">Table 508 </span><span class="caption-text">Power Connector</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 20.0%"/>
 <col style="width: 25.0%"/>
@@ -581,8 +663,8 @@
 <li><p>2 x RS485 <strong>(default)</strong>; 2 x RS485 can be configured to 2 x RS232 <strong>(optional)</strong></p></li>
 <li><p>1 x CAN <strong>(default)</strong></p></li>
 </ul>
-<table id="id3" style="width: 100%">
-<caption><span class="caption-number">Table 507 </span><span class="caption-text">RS232/RS485/CAN Connector Pin Definition</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<table id="id5" style="width: 100%">
+<caption><span class="caption-number">Table 509 </span><span class="caption-text">RS232/RS485/CAN Connector Pin Definition</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 15.0%"/>
 <col style="width: 25.0%"/>
@@ -675,8 +757,8 @@
 </section>
 <section id="i2c">
 <h3 id="i2c">I2C<a class="headerlink" href="#i2c" title="Link to this heading">¶</a></h3>
-<table id="id4" style="width: 100%">
-<caption><span class="caption-number">Table 508 </span><span class="caption-text">I2C Connector — 4-pin 2.0mm Pitch Header</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<table id="id6" style="width: 100%">
+<caption><span class="caption-number">Table 510 </span><span class="caption-text">I2C Connector — 4-pin 2.0mm Pitch Header</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 15.0%"/>
 <col style="width: 15.0%"/>
@@ -746,8 +828,8 @@
 <p>When the optional Wi-Fi/Bluetooth configuration is selected, an ESP32-C6 module provides Wi-Fi and Bluetooth connectivity to the ESP32-P4 through SDIO.</p>
 <p>The ESP32-C6 operates as a coprocessor.</p>
 <p>Espressif’s official ESP-Hosted Wi-Fi and Bluetooth firmware will be flashed at the factory before shipping.</p>
-<table id="id5" style="width: 100%">
-<caption><span class="caption-number">Table 509 </span><span class="caption-text">ESP32-C6 Programming Connector Pin Definition</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+<table id="id7" style="width: 100%">
+<caption><span class="caption-number">Table 511 </span><span class="caption-text">ESP32-C6 Programming Connector Pin Definition</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 20.0%"/>
 <col style="width: 30.0%"/>
@@ -831,8 +913,8 @@
 <p>OV5647 uses I2C address 0x36.</p>
 <p class="text-center"><a class="reference internal" href="../../../../../_images/CS12720-ESP32P4-050E-Camera-IF.jpg"><img alt="camera_img" class="align-middle" src="../../../../../_images/CS12720-ESP32P4-050E-Camera-IF.jpg" width="480"/></a></p>
 <p class="text-center"><em>15 pin 1.0mm MIPI-CSI (2-lane) interface</em></p>
-<table id="id6" style="width: 100%">
-<caption><span class="caption-number">Table 510 </span><span class="caption-text">Camera Connector Pin-out</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<table id="id8" style="width: 100%">
+<caption><span class="caption-number">Table 512 </span><span class="caption-text">Camera Connector Pin-out</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
 <thead>
 <tr class="row-odd"><th class="head" colspan="3"><p><strong>Camera Connector Pin Definition:</strong></p></th>
 </tr>
@@ -1032,7 +1114,7 @@
               
           </div>
             Last updated on
-              Dec 03, 2026.
+              Dec 04, 2026.
             <br/>
         </div>
       </div>
