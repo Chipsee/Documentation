@@ -79,7 +79,7 @@
     },
     {
       "name": "Power IN",
-      "value": "from 15V to 48V DC"
+      "value": "from 24V to 48V DC"
     },
     {
       "name": "Power Consumption",
