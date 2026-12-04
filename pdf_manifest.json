@@ -1327,6 +1327,14 @@
   "type": "ipc",
   "revision": ""
  },
+ "PCs/NVIDIA/Jetson-Orin-Nano_NX/Manuals/Hardware/CS19108-JETORIN-133": {
+  "html": "PCs/NVIDIA/Jetson-Orin-Nano_NX/Manuals/Hardware/CS19108-JETORIN-133.html",
+  "pdf": "PCs/NVIDIA/Jetson-Orin-Nano_NX/Manuals/Hardware/PPC-JETORIN-133.pdf",
+  "title": "PPC-JETORIN-133",
+  "subtitle": "PN: PPC-JETORIN-133",
+  "type": "ipc",
+  "revision": ""
+ },
  "PCs/NVIDIA/Jetson-Orin-Nano_NX/Manuals/Software/Ubuntu_24": {
   "html": "PCs/NVIDIA/Jetson-Orin-Nano_NX/Manuals/Software/Ubuntu_24.html",
   "pdf": "PCs/NVIDIA/Jetson-Orin-Nano_NX/Manuals/Software/Ubuntu_24.04_OS_on_Jetson_Orin_NanoNX_User_Manual.pdf",

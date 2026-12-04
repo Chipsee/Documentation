@@ -50,7 +50,7 @@
     <link rel="icon" href="../../../../../_static/favicon.webp"/>
     <link rel="index" title="Index" href="../../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../../search.html" />
-    <link rel="next" title="CS-JETORIN-BOX" href="CS-JETORIN-BOX.html" />
+    <link rel="next" title="PPC-JETORIN-133" href="CS19108-JETORIN-133.html" />
     <link rel="prev" title="Industrial PCs Powered by NVIDIA" href="../../../index.html" />
     
   
@@ -308,13 +308,15 @@
         </li>
         <li class="md-nav__item"><a href="#g-lte-module" class="md-nav__link">4G/LTE Module</a>
         </li>
+        <li class="md-nav__item"><a href="#gps-gnss" class="md-nav__link">GPS/GNSS</a>
+        </li>
         <li class="md-nav__item"><a href="#audio" class="md-nav__link">Audio</a>
         </li></ul>
             </nav>
         </li>
         <li class="md-nav__item"><a href="#recovery-button" class="md-nav__link">Recovery Button</a>
         </li>
-        <li class="md-nav__item"><a href="#fan-connectors" class="md-nav__link">FAN Connectors</a>
+        <li class="md-nav__item"><a href="#fan" class="md-nav__link">Fan</a>
         </li>
         <li class="md-nav__item"><a href="#mounting-procedure" class="md-nav__link">Mounting Procedure</a>
         </li>
@@ -368,8 +370,7 @@
 <p>The PPC-JETORIN-101 Industrial Panel PC supports four Jetson module variants: <strong>NVIDIA Jetson Orin Nano 4GB/8GB and NVIDIA Jetson Orin NX 8GB/16GB</strong>.
 Equipped with a broad range of connectivity options, it satisfies demanding application requirements
 in harsh industrial and outdoor environments.</p>
-<p>A specially designed magnesium-aluminum alloy housing with fins for increased heat dissipation serves as a passive cooler, eliminating the need for built-in fans.
-The fan-less design reduces noise, as well as the maintenance costs and efforts, increasing reliability at the same time.</p>
+<p>A specially designed magnesium-aluminum alloy housing with fins enhances heat dissipation. For <strong>Jetson Orin Nano</strong> modules, the housing serves as a passive cooler for a quiet, low-maintenance fanless design. For <strong>Jetson Orin NX</strong> modules, an external cooling fan is added to support higher power loads up to 60W.</p>
 <div class="admonition caution">
 <p class="admonition-title">Caution</p>
 <p>Be careful when handling the product while it is operating: the back panel might become hot under heavy CPU load.</p>
@@ -646,8 +647,7 @@ To use this feature, apply a 12V or 24V DC input (relative to -) to Pin 3. If Pi
 </section>
 <section id="touch-screen">
 <h2 id="touch-screen">Touch Screen<a class="headerlink" href="#touch-screen" title="Link to this heading">¶</a></h2>
-<p>PPC-JETORIN-101 is equipped with a multi-point capacitive touch screen. Its multitouch detection capability enables implementation of some advanced GUI operations,
-such as two-finger zoom or rotation.</p>
+<p>PPC-JETORIN-101 is equipped with a multi-point capacitive touch screen. Its multitouch detection capability enables implementation of some advanced GUI operations, such as two-finger zoom or rotation.</p>
 <p>The capacitive touch screen can be operated by fingers, gloves with a special coating, or a conductive stylus.</p>
 <div class="hatnote hatnote-yellow docutils container">
 <p><strong>Size/Type:</strong> 10.1” 10-point capacitive touch screen <br/>
@@ -774,8 +774,7 @@ It outputs four independent GMSL-2 single-ended serial signals, used to connect 
 <section id="usb-host-connectors">
 <h3 id="usb-host-connectors">USB HOST Connectors<a class="headerlink" href="#usb-host-connectors" title="Link to this heading">¶</a></h3>
 <p>PPC-JETORIN-101 is equipped with 7 USB connectors. One is a USB2.0 Type C connector supporting device, and USB Recovery. In addition, there are three, dual stacked USB 3.0 Type A connectors. Each connector supports host mode only.</p>
-<a class="text-center reference internal image-reference" href="../../../../../_images/CS12800-JETORIN-101-USB.png"><img alt="../../../../../_images/CS12800-JETORIN-101-USB.png" class="align-center text-center" src="../../../../../_images/CS12800-JETORIN-101-USB.png" width="200"/>
-</a>
+<p class="text-center"><a class="reference internal" href="../../../../../_images/CS12800-JETORIN-101-USB.png"><img alt="usb_img" class="align-middle" src="../../../../../_images/CS12800-JETORIN-101-USB.png" width="200"/></a></p>
 <p class="text-center"><em>6 x USB3.0 HOST Connectors</em></p>
 <p><p class="page-break" style="margin: 0"></p></p>
 </section>
@@ -797,7 +796,7 @@ It outputs four independent GMSL-2 single-ended serial signals, used to connect 
 <a class="text-center reference internal image-reference" href="../../../../../_images/CS12800-JETORIN-101-WIFI.jpg"><img alt="../../../../../_images/CS12800-JETORIN-101-WIFI.jpg" class="align-center text-center" src="../../../../../_images/CS12800-JETORIN-101-WIFI.jpg" width="200"/>
 </a>
 <p class="text-center"><em>SKO.WBM80X2P.2 WiFi/BT Module</em></p>
-<p>The PPC-JETORIN-101 includes an SMA connector for an external WiFi/BT antenna, as illustrated in the figure below.</p>
+<p>The PPC-JETORIN-101 includes SMA connector(s) for external WiFi/BT antenna(s), as illustrated in the figure below.</p>
 <p class="text-center"><a class="reference internal" href="../../../../../_images/CS12800-JETORIN-101-WIFI_ANT.png"><img alt="wifi_ant_img" class="align-middle" src="../../../../../_images/CS12800-JETORIN-101-WIFI_ANT.png" width="200"/></a></p>
 <p class="text-center"><em>WiFi+BT Antenna SMA</em></p>
 <p><p class="page-break" style="margin: 0"></p></p>
@@ -819,11 +818,16 @@ It outputs four independent GMSL-2 single-ended serial signals, used to connect 
 </div>
 <p><p class="page-break" style="margin: 0"></p></p>
 </section>
+<section id="gps-gnss">
+<h3 id="gps-gnss">GPS/GNSS<a class="headerlink" href="#gps-gnss" title="Link to this heading">¶</a></h3>
+<p>The PPC-JETORIN-101 Industrial Panel PC supports GPS/GNSS as an <strong>optional</strong> feature through the GPS/GNSS capability of the 4G module.</p>
+<p>If you need GPS/GNSS, please <a class="reference external" href="https://chipsee.com/contact/"><strong>Contact us</strong></a> before placing an order.</p>
+<p><p class="page-break" style="margin: 0"></p></p>
+</section>
 <section id="audio">
 <h3 id="audio">Audio<a class="headerlink" href="#audio" title="Link to this heading">¶</a></h3>
 <p>The product has an audio jack to support line out, doesn’t support capture.</p>
-<a class="text-center reference internal image-reference" href="../../../../../_images/CS12800-JETORIN-101-AUDIO.png"><img alt="../../../../../_images/CS12800-JETORIN-101-AUDIO.png" class="align-center text-center" src="../../../../../_images/CS12800-JETORIN-101-AUDIO.png" width="200"/>
-</a>
+<p class="text-center"><a class="reference internal" href="../../../../../_images/CS12800-JETORIN-101-AUDIO.png"><img alt="audio_img" class="align-middle" src="../../../../../_images/CS12800-JETORIN-101-AUDIO.png" width="200"/></a></p>
 <p class="text-center"><em>Audio Jack</em></p>
 <p><p class="page-break" style="margin: 0"></p></p>
 </section>
@@ -838,46 +842,13 @@ It outputs four independent GMSL-2 single-ended serial signals, used to connect 
 <p class="text-center"><em>Recovery Button</em></p>
 <p><p class="page-break" style="margin: 0"></p></p>
 </section>
-<section id="fan-connectors">
-<h2 id="fan-connectors">FAN Connectors<a class="headerlink" href="#fan-connectors" title="Link to this heading">¶</a></h2>
-<p>The PPC-JETORIN-101 Industrial Panel PC supports 4 pin fan header as shown in the figure below.</p>
-<a class="text-center reference internal image-reference" href="../../../../../_images/CS12800-JETORIN-101-FAN.png"><img alt="../../../../../_images/CS12800-JETORIN-101-FAN.png" class="align-center text-center" src="../../../../../_images/CS12800-JETORIN-101-FAN.png" width="200"/>
-</a>
-<p class="text-center"><em>FAN Connectors</em></p>
-<p>It serves as an external fan interface for connecting an off board fan, supporting PWM speed control and tachometer speed monitoring.
-Check the below table to know the pin description.</p>
-<table id="id5">
-<caption><span class="caption-number">Table 534 </span><span class="caption-text">4Pin Fan Connector Pinout</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
-<colgroup>
-<col style="width: 10.7%"/>
-<col style="width: 29.3%"/>
-<col style="width: 60.0%"/>
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Pin</p></th>
-<th class="head"><p>Net Name</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>1</p></td>
-<td><p>GND</p></td>
-<td><p>Power ground</p></td>
-</tr>
-<tr class="row-odd"><td><p>2</p></td>
-<td><p>VDD_12V</p></td>
-<td><p>12V fan power supply positive</p></td>
-</tr>
-<tr class="row-even"><td><p>3</p></td>
-<td><p>TACH (FAN_TACH)</p></td>
-<td><p>Fan tachometer speed feedback signal</p></td>
-</tr>
-<tr class="row-odd"><td><p>4</p></td>
-<td><p>PWM (FAN_PWM)</p></td>
-<td><p>Fan speed PWM control signal</p></td>
-</tr>
-</tbody>
-</table>
+<section id="fan">
+<h2 id="fan">Fan<a class="headerlink" href="#fan" title="Link to this heading">¶</a></h2>
+<p>A 5V fan connector is located inside the enclosure.</p>
+<ul class="simple">
+<li><p><strong>Jetson Orin Nano</strong>: Uses passive cooling (fanless).</p></li>
+<li><p><strong>Jetson Orin NX</strong>: Because power consumption can reach up to 60W, it uses an external cooling fan.</p></li>
+</ul>
 <p><p class="page-break" style="margin: 0"></p></p>
 </section>
 <section id="mounting-procedure">
@@ -931,12 +902,12 @@ product measurements.</p>
             </a>
           
           
-            <a href="CS-JETORIN-BOX.html" title="CS-JETORIN-BOX"
+            <a href="CS19108-JETORIN-133.html" title="PPC-JETORIN-133"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> Next </span> CS-JETORIN-BOX </span>
+                class="md-footer-nav__direction"> Next </span> PPC-JETORIN-133 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
