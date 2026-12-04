@@ -1,0 +1,65 @@
+Software Source Code and Pin Definitions
+========================================
+
+.. note::
+
+  **We provide source code of the firmware to you when you place an order.** Please contact support@chipsee.com, provide your order number and username to obtain the source code. If you have other questions you can ask us too.
+
+The source code includes:
+
+1. How to build and flash the firmware for development; how to merge-bin a single firmware file for mass production
+2. ESP-IDF driver components for each peripheral
+
+
+.. list-table:: Peripheral Driver Components (ESP-IDF)
+   :align: center
+   :width: 100%
+   :widths: 33 33 34
+   :class: align-center
+
+   * - MIPI-DSI Display & Backlight
+     - Touch
+     - Audio chip
+   * - Buzzer
+     - Wi-Fi/Bluetooth (ESP32-C6)
+     - RTC
+   * - MicroSD Card
+     - RS232
+     - RS485
+   * - CAN
+     - USB Hub Host
+     - Ethernet
+   * - Status LED
+     - External & 3.3V GPIO (if applicable)
+     - IO expander (if applicable)
+   * - Relay (optional)
+     - Gyroscope (optional)
+     - 4G/LTE (optional)
+   * - GPS/GNSS (optional)
+     - FRAM (optional)
+     - Camera (if applicable)
+
+3. GUI demo code for common usages:
+
+.. list-table:: GUI Demo Code
+   :align: center
+   :width: 100%
+   :widths: 33 33 34
+   :class: align-center
+
+   * - Playing audio
+     - Recording audio
+     - Video playback
+   * - BLE
+     - ESP32-C6 firmware OTA (via SDIO)
+     - Modbus
+   * - 4G/LTE connection
+     - GPS location
+     - Camera & face detection (if applicable)
+   * - And more
+     -
+     -
+
+
+The source code documents the exact ESP32-P4 IO pins and I2C addresses used by each peripheral, along with working examples in our firmware. You can refer to it to write your own app manually or with the help of a capable AI coding agent.
+
