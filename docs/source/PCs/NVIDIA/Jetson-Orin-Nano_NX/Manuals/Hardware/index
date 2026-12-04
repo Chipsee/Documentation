@@ -19,6 +19,21 @@ Jetson Orin Nano&NX
 
      </div>
    </div>
+
+.. raw:: html
+
+   <div class="col">
+      <div class="index-item">
+
+13.3 Inch
+|PPC-JETORIN-133|
+
+:ref:`PPC-JETORIN-133 <PPC-JETORIN-133>`
+
+.. raw:: html
+
+     </div>
+   </div>
    
 .. raw:: html
 
@@ -43,6 +58,10 @@ BOX
    :class: index-item-img
    :target: /PCs/NVIDIA/Jetson-Orin-Nano_NX/Manuals/Hardware/CS12800-JETORIN-101.html
 
+.. |PPC-JETORIN-133| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS19108-JETORIN-133/CS19108-JETORIN-133-Front-Low.jpg
+   :class: index-item-img
+   :target: /PCs/NVIDIA/Jetson-Orin-Nano_NX/Manuals/Hardware/CS19108-JETORIN-133.html
+
 .. |CS-JETORIN-BOX| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-Front-Low.jpg
    :class: index-item-img
    :target: /PCs/NVIDIA/Jetson-Orin-Nano_NX/Manuals/Hardware/CS-JETORIN-BOX.html
@@ -54,4 +73,5 @@ BOX
 
 
    PPC-JETORIN-101 </PCs/NVIDIA/Jetson-Orin-Nano_NX/Manuals/Hardware/CS12800-JETORIN-101>
+   PPC-JETORIN-133 </PCs/NVIDIA/Jetson-Orin-Nano_NX/Manuals/Hardware/CS19108-JETORIN-133>
    CS-JETORIN-BOX </PCs/NVIDIA/Jetson-Orin-Nano_NX/Manuals/Hardware/CS-JETORIN-BOX>

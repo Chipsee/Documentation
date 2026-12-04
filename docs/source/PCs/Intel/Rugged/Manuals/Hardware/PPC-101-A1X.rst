@@ -7,7 +7,10 @@
 
 .. |Product| replace:: The |product| fully rugged tablet PC
 
-.. _product_link: https://chipsee.com/product/ppc-101-a1x/
+..
+  .. _product_link: https://chipsee.com/product/ppc-101-a1x/
+
+.. _product_link: https://chipsee.com
 
 .. |product_link| replace:: |product|
 

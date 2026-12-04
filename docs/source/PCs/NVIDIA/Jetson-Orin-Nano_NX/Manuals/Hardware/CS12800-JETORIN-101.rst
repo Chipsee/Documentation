@@ -60,6 +60,22 @@
                  :align: middle
                  :width: 200
 
+.. |usb_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-USB.png
+                 :align: middle
+                 :width: 200
+
+.. |audio_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-AUDIO.png
+                 :align: middle
+                 :width: 200
+
+.. |fanless_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-NoFan.jpg
+                 :align: middle
+                 :width: 480
+
+.. |fan_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-Fan.jpg
+                 :align: middle
+                 :width: 480
+
 .. _PPC-JETORIN-101:
 
 |product|
@@ -82,7 +98,7 @@
 
 .. include:: Resources/power
 
-.. include:: Resources/cap_screen
+.. include:: Resources/CS12800-JETORIN-101/cap_screen
 
 .. include:: Resources/connectivity
 
@@ -95,6 +111,8 @@
 .. include:: Resources/WiFi_BT
 
 .. include:: Resources/4G_com
+
+.. include:: Resources/gps
 
 .. include:: Resources/audio
 

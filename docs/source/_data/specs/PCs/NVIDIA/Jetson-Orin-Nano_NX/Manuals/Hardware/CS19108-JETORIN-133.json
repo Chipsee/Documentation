@@ -1,0 +1,121 @@
+{
+  "products": [
+    {
+      "id": 206,
+      "slug": "ppc-jetorin-133",
+      "title": "PPC-JETORIN-133",
+      "pn": "PPC-JETORIN-133",
+      "shop_url": "https://chipsee.com/product/ppc-jetorin-133/"
+    }
+  ],
+  "specs": [
+    {
+      "name": "Display Size",
+      "value": "13.3”"
+    },
+    {
+      "name": "Display Type",
+      "value": "LCD"
+    },
+    {
+      "name": "Display Resolution",
+      "value": "1920 x 1080"
+    },
+    {
+      "name": "Brightness",
+      "value": "360 cd/m2"
+    },
+    {
+      "name": "Storage",
+      "value": "Default mSATA 128GB SSD"
+    },
+    {
+      "name": "Touch Technology",
+      "value": "Capacitive"
+    },
+    {
+      "name": "Touch Point",
+      "value": "10"
+    },
+    {
+      "name": "Audio",
+      "value": "1 x 3.5mm Audio Output"
+    },
+    {
+      "name": "USB",
+      "value": "6 x USB 3.0 Type A HOST and 1 x Type C port"
+    },
+    {
+      "name": "LAN",
+      "value": "2 x RJ45, 1Gbps"
+    },
+    {
+      "name": "UART",
+      "value": "Default 2 x RS232(include one debug port). 1 x RS232 can be configured to 1 x RS485(optional)"
+    },
+    {
+      "name": "GPIO",
+      "value": "N/A"
+    },
+    {
+      "name": "4G/5G",
+      "value": "Optional, module available from the Chipsee store"
+    },
+    {
+      "name": "GPS/GNSS",
+      "value": "Optional, not mounted by default"
+    },
+    {
+      "name": "WiFi/BT",
+      "value": "Optional, module available from the Chipsee store"
+    },
+    {
+      "name": "I2C",
+      "value": "2 x I2C port"
+    },
+    {
+      "name": "HDMI",
+      "value": "N/A"
+    },
+    {
+      "name": "Power IN",
+      "value": "from 24V to 48V DC"
+    },
+    {
+      "name": "Power Consumption",
+      "value": "30W typical; 60W max"
+    },
+    {
+      "name": "OS",
+      "value": "Ubuntu 24.04(default)"
+    },
+    {
+      "name": "Operating Temp.",
+      "value": "From 0°C to +50°C"
+    },
+    {
+      "name": "Storage Temp.",
+      "value": "From +18°C to +30°C"
+    },
+    {
+      "name": "Humidity",
+      "value": "From 5% to 95% relative humidity (no condensation)"
+    },
+    {
+      "name": "Dimensions",
+      "value": "355 X 225 X 74mm"
+    },
+    {
+      "name": "EMC",
+      "value": "CE/FCC/ROHS/ISO-9001"
+    },
+    {
+      "name": "Mounting",
+      "value": "VESA 100mm, Panel mounting with fixtures, Wall, Desktop"
+    },
+    {
+      "name": "Weight",
+      "value": "4500g"
+    }
+  ]
+}
