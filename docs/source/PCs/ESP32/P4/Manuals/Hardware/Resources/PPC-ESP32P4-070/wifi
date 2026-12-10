@@ -1,0 +1,14 @@
+Wi-Fi and Bluetooth
+-------------------
+
+When the optional Wi-Fi/Bluetooth configuration is selected, an ESP32-C6 module provides Wi-Fi and Bluetooth connectivity to the ESP32-P4 through SDIO.
+
+The ESP32-C6 operates as a coprocessor.
+
+Because |product| is housed in an enclosure, the internal ESP32-C6 UART programming interface is not externally accessible, so the ESP32-C6 firmware cannot be flashed directly over UART.
+
+At the factory before shipping, the ESP32-C6 is pre-flashed with firmware compiled from Espressif's official ESP-Hosted repository.
+
+If you need to update the ESP32-C6 firmware later, you can write your own application on the ESP32-P4 to flash new firmware to the ESP32-C6 over SDIO (OTA).
+
+:pagebreak:`True`

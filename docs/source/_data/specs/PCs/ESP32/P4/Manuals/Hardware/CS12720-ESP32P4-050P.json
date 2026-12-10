@@ -138,12 +138,16 @@
       "value": "From -20°C to +60°C"
     },
     {
+      "name": "Enclosure material",
+      "value": "Aluminum alloy"
+    },
+    {
       "name": "Dimensions",
       "value": "139 x 85 x 27.1mm"
     },
     {
       "name": "Weight",
-      "value": "310g"
+      "value": "280g"
     },
     {
       "name": "Mounting",
