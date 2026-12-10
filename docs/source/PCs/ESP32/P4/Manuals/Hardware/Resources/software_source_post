@@ -1,0 +1,22 @@
+3. GUI demo code for common usages:
+
+.. list-table:: GUI Demo Code
+   :align: center
+   :width: 100%
+   :widths: 33 33 34
+   :class: align-center
+
+   * - Playing audio
+     - Recording audio
+     - Video playback
+   * - BLE (GATT, throughput, BTHome)
+     - ESP32-C6 firmware OTA (via SDIO)
+     - Modbus RTU (master / slave)
+   * - 4G/LTE connection
+     - GPS/GNSS location
+     - NTP time sync
+   * - Camera & face detection (if applicable)
+     - And more
+     -
+
+The source code documents the exact ESP32-P4 IO pins and I2C addresses used by each peripheral, along with working examples in our firmware. You can refer to it to write your own app manually or with the help of a capable AI coding agent.

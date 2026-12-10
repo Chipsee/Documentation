@@ -1,0 +1,27 @@
+.. list-table:: Peripheral Driver Components (ESP-IDF)
+   :align: center
+   :width: 100%
+   :widths: 33 33 34
+   :class: align-center
+
+   * - Board & Pin Definitions
+     - MIPI-DSI Display & Backlight
+     - Touch (GT911)
+   * - USB 2.0 Host
+     - Audio Codec
+     - Buzzer
+   * - Status LED
+     - Wi-Fi / BLE (ESP32-C6, optional)
+     - RTC
+   * - MicroSD Card
+     - RS232
+     - RS485
+   * - CAN 2.0
+     - Relay (optional)
+     - Ethernet
+   * - GPS/GNSS (optional)
+     - Gyroscope(optional)
+     - FRAM (optional)
+   * - 4G/LTE (optional)
+     - 
+     -

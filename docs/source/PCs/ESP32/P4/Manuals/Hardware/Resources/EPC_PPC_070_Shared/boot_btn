@@ -21,7 +21,7 @@ The I/O expander also controls other on-board functions (touch reset, speaker en
 Button
 ------
 
-There is a PROG button for flashing firmware.
+There is a PROG button for flashing firmware. Hold the button before and while connecting to a power supply, the ESP32P4 will enter firmware download mode. (After entering you may release the button and proceed to flash a firmware.)
 
 .. rst-class:: text-center
 

@@ -1,0 +1,153 @@
+{
+  "products": [
+    {
+      "id": 207,
+      "slug": "ppc-esp32p4-070",
+      "title": "PPC-ESP32P4-070",
+      "pn": "CS10600-ESP32P4-070P",
+      "shop_url": "https://chipsee.com/product/ppc-esp32p4-070"
+    }
+  ],
+  "specs": [
+    {
+      "name": "CPU",
+      "value": "Dual-core 32-bit RISC-V, up to 400 MHz; single-core 32-bit LP RISC-V, up to 40 MHz"
+    },
+    {
+      "name": "Storage",
+      "value": "32MB external SPI Flash"
+    },
+    {
+      "name": "RAM",
+      "value": "768 KB HP L2MEM + 32 KB LP SRAM + 8 KB SPM; 32MB in-package PSRAM"
+    },
+    {
+      "name": "FRAM",
+      "value": "Optional, not mounted by default"
+    },
+    {
+      "name": "Gyroscope",
+      "value": "Optional, not mounted by default"
+    },
+    {
+      "name": "Display Size",
+      "value": "7.0”"
+    },
+    {
+      "name": "Display Type",
+      "value": "IPS LCD"
+    },
+    {
+      "name": "Display Resolution",
+      "value": "1024 x 600"
+    },
+    {
+      "name": "Brightness",
+      "value": "400 cd/m2"
+    },
+    {
+      "name": "Touch Technology",
+      "value": "Capacitive"
+    },
+    {
+      "name": "Touch Point",
+      "value": "5"
+    },
+    {
+      "name": "Glass",
+      "value": "1.0mm Tempered Glass"
+    },
+    {
+      "name": "LAN",
+      "value": "1 x 100Mbps LAN"
+    },
+    {
+      "name": "PoE",
+      "value": "Power over Ethernet 802.3af, optional, not mounted by default"
+    },
+    {
+      "name": "WiFi/BT",
+      "value": "WiFi 6, Bluetooth LE 5 (optional, ESP32-C6 is not mounted by default)"
+    },
+    {
+      "name": "4G/LTE",
+      "value": "Internal Cat 1 4G/LTE module, not mounted by default"
+    },
+    {
+      "name": "GPS/GNSS",
+      "value": "Optional, not mounted by default, through 4G/LTE module"
+    },
+    {
+      "name": "Audio",
+      "value": "3.5mm audio in/out interface; 2W internal speaker"
+    },
+    {
+      "name": "Buzzer",
+      "value": "Onboard buzzer, driven by I2C expanded IO"
+    },
+    {
+      "name": "GPIO",
+      "value": "8 channels isolated I/O, 4 x input and 4 x output. 4 x direct ESP32-P4 GPIO (non-isolated, 3.3V) (default); up to 14 x 3.3V GPIO (optional, by configuring 2 x RS232, 2 x RS485 and 1 x CAN to 10 x 3.3V GPIO)"
+    },
+    {
+      "name": "RS232",
+      "value": "2 x RS232 (default); up to 4 x RS232 (optional, by configuring RS485 to RS232)"
+    },
+    {
+      "name": "RS485",
+      "value": "2 x RS485 (default); 2 x RS485 can be configured to 2 x RS232 (optional), 120Ohm terminal resistor is NOT mounted by default, if you need it, please note us"
+    },
+    {
+      "name": "CAN",
+      "value": "1 x CAN (default), bit rate up to 1Mbps, 120Ohm terminal resistor is NOT mounted by default, if you need it, please note us"
+    },
+    {
+      "name": "USB",
+      "value": "2 x USB 2.0 Type-A high-speed host ports; 1 x USB 1.1 Type-C port for firmware flashing and debugging; the type-C port supports powering the device while programming"
+    },
+    {
+      "name": "Micro SD card socket",
+      "value": "1 x TF (micro SD) card slot"
+    },
+    {
+      "name": "RTC",
+      "value": "High-accuracy RTC with supercapacitor, can work 1 week after power off (default). High accuracy RTC with lithium coin battery, can work 3 years after power off (optional)."
+    },
+    {
+      "name": "Power Input",
+      "value": "9V to 32V DC"
+    },
+    {
+      "name": "Current",
+      "value": "260mA max at 15V, 200mA typical at 15V"
+    },
+    {
+      "name": "Power Consumption",
+      "value": "4W max, 3W typical"
+    },
+    {
+      "name": "Operating Temp.",
+      "value": "From -10°C to +60°C"
+    },
+    {
+      "name": "Enclosure material",
+      "value": "ABS plastic"
+    },
+    {
+      "name": "Dimensions",
+      "value": "206 x 135 x 30mm"
+    },
+    {
+      "name": "Weight",
+      "value": "430g"
+    },
+    {
+      "name": "Mounting",
+      "value": "Panel, VESA"
+    },
+    {
+      "name": "Certification",
+      "value": "CE, RoHS"
+    }
+  ]
+}
