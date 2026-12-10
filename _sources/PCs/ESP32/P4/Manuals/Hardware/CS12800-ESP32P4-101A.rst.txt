@@ -98,7 +98,11 @@
 
 .. include:: Resources/overview
 
-.. include:: Resources/software_source
+.. include:: Resources/software_source_pre
+
+.. include:: Resources/AIO-ESP32P4-101/software_drivers
+
+.. include:: Resources/software_source_post
 
 .. include:: Resources/ordering
 

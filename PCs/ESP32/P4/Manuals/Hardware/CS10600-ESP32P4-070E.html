@@ -50,7 +50,7 @@
     <link rel="icon" href="../../../../../_static/favicon.webp"/>
     <link rel="index" title="Index" href="../../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../../search.html" />
-    <link rel="next" title="AIO-ESP32P4-101" href="CS12800-ESP32P4-101A.html" />
+    <link rel="next" title="PPC-ESP32P4-070" href="CS10600-ESP32P4-070P.html" />
     <link rel="prev" title="PPC-ESP32P4-050" href="CS12720-ESP32P4-050P.html" />
     
   
@@ -398,33 +398,33 @@
 <col style="width: 34.0%"/>
 </colgroup>
 <tbody>
-<tr class="row-odd"><td><p>MIPI-DSI Display &amp; Backlight</p></td>
-<td><p>Touch</p></td>
-<td><p>Audio chip</p></td>
+<tr class="row-odd"><td><p>Board &amp; Pin Definitions</p></td>
+<td><p>MIPI-DSI Display &amp; Backlight</p></td>
+<td><p>Touch (GT911)</p></td>
 </tr>
-<tr class="row-even"><td><p>Buzzer</p></td>
-<td><p>Wi-Fi/Bluetooth (ESP32-C6)</p></td>
+<tr class="row-even"><td><p>USB 2.0 Host</p></td>
+<td><p>Audio Codec</p></td>
+<td><p>Buzzer</p></td>
+</tr>
+<tr class="row-odd"><td><p>Status LED</p></td>
+<td><p>Wi-Fi / BLE (ESP32-C6, optional)</p></td>
 <td><p>RTC</p></td>
 </tr>
-<tr class="row-odd"><td><p>MicroSD Card</p></td>
+<tr class="row-even"><td><p>MicroSD Card</p></td>
 <td><p>RS232</p></td>
 <td><p>RS485</p></td>
 </tr>
-<tr class="row-even"><td><p>CAN</p></td>
-<td><p>USB Hub Host</p></td>
+<tr class="row-odd"><td><p>CAN 2.0</p></td>
+<td><p>3.3V External GPIO</p></td>
+<td><p>IO Expander</p></td>
+</tr>
+<tr class="row-even"><td><p>Isolated I/O</p></td>
 <td><p>Ethernet</p></td>
+<td><p>GPS/GNSS (optional)</p></td>
 </tr>
-<tr class="row-odd"><td><p>Status LED</p></td>
-<td><p>External &amp; 3.3V GPIO (if applicable)</p></td>
-<td><p>IO expander (if applicable)</p></td>
-</tr>
-<tr class="row-even"><td><p>Relay (optional)</p></td>
-<td><p>Gyroscope (optional)</p></td>
-<td><p>4G/LTE (optional)</p></td>
-</tr>
-<tr class="row-odd"><td><p>GPS/GNSS (optional)</p></td>
+<tr class="row-odd"><td><p>Gyroscope (optional)</p></td>
 <td><p>FRAM (optional)</p></td>
-<td><p>Camera (if applicable)</p></td>
+<td><p>4G/LTE (optional)</p></td>
 </tr>
 </tbody>
 </table>
@@ -443,16 +443,16 @@
 <td><p>Recording audio</p></td>
 <td><p>Video playback</p></td>
 </tr>
-<tr class="row-even"><td><p>BLE</p></td>
+<tr class="row-even"><td><p>BLE (GATT, throughput, BTHome)</p></td>
 <td><p>ESP32-C6 firmware OTA (via SDIO)</p></td>
-<td><p>Modbus</p></td>
+<td><p>Modbus RTU (master / slave)</p></td>
 </tr>
 <tr class="row-odd"><td><p>4G/LTE connection</p></td>
-<td><p>GPS location</p></td>
-<td><p>Camera &amp; face detection (if applicable)</p></td>
+<td><p>GPS/GNSS location</p></td>
+<td><p>NTP time sync</p></td>
 </tr>
-<tr class="row-even"><td><p>And more</p></td>
-<td></td>
+<tr class="row-even"><td><p>Camera &amp; face detection (if applicable)</p></td>
+<td><p>And more</p></td>
 <td></td>
 </tr>
 </tbody>
@@ -983,7 +983,7 @@
 </section>
 <section id="button">
 <h3 id="button">Button<a class="headerlink" href="#button" title="Link to this heading">¶</a></h3>
-<p>There is a PROG button for flashing firmware.</p>
+<p>There is a PROG button for flashing firmware. Hold the button before and while connecting to a power supply, the ESP32P4 will enter firmware download mode. (After entering you may release the button and proceed to flash a firmware.)</p>
 <p class="text-center"><a class="reference internal" href="../../../../../_images/CS10600-ESP32P4-070E-Btn.jpg"><img alt="btn_img" class="align-middle" src="../../../../../_images/CS10600-ESP32P4-070E-Btn.jpg" width="640"/></a></p>
 <p class="text-center"><em>Button</em></p>
 <p><p class="page-break" style="margin: 0"></p></p>
@@ -1041,12 +1041,12 @@
             </a>
           
           
-            <a href="CS12800-ESP32P4-101A.html" title="AIO-ESP32P4-101"
+            <a href="CS10600-ESP32P4-070P.html" title="PPC-ESP32P4-070"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> Next </span> AIO-ESP32P4-101 </span>
+                class="md-footer-nav__direction"> Next </span> PPC-ESP32P4-070 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -1064,7 +1064,7 @@
               
           </div>
             Last updated on
-              Dec 08, 2026.
+              Dec 10, 2026.
             <br/>
         </div>
       </div>

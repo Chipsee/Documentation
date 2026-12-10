@@ -1,0 +1,1028 @@
+
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="../../../../../_static/vendor/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>PPC-ESP32P4-070 &#8212; Chipsee</title>
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=83348fa5" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/css/material_custom.1f7cc54a.css?v=ab886185" />
+    <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../../../_static/documentation_options.js?v=56dcb7b8"></script>
+    <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <link rel="canonical" href="https://chipsee.com/docs/PCs/ESP32/P4/Manuals/Hardware/CS10600-ESP32P4-070P.html" />
+    <link rel="icon" href="../../../../../_static/favicon.webp"/>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="AIO-ESP32P4-101" href="CS12800-ESP32P4-101A.html" />
+    <link rel="prev" title="EPC-ESP32P4-070" href="CS10600-ESP32P4-070E.html" />
+    
+  
+   
+
+    <meta name="description" content="Hardware and software manuals for Chipsee industrial panel PCs, embedded computers, displays and kiosks.">
+    <meta property="og:title" content="PPC-ESP32P4-070">
+    <meta property="og:description" content="Hardware and software manuals for Chipsee industrial panel PCs, embedded computers, displays and kiosks.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Chipsee Documentation">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://chipsee.com/docs/_static/images/og-chipsee-docs.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://chipsee.com/docs/PCs/ESP32/P4/Manuals/Hardware/CS10600-ESP32P4-070P.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PPC-ESP32P4-070">
+    <meta name="twitter:description" content="Hardware and software manuals for Chipsee industrial panel PCs, embedded computers, displays and kiosks.">
+    <meta name="twitter:image" content="https://chipsee.com/docs/_static/images/og-chipsee-docs.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://chipsee.com/#organization",
+      "name": "Chipsee",
+      "url": "https://chipsee.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://chipsee.com/docs/_static/images/logo_header.png",
+        "width": 300,
+        "height": 62
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/chipsee",
+        "https://twitter.com/ChipseeIPC",
+        "https://www.facebook.com/chipseeIPC",
+        "https://www.youtube.com/channel/UCLq5xGP_6Sbw5e0WzUlUgYQ"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "@id": "https://chipsee.com/docs/PCs/ESP32/P4/Manuals/Hardware/CS10600-ESP32P4-070P.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Chipsee Documentation",
+          "item": "https://chipsee.com/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Industrial Panel \u0026 Embedded PCs",
+          "item": "https://chipsee.com/docs/PCs/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Industrial HMI Displays Powered by Espressif",
+          "item": "https://chipsee.com/docs/PCs/ESP32/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "PPC-ESP32P4-070"
+        }
+      ]
+    }
+    </script>
+
+    <script async src="../../../../../_static/vendor/es-module-shims/1.8.0/es-module-shims.js"></script>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "../../../../../_static/vendor/three/0.155/build/three.module.js",
+          "three/addons/": "../../../../../_static/vendor/three/0.155/examples/jsm/"
+        }
+      }
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MP6B40CSCF"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MP6B40CSCF');
+    </script>
+    <!-- Ends Google tag (gtag.js) -->
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=deep-orange data-md-color-accent=deep-orange>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#PCs/ESP32/P4/Manuals/Hardware/CS10600-ESP32P4-070P" tabindex="1" class="md-skip"> Skip to content </a>
+  <header>
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+            <span class="md-header-nav__topic"> PPC-ESP32P4-070 </span>
+            <span class="md-header-nav__topic"> PPC-ESP32P4-070 </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <nav class="navbar fixed-top navbar-expand-lg bg-body-tertiary" data-md-component="header">
+    <div class="container">
+      <a class="navbar-brand pt-0" href="../../../../../index.html">
+        <img src="../../../../../_static/images/logo_dark.png" height="30" alt="logo">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav fs-6 me-auto">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle fw-bold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Industrial PCs
+            </a>
+            <ul class="dropdown-menu" id="nav-dropdown">
+              <li><a class="dropdown-item" href="../../../../Pi/index.html">Powered by Raspberry Pi</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="../../../../ARM/index-rockchip.html">Powered by Rockchip</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="../../../../NVIDIA/index.html">Powered by NVIDIA</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="../../../../ARM/index-nxp.html">Powered by NXP</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="../../../../ARM/index-stm.html">Powered by STMicroelectronics</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="../../../../ARM/AM335X/index.html">Powered by TI</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="../../../../Intel/index.html">Powered by INTEL</a></li>
+
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle fw-bold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Machines
+            </a>
+            <ul class="dropdown-menu" id="nav-dropdown-secondary">
+              <li>
+                <a class="dropdown-item" href="../../../../Pi/index.html#kiosks">Kiosks</a>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <li><a class="dropdown-item" href="../../../index.html">ESP32 HMI Display</a></li>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <a class="dropdown-item" href="../../../../MTK/index-ptv.html">Portable Touchscreen</a>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <a class="dropdown-item" href="../../../../MTK/index.html">Handhelds</a>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <a class="dropdown-item" href="../../../../../Displays/index.html">Displays</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item text-nowrap">
+            <a class="nav-link" href="https://chipsee.com" target="_blank">Shop
+              <svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 512 512" style="margin-bottom: 3px;"><path d="M352 0c-12.9 0-24.6 7.8-29.6 19.8s-2.2 25.7 6.9 34.9L370.7 96 201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L416 141.3l41.4 41.4c9.2 9.2 22.9 11.9 34.9 6.9s19.8-16.6 19.8-29.6V32c0-17.7-14.3-32-32-32H352zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z" fill="gray"/></svg>
+            </a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search" action="../../../../../search.html" method="GET">
+          <input class="form-control form-control-sm me-2" type="search" placeholder="Search" name="q" aria-label="Search">
+          <button class="btn btn-outline-success btn-sm" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+  
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+          <li class="md-tabs__item"><a href="../../../../../index.html" class="md-tabs__link">Chipsee</a></li>
+          <li class="md-tabs__item"><a href="../../../../index.html" class="md-tabs__link">Industrial Panel &amp; Embedded PCs</a></li>
+          <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Industrial HMI Displays Powered by Espressif</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">ON THIS PAGE</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#pcs-esp32-p4-manuals-hardware-cs10600-esp32p4-070p--page-root" class="md-nav__link">PPC-ESP32P4-070</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#product-overview" class="md-nav__link">Product Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#software-source-code-and-pin-definitions" class="md-nav__link">Software Source Code and Pin Definitions</a>
+        </li>
+        <li class="md-nav__item"><a href="#ordering-options" class="md-nav__link">Ordering Options</a>
+        </li>
+        <li class="md-nav__item"><a href="#hardware-features" class="md-nav__link">Hardware Features</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#optional-features" class="md-nav__link">Optional Features</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#power-input" class="md-nav__link">Power Input</a>
+        </li>
+        <li class="md-nav__item"><a href="#connectivity" class="md-nav__link">Connectivity</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#rs232-rs485-can-direct-gpio" class="md-nav__link">RS232/RS485/CAN/Direct GPIO</a>
+        </li>
+        <li class="md-nav__item"><a href="#isolated-gpio" class="md-nav__link">Isolated GPIO</a>
+        </li>
+        <li class="md-nav__item"><a href="#usb" class="md-nav__link">USB</a>
+        </li>
+        <li class="md-nav__item"><a href="#lan" class="md-nav__link">LAN</a>
+        </li>
+        <li class="md-nav__item"><a href="#wi-fi-and-bluetooth" class="md-nav__link">Wi-Fi and Bluetooth</a>
+        </li>
+        <li class="md-nav__item"><a href="#g-lte" class="md-nav__link">4G/LTE</a>
+        </li>
+        <li class="md-nav__item"><a href="#gps-gnss" class="md-nav__link">GPS/GNSS</a>
+        </li>
+        <li class="md-nav__item"><a href="#microsd-card" class="md-nav__link">MicroSD Card</a>
+        </li>
+        <li class="md-nav__item"><a href="#audio" class="md-nav__link">Audio</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mm-audio-in-out" class="md-nav__link">3.5 mm Audio In/Out</a>
+        </li>
+        <li class="md-nav__item"><a href="#internal-speaker" class="md-nav__link">Internal Speaker</a>
+        </li>
+        <li class="md-nav__item"><a href="#buzzer" class="md-nav__link">Buzzer</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#button-and-status-led" class="md-nav__link">Button and Status LED</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#status-led" class="md-nav__link">Status LED</a>
+        </li>
+        <li class="md-nav__item"><a href="#button" class="md-nav__link">Button</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#mounting-procedure" class="md-nav__link">Mounting Procedure</a>
+        </li>
+        <li class="md-nav__item"><a href="#mechanical-specifications" class="md-nav__link">Mechanical Specifications</a>
+        </li>
+        <li class="md-nav__item"><a href="#disclaimer" class="md-nav__link">Disclaimer</a>
+        </li>
+        <li class="md-nav__item"><a href="#technical-support" class="md-nav__link">Technical Support</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <a class="md-content__button md-icon pdf-download" download="" href="PPC-ESP32P4-070.pdf" style="margin:0;float:right;" title="Download PDF"><img alt="Download PDF" height="40" src="../../../../../_static/images/pdf_download.svg" width="40"/></a><section id="product">
+<span id="ppc-esp32p4-070"></span><h1 id="pcs-esp32-p4-manuals-hardware-cs10600-esp32p4-070p--page-root">PPC-ESP32P4-070<a class="headerlink" href="#pcs-esp32-p4-manuals-hardware-cs10600-esp32p4-070p--page-root" title="Link to this heading">¶</a></h1>
+<p class="html-only rubric"><em>Version 1.0</em></p>
+<div class="row html-only g-0" data-bs-target="#imageModal" data-bs-toggle="modal" id="gallery"><div class="col-12 col-md-6 col-xxl-3 html-only" style="cursor: pointer;"><p><img alt="Front View" class="product-img" src="../../../../../_images/CS10600-ESP32P4-070P-Front.jpg"/></p>
+</div><div class="col-12 col-md-6 col-xxl-3 html-only" style="cursor: pointer;"><p><img alt="Rear View" class="product-img" src="../../../../../_images/CS10600-ESP32P4-070P-Rear.jpg"/></p>
+</div><div class="col-12 col-md-6 col-xxl-3 html-only" style="cursor: pointer;"><p><img alt="Side View 1" class="product-img" src="../../../../../_images/CS10600-ESP32P4-070P-Side1.jpg"/></p>
+</div><div class="col-12 col-md-6 col-xxl-3 html-only" style="cursor: pointer;"><p><img alt="Side View 2" class="product-img" src="../../../../../_images/CS10600-ESP32P4-070P-Side2.jpg"/></p>
+</div></div><section id="product-overview">
+<h2 id="product-overview">Product Overview<a class="headerlink" href="#product-overview" title="Link to this heading">¶</a></h2>
+<p>The PPC-ESP32P4-070 Panel HMI Display (PN: CS10600-ESP32P4-070P) is a programmable capacitive touch HMI display featuring an ESP32 P4 processor. The product features an ABS plastic enclosure with panel and VESA mounting options.</p>
+<p>It features a 7.0” IPS LCD with a maximum brightness of 400 cd/m<sup>2</sup>. The touch screen is a responsive capacitive screen and supports multi-touch.</p>
+<p>The product is powered by an ESP32-P4 processor, making it suitable for applications such as:</p>
+<ul class="simple">
+<li><p>Smart Home</p></li>
+<li><p>Industrial Automation</p></li>
+<li><p>Healthcare</p></li>
+<li><p>Consumer Electronics</p></li>
+<li><p>Smart Agriculture</p></li>
+<li><p>Retail Self-Service Terminals (POS, Vending Machines)</p></li>
+<li><p>Service Robots</p></li>
+<li><p>Multimedia Player</p></li>
+<li><p>High-Speed USB Host and Device</p></li>
+<li><p>Smart Voice Interaction Terminal</p></li>
+<li><p>Edge Vision AI Processor</p></li>
+<li><p>HMI Control Panel</p></li>
+</ul>
+<p>The product can be programmed with ESP-IDF, ESPHome and other ESP32 ecosystem tools and frameworks that support the ESP32-P4. We  provide the firmware source code written in ESP-IDF to customers who need it.</p>
+<p><p class="page-break" style="margin: 0"></p></p>
+</section>
+<section id="software-source-code-and-pin-definitions">
+<h2 id="software-source-code-and-pin-definitions">Software Source Code and Pin Definitions<a class="headerlink" href="#software-source-code-and-pin-definitions" title="Link to this heading">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>We provide source code of the firmware to you when you place an order.</strong> Please contact <a class="reference external" href="mailto:support%40chipsee.com">support<span>@</span>chipsee<span>.</span>com</a>, provide your order number and username to obtain the source code. If you have other questions you can ask us too.</p>
+</div>
+<p>The source code includes:</p>
+<ol class="arabic simple">
+<li><p>How to build and flash the firmware for development; how to merge-bin a single firmware file for mass production</p></li>
+<li><p>ESP-IDF driver components for each peripheral</p></li>
+</ol>
+<table id="id1" style="width: 100%">
+<caption><span class="caption-number">Table 525 </span><span class="caption-text">Peripheral Driver Components (ESP-IDF)</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 33.0%"/>
+<col style="width: 33.0%"/>
+<col style="width: 34.0%"/>
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>Board &amp; Pin Definitions</p></td>
+<td><p>MIPI-DSI Display &amp; Backlight</p></td>
+<td><p>Touch (GT911)</p></td>
+</tr>
+<tr class="row-even"><td><p>USB 2.0 Host</p></td>
+<td><p>Audio Codec</p></td>
+<td><p>Buzzer</p></td>
+</tr>
+<tr class="row-odd"><td><p>Status LED</p></td>
+<td><p>Wi-Fi / BLE (ESP32-C6, optional)</p></td>
+<td><p>RTC</p></td>
+</tr>
+<tr class="row-even"><td><p>MicroSD Card</p></td>
+<td><p>RS232</p></td>
+<td><p>RS485</p></td>
+</tr>
+<tr class="row-odd"><td><p>CAN 2.0</p></td>
+<td><p>3.3V External GPIO</p></td>
+<td><p>IO Expander</p></td>
+</tr>
+<tr class="row-even"><td><p>Isolated I/O</p></td>
+<td><p>Ethernet</p></td>
+<td><p>GPS/GNSS (optional)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Gyroscope (optional)</p></td>
+<td><p>FRAM (optional)</p></td>
+<td><p>4G/LTE (optional)</p></td>
+</tr>
+</tbody>
+</table>
+<ol class="arabic simple" start="3">
+<li><p>GUI demo code for common usages:</p></li>
+</ol>
+<table id="id2" style="width: 100%">
+<caption><span class="caption-number">Table 526 </span><span class="caption-text">GUI Demo Code</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 33.0%"/>
+<col style="width: 33.0%"/>
+<col style="width: 34.0%"/>
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>Playing audio</p></td>
+<td><p>Recording audio</p></td>
+<td><p>Video playback</p></td>
+</tr>
+<tr class="row-even"><td><p>BLE (GATT, throughput, BTHome)</p></td>
+<td><p>ESP32-C6 firmware OTA (via SDIO)</p></td>
+<td><p>Modbus RTU (master / slave)</p></td>
+</tr>
+<tr class="row-odd"><td><p>4G/LTE connection</p></td>
+<td><p>GPS/GNSS location</p></td>
+<td><p>NTP time sync</p></td>
+</tr>
+<tr class="row-even"><td><p>Camera &amp; face detection (if applicable)</p></td>
+<td><p>And more</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The source code documents the exact ESP32-P4 IO pins and I2C addresses used by each peripheral, along with working examples in our firmware. You can refer to it to write your own app manually or with the help of a capable AI coding agent.</p>
+</section>
+<section id="ordering-options">
+<h2 id="ordering-options">Ordering Options<a class="headerlink" href="#ordering-options" title="Link to this heading">¶</a></h2>
+<p>Chipsee products can be customized during the ordering process. The product will be shipped with the pre-installed factory defaults if no extra requirements are specified. The table in the <a class="reference internal" href="#hardware-features">Hardware Features</a> section provides information about the default options bundled with the product.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can order <a class="reference external" href="https://chipsee.com/">PPC-ESP32P4-070</a> from the official <a class="reference external" href="https://chipsee.com/">Chipsee Store</a> or from your nearest distributor.</p>
+</div>
+<p><p class="page-break" style="margin: 0"></p></p>
+</section>
+<section id="hardware-features">
+<h2 id="hardware-features">Hardware Features<a class="headerlink" href="#hardware-features" title="Link to this heading">¶</a></h2>
+<p>The PPC-ESP32P4-070 Panel HMI Display offers a broad range of performance and connectivity features for flexible integration. Some of the key features are listed below.</p>
+<table id="id3" style="width: 100%">
+<caption><span class="caption-number">Table 527 </span><span class="caption-text">Key Features</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head" colspan="2"><p class="centered">
+<strong>PPC-ESP32P4-070</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>CPU</strong></p></td>
+<td><p>Dual-core 32-bit RISC-V, up to 400 MHz; single-core 32-bit LP RISC-V, up to 40 MHz</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Storage</strong></p></td>
+<td><p>32MB external SPI Flash</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>RAM</strong></p></td>
+<td><p>768 KB HP L2MEM + 32 KB LP SRAM + 8 KB SPM; 32MB in-package PSRAM</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>FRAM</strong></p></td>
+<td><p>Optional, not mounted by default</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Gyroscope</strong></p></td>
+<td><p>Optional, not mounted by default</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Display Size</strong></p></td>
+<td><p>7.0”</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Display Type</strong></p></td>
+<td><p>IPS LCD</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Display Resolution</strong></p></td>
+<td><p>1024 x 600</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Brightness</strong></p></td>
+<td><p>400 cd/m<sup>2</sup></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Touch Technology</strong></p></td>
+<td><p>Capacitive</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Touch Point</strong></p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Glass</strong></p></td>
+<td><p>1.0mm Tempered Glass</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>LAN</strong></p></td>
+<td><p>1 x 100Mbps LAN</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>PoE</strong></p></td>
+<td><p>Power over Ethernet 802.3af, optional, not mounted by default</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>WiFi/BT</strong></p></td>
+<td><p>WiFi 6, Bluetooth LE 5 <strong>(optional, ESP32-C6 is not mounted by default)</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>4G/LTE</strong></p></td>
+<td><p>Internal Cat 1 4G/LTE module, not mounted by default</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>GPS/GNSS</strong></p></td>
+<td><p>Optional, not mounted by default, through 4G/LTE module</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Audio</strong></p></td>
+<td><p>3.5mm audio in/out interface; 2W internal speaker</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Buzzer</strong></p></td>
+<td><p>Onboard buzzer, driven by I2C expanded IO</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>GPIO</strong></p></td>
+<td><p>8 channels isolated I/O, 4 x input and 4 x output. 4 x direct ESP32-P4 GPIO (non-isolated, 3.3V) <strong>(default)</strong>; up to 14 x 3.3V GPIO <strong>(optional, by configuring 2 x RS232, 2 x RS485 and 1 x CAN to 10 x 3.3V GPIO)</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>RS232</strong></p></td>
+<td><p>2 x RS232 <strong>(default)</strong>; up to 4 x RS232 <strong>(optional, by configuring RS485 to RS232)</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>RS485</strong></p></td>
+<td><p>2 x RS485 <strong>(default)</strong>; 2 x RS485 can be configured to 2 x RS232 <strong>(optional)</strong>, 120Ohm terminal resistor is NOT mounted by default, if you need it, please note us</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>CAN</strong></p></td>
+<td><p>1 x CAN <strong>(default)</strong>, bit rate up to 1Mbps, 120Ohm terminal resistor is NOT mounted by default, if you need it, please note us</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>USB</strong></p></td>
+<td><p>2 x USB 2.0 Type-A high-speed host ports; 1 x USB 1.1 Type-C port for firmware flashing and debugging; the type-C port supports powering the device while programming</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Micro SD card socket</strong></p></td>
+<td><p>1 x TF (micro SD) card slot</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>RTC</strong></p></td>
+<td><p>High-accuracy RTC with supercapacitor, can work 1 week after power off <strong>(default)</strong>. High accuracy RTC with lithium coin battery, can work 3 years after power off <strong>(optional)</strong>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Power Input</strong></p></td>
+<td><p>9V to 32V DC</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Current</strong></p></td>
+<td><p>260mA max at 15V, 200mA typical at 15V</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Power Consumption</strong></p></td>
+<td><p>4W max, 3W typical</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Operating Temp.</strong></p></td>
+<td><p>From -10°C to +60°C</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Enclosure material</strong></p></td>
+<td><p>ABS plastic</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dimensions</strong></p></td>
+<td><p>206 x 135 x 30mm</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Weight</strong></p></td>
+<td><p>430g</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Mounting</strong></p></td>
+<td><p>Panel, VESA</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Certification</strong></p></td>
+<td><p>CE, RoHS</p></td>
+</tr>
+</tbody>
+</table>
+<p><p class="page-break" style="margin: 0"></p></p>
+<section id="optional-features">
+<h3 id="optional-features">Optional Features<a class="headerlink" href="#optional-features" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>WiFi/Bluetooth: If Wi-Fi/Bluetooth connectivity is required, an ESP32-C6 module can be installed at the factory. The ESP32-C6 is not populated by default.</p></li>
+<li><p>4G/LTE: 4G/LTE (Cat 1) module is supported on this product, it’s not mounted by default, if you need the interface or the 4G/LTE module you can contact us when you place an order.</p></li>
+<li><p>GPS/GNSS is supported on this product, it’s not mounted by default. It is supported through a variant of the 4G/LTE module, if you need the interface you can contact us when you place an order.</p></li>
+<li><p>Gyroscope is supported but not mounted by default, if you need gyroscope, contact us before placing an order.</p></li>
+<li><p>FRAM (Ferroelectric Random Access Memory) is supported but not mounted by default, if you need FRAM, contact us before placing an order.</p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Installation, repair, and maintenance tasks should be performed by trained personnel only. Chipsee does not bear any responsibility for damage caused by inadequate handling of the product.</p>
+</div>
+<p><p class="page-break" style="margin: 0"></p></p>
+</section>
+</section>
+<section id="power-input">
+<h2 id="power-input">Power Input<a class="headerlink" href="#power-input" title="Link to this heading">¶</a></h2>
+<p>The PPC-ESP32P4-070 Panel HMI Display can be powered by an input voltage of 9V to 32V DC.</p>
+<p>The total power consumption is about 4W max, 3W typical, depending on the load and brightness.</p>
+<p>The power input is <strong>3-pin 3.81mm screw terminal</strong>, you can also use the USB-C port to power the product while programming.</p>
+<p class="text-center"><a class="reference internal" href="../../../../../_images/CS10600-ESP32P4-070P-Power-Adapter.jpg"><img alt="power_adapter_img" class="align-middle" src="../../../../../_images/CS10600-ESP32P4-070P-Power-Adapter.jpg" width="640"/></a></p>
+<p class="text-center"><em>Power Connector</em></p>
+<p class="text-center"><a class="reference internal" href="../../../../../_images/CS10600-ESP32P4-070P-Power-Conn.jpg"><img alt="power_conn_img" class="align-middle" src="../../../../../_images/CS10600-ESP32P4-070P-Power-Conn.jpg" width="640"/></a></p>
+<p class="text-center"><em>USB Power Input</em></p>
+<p>Note that the “<strong>+</strong>” sign represents the positive power input, the “<strong>-</strong>” terminal is shorted to the ground.</p>
+<table id="id4" style="width: 100%">
+<caption><span class="caption-number">Table 528 </span><span class="caption-text">Power Connector</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>Power Input Definition</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Pin Number</strong></p></td>
+<td><p><strong>Definition</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Pin 1</p></td>
+<td><p>Positive Input</p></td>
+<td><p>DC Power <strong>Positive Terminal</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Pin 2</p></td>
+<td><p>Negative Input</p></td>
+<td><p>DC Power <strong>Negative Terminal</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Pin 3</p></td>
+<td><p>Ground</p></td>
+<td><p><strong>Power System Ground</strong></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The system ground “<strong>G</strong>” is connected to power negative “<strong>-</strong>” on board.</p>
+<p>The product supports <strong>optional</strong> PoE (Power over Ethernet), it’s <strong>not</strong> mounted by default.</p>
+</div>
+<p><p class="page-break" style="margin: 0"></p></p>
+</section>
+<section id="connectivity">
+<h2 id="connectivity">Connectivity<a class="headerlink" href="#connectivity" title="Link to this heading">¶</a></h2>
+<p>There are many connectivity options available on the PPC-ESP32P4-070.</p>
+<section id="rs232-rs485-can-direct-gpio">
+<h3 id="rs232-rs485-can-direct-gpio">RS232/RS485/CAN/Direct GPIO<a class="headerlink" href="#rs232-rs485-can-direct-gpio" title="Link to this heading">¶</a></h3>
+<p>The product provides the following serial and CAN interfaces:</p>
+<ul class="simple">
+<li><p>2 x RS232 <strong>(default)</strong>; up to 4 x RS232 (<strong>optional</strong>, by configuring RS485 to RS232)</p></li>
+<li><p>2 x RS485 <strong>(default)</strong>; 2 x RS485 can be configured to 2 x RS232 <strong>(optional)</strong></p></li>
+<li><p>1 x CAN <strong>(default)</strong></p></li>
+<li><p>4 x direct ESP32-P4 GPIO</p></li>
+</ul>
+<table id="id5" style="width: 100%">
+<caption><span class="caption-number">Table 529 </span><span class="caption-text">RS232/RS485/CAN Direct GPIO Connector</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head" colspan="4"><p><strong>RS232 / RS485 / CAN / Direct GPIO Pin Definition</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Pin Number</strong></p></td>
+<td><p><strong>Definition</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+<td><p><strong>ESP32 P4 Pin</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Pin 16</p></td>
+<td><p>GPIO1</p></td>
+<td><p>Direct ESP32-P4 GPIO</p></td>
+<td><p>GPIO1</p></td>
+</tr>
+<tr class="row-even"><td><p>Pin 15</p></td>
+<td><p>GPIO32</p></td>
+<td><p>Direct ESP32-P4 GPIO</p></td>
+<td><p>GPIO32</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pin 14</p></td>
+<td><p>GPIO27</p></td>
+<td><p>Direct ESP32-P4 GPIO</p></td>
+<td><p>GPIO27</p></td>
+</tr>
+<tr class="row-even"><td><p>Pin 13</p></td>
+<td><p>GPIO23</p></td>
+<td><p>Direct ESP32-P4 GPIO</p></td>
+<td><p>GPIO23</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pin 12</p></td>
+<td><p>CAN_H</p></td>
+<td><p>CAN high signal</p></td>
+<td><p>GPIO22</p></td>
+</tr>
+<tr class="row-even"><td><p>Pin 11</p></td>
+<td><p>CAN_L</p></td>
+<td><p>CAN low signal</p></td>
+<td><p>GPIO21</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pin 10</p></td>
+<td><p>RS485_4-</p></td>
+<td><p>RS485 –(B) signal</p></td>
+<td><p>GPIO47</p></td>
+</tr>
+<tr class="row-even"><td><p>Pin 9</p></td>
+<td><p>RS485_4+</p></td>
+<td><p>RS485 +(A) signal</p></td>
+<td><p>GPIO48</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pin 8</p></td>
+<td><p>RS485_3-</p></td>
+<td><p>RS485 –(B) signal</p></td>
+<td><p>GPIO4</p></td>
+</tr>
+<tr class="row-even"><td><p>Pin 7</p></td>
+<td><p>RS485_3+</p></td>
+<td><p>RS485 +(A) signal</p></td>
+<td><p>GPIO5</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pin 6</p></td>
+<td><p>RS232_2_RXD</p></td>
+<td><p>RS232 RXD signal</p></td>
+<td><p>GPIO2</p></td>
+</tr>
+<tr class="row-even"><td><p>Pin 5</p></td>
+<td><p>RS232_2_TXD</p></td>
+<td><p>RS232 TXD signal</p></td>
+<td><p>GPIO3</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pin 4</p></td>
+<td><p>RS232_0_RXD</p></td>
+<td><p>RS232 RXD signal</p></td>
+<td><p>GPIO38</p></td>
+</tr>
+<tr class="row-even"><td><p>Pin 3</p></td>
+<td><p>RS232_0_TXD</p></td>
+<td><p>RS232 TXD signal</p></td>
+<td><p>GPIO37</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pin 2</p></td>
+<td><p>GND</p></td>
+<td><p>System ground</p></td>
+<td><p>GND</p></td>
+</tr>
+<tr class="row-even"><td><p>Pin 1</p></td>
+<td><p>3.3V/5V</p></td>
+<td><p>Power output</p></td>
+<td><p>3.3V/5V</p></td>
+</tr>
+</tbody>
+</table>
+<p class="text-center"><a class="reference internal" href="../../../../../_images/CS10600-ESP32P4-070P-Conn.jpg"><img alt="rs232_485_img" class="align-middle" src="../../../../../_images/CS10600-ESP32P4-070P-Conn.jpg" width="960"/></a></p>
+<p class="text-center"><em>RS232/RS485/CAN/Direct GPIO Connector</em></p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<ol class="arabic simple">
+<li><p>Pins 13 to 16 are direct ESP32-P4 GPIO signals. They are 3.3V logic and not 5V tolerant.</p></li>
+<li><p>Pin 1 is 5V by default, if you need 3.3V, you can <a class="reference external" href="https://chipsee.com/contact/"><strong>Contact us</strong></a> before shipping.</p></li>
+<li><p>RS485_3, RS485_4 automatically control input/output direction. They do not require software control.</p></li>
+<li><p>The 120 Ω termination resistor for the RS485 is <strong>not mounted</strong> by default.</p></li>
+<li><p>Each RS232, RS485, and CAN interface can be individually configured as 3.3V GPIOs (2 x 3.3V GPIOs per interface, up to 14 x 3.3V GPIOs in total including the 4 direct GPIOs).</p></li>
+<li><p>If you need a different configuration, you can <a class="reference external" href="https://chipsee.com/contact/"><strong>Contact us</strong></a> before shipping, we can make a customized version of these pins for you.</p></li>
+</ol>
+</div>
+<p><p class="page-break" style="margin: 0"></p></p>
+</section>
+<section id="isolated-gpio">
+<h3 id="isolated-gpio">Isolated GPIO<a class="headerlink" href="#isolated-gpio" title="Link to this heading">¶</a></h3>
+<p>The PPC-ESP32P4-070 Panel HMI Display has 8 optically isolated I/O channels, as shown in the figure below. These are controlled through an I2C GPIO expander at address 0x21.</p>
+<table id="id6" style="width: 100%">
+<caption><span class="caption-number">Table 530 </span><span class="caption-text">GPIO Connector Pin-out</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>Isolated GPIO Connector Pin Definition</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Pin Number</strong></p></td>
+<td><p><strong>Definition</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Pin 1</p></td>
+<td><p>VDD_24V (VDD_ISO)</p></td>
+<td><p>Isolated Power +5V ~ +24V Input (Should not exceed 24V)</p></td>
+</tr>
+<tr class="row-even"><td><p>Pin 2</p></td>
+<td><p>GND_ISO</p></td>
+<td><p>Isolated Ground</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pin 3</p></td>
+<td><p>OUT1</p></td>
+<td><p>Isolated Output 1</p></td>
+</tr>
+<tr class="row-even"><td><p>Pin 4</p></td>
+<td><p>OUT2</p></td>
+<td><p>Isolated Output 2</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pin 5</p></td>
+<td><p>OUT3</p></td>
+<td><p>Isolated Output 3</p></td>
+</tr>
+<tr class="row-even"><td><p>Pin 6</p></td>
+<td><p>OUT4</p></td>
+<td><p>Isolated Output 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pin 7</p></td>
+<td><p>IN1</p></td>
+<td><p>Isolated Input 1</p></td>
+</tr>
+<tr class="row-even"><td><p>Pin 8</p></td>
+<td><p>IN2</p></td>
+<td><p>Isolated Input 2</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pin 9</p></td>
+<td><p>IN3</p></td>
+<td><p>Isolated Input 3</p></td>
+</tr>
+<tr class="row-even"><td><p>Pin 10</p></td>
+<td><p>IN4</p></td>
+<td><p>Isolated Input 4</p></td>
+</tr>
+</tbody>
+</table>
+<p class="text-center"><a class="reference internal" href="../../../../../_images/CS10600-ESP32P4-070P-GPIO.jpg"><img alt="iso_gpio_img" class="align-middle" src="../../../../../_images/CS10600-ESP32P4-070P-GPIO.jpg" width="960"/></a></p>
+<p class="text-center"><em>Optical Isolated GPIO Connector</em></p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<ol class="arabic simple">
+<li><p>In order to use the Isolated Output, you need to add an external Isolated Power to the VDD_ISO and GND_ISO (between 5V and 24V). The power voltage should not exceed 24V.</p></li>
+<li><p>The output current can reach 500mA for every channel, but it also depends on the isolated source that supplies the power.</p></li>
+<li><p>In order to use the Isolated Input, you need to add a signal to the IN_X and GND_ISO. A 2.4KΩ resistor, as R6, has been added to limit the input current, as shown in the figure below. This resistor should work well for the 5-24V input signal. If your input signal is less than 5V, please change this input resistor. The reduced schematic is for reference purposes, if you need the precise resistor schematic, please contact us.</p></li>
+</ol>
+</div>
+<a class="text-center reference internal image-reference" href="../../../../../_images/GPIO_Schema.png"><img alt="../../../../../_images/GPIO_Schema.png" class="align-center text-center" src="../../../../../_images/GPIO_Schema.png" width="720"/>
+</a>
+<p class="text-center"><em>Isolated GPIO reduced schematic</em></p>
+<p><p class="page-break" style="margin: 0"></p></p>
+</section>
+<section id="usb">
+<h3 id="usb">USB<a class="headerlink" href="#usb" title="Link to this heading">¶</a></h3>
+<p>There are 2 x <strong>USB2.0 Type-A HOST connectors</strong> and 1 x <strong>Type-C connector</strong> onboard, as shown in the image below.</p>
+<p class="text-center"><a class="reference internal" href="../../../../../_images/CS10600-ESP32P4-070P-USB.jpg"><img alt="usb_img" class="align-middle" src="../../../../../_images/CS10600-ESP32P4-070P-USB.jpg" width="800"/></a></p>
+<p class="text-center"><em>USB2.0 Host and Type-C Ports</em></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>USB peripherals such as high-speed flash drives can be connected to the USB 2.0 host ports.</p></li>
+<li><p>Full/Low speed USB devices such as mice and keyboards <strong>cannot</strong> connect due to <strong>the limitation of USB Hub Host software stack</strong>, Espressif managed software stack doesn’t support Transaction Translator layer yet.</p></li>
+<li><p>The USB Type-C port is used for debugging and firmware flashing and supports powering the product.</p></li>
+</ul>
+</div>
+<p><p class="page-break" style="margin: 0"></p></p>
+</section>
+<section id="lan">
+<h3 id="lan">LAN<a class="headerlink" href="#lan" title="Link to this heading">¶</a></h3>
+<p><strong>LAN (RJ45) connector</strong> provides Ethernet connectivity over standardized Ethernet cable. The integrated Ethernet interface supports up to 100 Mbps data throughput.</p>
+<p>The product supports <strong>optional</strong> PoE (Power over Ethernet), it’s <strong>not</strong> mounted by default.</p>
+<p class="text-center"><a class="reference internal" href="../../../../../_images/CS10600-ESP32P4-070P-LAN.jpg"><img alt="lan_img" class="align-middle" src="../../../../../_images/CS10600-ESP32P4-070P-LAN.jpg" width="640"/></a></p>
+<p class="text-center"><em>RJ45 LAN Connector</em></p>
+<p><p class="page-break" style="margin: 0"></p></p>
+</section>
+<section id="wi-fi-and-bluetooth">
+<h3 id="wi-fi-and-bluetooth">Wi-Fi and Bluetooth<a class="headerlink" href="#wi-fi-and-bluetooth" title="Link to this heading">¶</a></h3>
+<p>When the optional Wi-Fi/Bluetooth configuration is selected, an ESP32-C6 module provides Wi-Fi and Bluetooth connectivity to the ESP32-P4 through SDIO.</p>
+<p>The ESP32-C6 operates as a coprocessor.</p>
+<p>Because PPC-ESP32P4-070 is housed in an enclosure, the internal ESP32-C6 UART programming interface is not externally accessible, so the ESP32-C6 firmware cannot be flashed directly over UART.</p>
+<p>At the factory before shipping, the ESP32-C6 is pre-flashed with firmware compiled from Espressif’s official ESP-Hosted repository.</p>
+<p>If you need to update the ESP32-C6 firmware later, you can write your own application on the ESP32-P4 to flash new firmware to the ESP32-C6 over SDIO (OTA).</p>
+<p><p class="page-break" style="margin: 0"></p></p>
+</section>
+<section id="g-lte">
+<h3 id="g-lte">4G/LTE<a class="headerlink" href="#g-lte" title="Link to this heading">¶</a></h3>
+<p>4G/LTE Cat 1 module is <strong>optional</strong>. If you place an order with 4G module included, we will also add a SIM card holder and a 4G/LTE antenna to enable 4G/LTE connectivity.</p>
+<p>The SIM card slot does <strong>NOT</strong> support hot-swapping. <strong>Power off</strong> the device before inserting or removing the SIM card.</p>
+<p class="text-center"><a class="reference internal" href="../../../../../_images/CS10600-ESP32P4-070P-SIM.jpg"><img alt="sim_img" class="align-middle" src="../../../../../_images/CS10600-ESP32P4-070P-SIM.jpg" width="640"/></a></p>
+<p class="text-center"><em>SIM Card Direction</em></p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>The product does not come shipped with the 4G/LTE module by default. If you need to use 4G/LTE, you can contact us when placing an order. We can install the necessary hardware for you.</p>
+</div>
+<p><p class="page-break" style="margin: 0"></p></p>
+</section>
+<section id="gps-gnss">
+<h3 id="gps-gnss">GPS/GNSS<a class="headerlink" href="#gps-gnss" title="Link to this heading">¶</a></h3>
+<p>GPS/GNSS is <strong>optional</strong>.</p>
+<p>Our 4G module has a variant that supports both 4G/LTE and GPS(GNSS).</p>
+<p>If you need GPS/GNSS you can contact us when placing an order, we will also prepare the GPS/GNSS antenna for you.</p>
+</section>
+<section id="microsd-card">
+<h3 id="microsd-card">MicroSD Card<a class="headerlink" href="#microsd-card" title="Link to this heading">¶</a></h3>
+<p>The PPC-ESP32P4-070 Panel HMI Display features 1 x <strong>TF Card (micro SD) slot</strong> (note the direction of the micro SD card). The product does not come shipped with the micro SD card by default.</p>
+<p class="text-center"><a class="reference internal" href="../../../../../_images/CS10600-ESP32P4-070P-TF.jpg"><img alt="tf_img" class="align-middle" src="../../../../../_images/CS10600-ESP32P4-070P-TF.jpg" width="640"/></a></p>
+<p class="text-center"><em>Micro SD Card Slot</em></p>
+<p><p class="page-break" style="margin: 0"></p></p>
+</section>
+<section id="audio">
+<h3 id="audio">Audio<a class="headerlink" href="#audio" title="Link to this heading">¶</a></h3>
+<section id="mm-audio-in-out">
+<h4 id="mm-audio-in-out">3.5 mm Audio In/Out<a class="headerlink" href="#mm-audio-in-out" title="Link to this heading">¶</a></h4>
+<p>The product features a 3.5mm audio connector as shown in the image below.</p>
+<p class="text-center"><a class="reference internal" href="../../../../../_images/CS10600-ESP32P4-070P-Audio.jpg"><img alt="audio_img" class="align-middle" src="../../../../../_images/CS10600-ESP32P4-070P-Audio.jpg" width="800"/></a></p>
+<p class="text-center"><em>Audio Connector</em></p>
+<p>This connector supports both earphone output and microphone input.</p>
+<p>There is no on board microphone for this product.</p>
+<p>After inserting a 3.5mm device, the on board speaker will be muted.</p>
+</section>
+<section id="internal-speaker">
+<h4 id="internal-speaker">Internal Speaker<a class="headerlink" href="#internal-speaker" title="Link to this heading">¶</a></h4>
+<p>The product also has an internal 2W speaker, meaning you can play music without an earphone, the sound can be played from the product directly.</p>
+</section>
+<section id="buzzer">
+<h4 id="buzzer">Buzzer<a class="headerlink" href="#buzzer" title="Link to this heading">¶</a></h4>
+<p>The product has an internal buzzer, suitable for playing beep sounds for alarms.</p>
+<p><p class="page-break" style="margin: 0"></p></p>
+</section>
+</section>
+</section>
+<section id="button-and-status-led">
+<h2 id="button-and-status-led">Button and Status LED<a class="headerlink" href="#button-and-status-led" title="Link to this heading">¶</a></h2>
+<section id="status-led">
+<h3 id="status-led">Status LED<a class="headerlink" href="#status-led" title="Link to this heading">¶</a></h3>
+<p>This product has a bi-color status LED. It is green whenever the product is powered on. The application can switch it to red through pin P16 of the on-board PCA9535 I/O expander (I2C address 0x21, on the I2C bus GPIO7 SDA / GPIO8 SCL): set P16 as an output and drive it low for red, high (or leave it as an input) for green only.</p>
+<p>P16 is bit 6 of port 1: configuration register 0x07, output register 0x03.</p>
+<p>The I/O expander also controls other on-board functions (touch reset, speaker enable, buzzer, isolated I/O). When changing P16, read the current register value first and change only bit 6.</p>
+<p class="text-center"><a class="reference internal" href="../../../../../_images/CS10600-ESP32P4-070P-Status.jpg"><img alt="status_led_img" class="align-middle" src="../../../../../_images/CS10600-ESP32P4-070P-Status.jpg" width="800"/></a></p>
+<p class="text-center"><em>Status LED</em></p>
+<p><p class="page-break" style="margin: 0"></p></p>
+</section>
+<section id="button">
+<h3 id="button">Button<a class="headerlink" href="#button" title="Link to this heading">¶</a></h3>
+<p>There is a PROG button for flashing firmware. Hold the button before and while connecting to a power supply, the ESP32P4 will enter firmware download mode. (After entering you may release the button and proceed to flash a firmware.)</p>
+<p class="text-center"><a class="reference internal" href="../../../../../_images/CS10600-ESP32P4-070P-Btn.jpg"><img alt="btn_img" class="align-middle" src="../../../../../_images/CS10600-ESP32P4-070P-Btn.jpg" width="800"/></a></p>
+<p class="text-center"><em>Button</em></p>
+<p><p class="page-break" style="margin: 0"></p></p>
+</section>
+</section>
+<section id="mounting-procedure">
+<h2 id="mounting-procedure">Mounting Procedure<a class="headerlink" href="#mounting-procedure" title="Link to this heading">¶</a></h2>
+<p>You can mount PPC-ESP32P4-070 with VESA mounting (<a class="reference internal" href="../../../../../TutorialGuide/mount_guide.html#vesa-mguide"><span class="std std-ref">guide</span></a>): <strong>75 x 75</strong> mm, 4 x <strong>M4</strong> (6mm) screws.</p>
+<p>You can mount PPC-ESP32P4-070 with PANEL mounting (<a class="reference internal" href="../../../../../TutorialGuide/mount_guide.html#panel-mguide"><span class="std std-ref">guide</span></a>).</p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>Do not apply excessive mechanical pressure to the display when mounting it in an enclosure.</p>
+</div>
+<p><p class="page-break" style="margin: 0"></p></p>
+</section>
+<section id="mechanical-specifications">
+<h2 id="mechanical-specifications">Mechanical Specifications<a class="headerlink" href="#mechanical-specifications" title="Link to this heading">¶</a></h2>
+<p>The outer mechanical dimensions of PPC-ESP32P4-070 are 206 x 135 x 30mm (W x H x D). Please refer to the technical drawing in the figures below for details related to the specific product measurements.</p>
+<p>The cutout dimensions of this 7 inch product are 197.5mm × 115.5mm.</p>
+<p class="text-center"><a class="reference internal" href="../../../../../_images/CS10600-070-TD.webp"><img alt="td_img" class="align-middle" src="../../../../../_images/CS10600-070-TD.webp" width="960"/></a></p>
+<p class="text-center"><em>Mechanical Drawing</em></p>
+<p><p class="page-break" style="margin: 0"></p></p>
+</section>
+<section id="disclaimer">
+<h2 id="disclaimer">Disclaimer<a class="headerlink" href="#disclaimer" title="Link to this heading">¶</a></h2>
+<p><strong>This document is provided strictly for informational purposes. Its contents are subject to change without notice. Chipsee assumes no responsibility for any errors that may occur in this document. Furthermore, Chipsee reserves the right to alter the hardware, software, and/or specifications set forth herein at any time without prior notice and undertakes no obligation to update the information contained in this document.</strong></p>
+<p><strong>While every effort has been made to ensure the accuracy of the information contained herein, this document is not guaranteed to be error-free. Further, it does not offer any warranties or conditions, whether expressed orally or implied in law, including implied warranties and conditions of merchantability or fitness for a particular purpose. We specifically disclaim any liability with respect to this document, and no contractual obligations are formed either directly or indirectly by this document.</strong></p>
+<p><strong>Despite our best efforts to maintain the accuracy of the information in this document, we assume no responsibility for errors or omissions, nor for damages resulting from the use of the information herein. Please note that Chipsee products are not authorized for use as critical components in life support devices or systems.</strong></p>
+</section>
+<section id="technical-support">
+<h2 id="technical-support">Technical Support<a class="headerlink" href="#technical-support" title="Link to this heading">¶</a></h2>
+<p>If you encounter any difficulties or have questions related to this document, we encourage you to refer to our other documentation for potential solutions. If you cannot find the solution you’re looking for, feel free to contact us. Please email Chipsee Technical Support at <a class="reference external" href="mailto:support%40chipsee.com"><strong>support<span>@</span>chipsee<span>.</span>com</strong></a>, providing all relevant information. We value your queries and suggestions and are committed to providing you with the assistance you require.</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="CS10600-ESP32P4-070E.html" title="EPC-ESP32P4-070"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> Previous </span> EPC-ESP32P4-070 </span>
+              </div>
+            </a>
+          
+          
+            <a href="CS12800-ESP32P4-101A.html" title="AIO-ESP32P4-101"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> Next </span> AIO-ESP32P4-101 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2026, Chipsee.
+              
+          </div>
+            Last updated on
+              Dec 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+    <script src="../../../../../_static/vendor/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script async src="../../../../../_static/js/material_custom.fb5da575.js"></script>
+
+    
+  <script src="../../../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

@@ -51,7 +51,7 @@
     <link rel="index" title="Index" href="../../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../../search.html" />
     <link rel="next" title="Industrial PCs Powered by NVIDIA" href="../../../../NVIDIA/index.html" />
-    <link rel="prev" title="EPC-ESP32P4-070" href="CS10600-ESP32P4-070E.html" />
+    <link rel="prev" title="PPC-ESP32P4-070" href="CS10600-ESP32P4-070P.html" />
     
   
    
@@ -391,40 +391,40 @@
 <li><p>ESP-IDF driver components for each peripheral</p></li>
 </ol>
 <table id="id1" style="width: 100%">
-<caption><span class="caption-number">Table 525 </span><span class="caption-text">Peripheral Driver Components (ESP-IDF)</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 531 </span><span class="caption-text">Peripheral Driver Components (ESP-IDF)</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 33.0%"/>
 <col style="width: 33.0%"/>
 <col style="width: 34.0%"/>
 </colgroup>
 <tbody>
-<tr class="row-odd"><td><p>MIPI-DSI Display &amp; Backlight</p></td>
-<td><p>Touch</p></td>
-<td><p>Audio chip</p></td>
+<tr class="row-odd"><td><p>Board &amp; Pin Definitions</p></td>
+<td><p>MIPI-DSI Display &amp; Backlight</p></td>
+<td><p>Touch (GT911)</p></td>
 </tr>
-<tr class="row-even"><td><p>Buzzer</p></td>
-<td><p>Wi-Fi/Bluetooth (ESP32-C6)</p></td>
+<tr class="row-even"><td><p>USB 2.0 Host</p></td>
+<td><p>Audio Codec</p></td>
+<td><p>Buzzer</p></td>
+</tr>
+<tr class="row-odd"><td><p>Status LED</p></td>
+<td><p>Wi-Fi / BLE (ESP32-C6, optional)</p></td>
 <td><p>RTC</p></td>
 </tr>
-<tr class="row-odd"><td><p>MicroSD Card</p></td>
+<tr class="row-even"><td><p>MicroSD Card</p></td>
 <td><p>RS232</p></td>
 <td><p>RS485</p></td>
 </tr>
-<tr class="row-even"><td><p>CAN</p></td>
-<td><p>USB Hub Host</p></td>
+<tr class="row-odd"><td><p>CAN 2.0</p></td>
+<td><p>Relay (optional)</p></td>
 <td><p>Ethernet</p></td>
 </tr>
-<tr class="row-odd"><td><p>Status LED</p></td>
-<td><p>External &amp; 3.3V GPIO (if applicable)</p></td>
-<td><p>IO expander (if applicable)</p></td>
-</tr>
-<tr class="row-even"><td><p>Relay (optional)</p></td>
-<td><p>Gyroscope (optional)</p></td>
-<td><p>4G/LTE (optional)</p></td>
-</tr>
-<tr class="row-odd"><td><p>GPS/GNSS (optional)</p></td>
+<tr class="row-even"><td><p>GPS/GNSS (optional)</p></td>
+<td><p>Gyroscope(optional)</p></td>
 <td><p>FRAM (optional)</p></td>
-<td><p>Camera (if applicable)</p></td>
+</tr>
+<tr class="row-odd"><td><p>4G/LTE (optional)</p></td>
+<td></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -432,7 +432,7 @@
 <li><p>GUI demo code for common usages:</p></li>
 </ol>
 <table id="id2" style="width: 100%">
-<caption><span class="caption-number">Table 526 </span><span class="caption-text">GUI Demo Code</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 532 </span><span class="caption-text">GUI Demo Code</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 33.0%"/>
 <col style="width: 33.0%"/>
@@ -443,16 +443,16 @@
 <td><p>Recording audio</p></td>
 <td><p>Video playback</p></td>
 </tr>
-<tr class="row-even"><td><p>BLE</p></td>
+<tr class="row-even"><td><p>BLE (GATT, throughput, BTHome)</p></td>
 <td><p>ESP32-C6 firmware OTA (via SDIO)</p></td>
-<td><p>Modbus</p></td>
+<td><p>Modbus RTU (master / slave)</p></td>
 </tr>
 <tr class="row-odd"><td><p>4G/LTE connection</p></td>
-<td><p>GPS location</p></td>
-<td><p>Camera &amp; face detection (if applicable)</p></td>
+<td><p>GPS/GNSS location</p></td>
+<td><p>NTP time sync</p></td>
 </tr>
-<tr class="row-even"><td><p>And more</p></td>
-<td></td>
+<tr class="row-even"><td><p>Camera &amp; face detection (if applicable)</p></td>
+<td><p>And more</p></td>
 <td></td>
 </tr>
 </tbody>
@@ -472,7 +472,7 @@
 <h2 id="hardware-features">Hardware Features<a class="headerlink" href="#hardware-features" title="Link to this heading">¶</a></h2>
 <p>The AIO-ESP32P4-101 HMI Display offers a broad range of performance and connectivity features for flexible integration. Some of the key features are listed below.</p>
 <table id="id3" style="width: 100%">
-<caption><span class="caption-number">Table 527 </span><span class="caption-text">Key Features</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 533 </span><span class="caption-text">Key Features</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
 <thead>
 <tr class="row-odd"><th class="head" colspan="2"><p class="centered">
 <strong>AIO-ESP32P4-101</strong></p></th>
@@ -624,7 +624,7 @@
 <p class="text-center"><em>RS232/RS485/CAN Connector</em></p>
 <p>The table below provides a detailed description of each pin and its function.</p>
 <table id="id4" style="width: 100%">
-<caption><span class="caption-number">Table 528 </span><span class="caption-text">RS232/RS485/CAN Connector</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 534 </span><span class="caption-text">RS232/RS485/CAN Connector</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
 <thead>
 <tr class="row-odd"><th class="head" colspan="4"><p><strong>RS232 / RS485 / CAN Pin Definition:</strong></p></th>
 </tr>
@@ -730,7 +730,7 @@
 <p>The ESP32-C6 operates as a coprocessor.</p>
 <p>Espressif’s official ESP-Hosted Wi-Fi and Bluetooth firmware will be flashed at the factory before shipping.</p>
 <table id="id5" style="width: 100%">
-<caption><span class="caption-number">Table 529 </span><span class="caption-text">ESP32-C6 Programming Connector Pin Definition</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 535 </span><span class="caption-text">ESP32-C6 Programming Connector Pin Definition</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 20.0%"/>
 <col style="width: 30.0%"/>
@@ -903,7 +903,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="CS10600-ESP32P4-070E.html" title="EPC-ESP32P4-070"
+            <a href="CS10600-ESP32P4-070P.html" title="PPC-ESP32P4-070"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -912,7 +912,7 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> Previous </span> EPC-ESP32P4-070 </span>
+                      class="md-footer-nav__direction"> Previous </span> PPC-ESP32P4-070 </span>
               </div>
             </a>
           
@@ -940,7 +940,7 @@
               
           </div>
             Last updated on
-              Dec 08, 2026.
+              Dec 10, 2026.
             <br/>
         </div>
       </div>
