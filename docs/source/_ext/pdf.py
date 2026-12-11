@@ -21,6 +21,7 @@ import json
 import posixpath
 import re
 from pathlib import Path
+from urllib.parse import urljoin
 
 from markupsafe import escape
 
@@ -59,11 +60,32 @@ def add_button(app, pagename, templatename, context, doctree) -> None:
     context["body"] = BUTTON.format(href=escape(href), icon=escape(icon)) + context["body"]
 
 
+def write_htaccess(app, pages: dict[str, dict]) -> None:
+    base_url = app.config.html_baseurl
+    if not base_url:
+        return
+    by_dir: dict[str, dict[str, str]] = {}
+    for info in pages.values():
+        directory, filename = posixpath.split(info["pdf"])
+        by_dir.setdefault(directory, {})[filename] = urljoin(base_url, info["html"])
+    for directory, entries in by_dir.items():
+        lines = ["<IfModule mod_headers.c>"]
+        for filename, canonical in sorted(entries.items()):
+            lines.append(f'  <Files "{filename}">')
+            lines.append(f'    Header set Link \'<{canonical}>; rel="canonical"\'')
+            lines.append("  </Files>")
+        lines.append("</IfModule>")
+        out = Path(app.outdir, directory, ".htaccess")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def write_manifest(app, exception) -> None:
     if exception is not None or app.builder.format != "html":
         return
     pages = {docname: info for docname in sorted(app.env.found_docs) if (info := pdf_info(app, docname))}
     Path(app.outdir, MANIFEST).write_text(json.dumps(pages, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    write_htaccess(app, pages)
 
 
 def setup(app):
