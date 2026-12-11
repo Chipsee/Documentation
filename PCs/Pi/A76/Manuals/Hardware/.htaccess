@@ -1,0 +1,41 @@
+<IfModule mod_headers.c>
+  <Files "CS-CM5-BOX.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/A76/Manuals/Hardware/CSRA5BOX.html>; rel="canonical"'
+  </Files>
+  <Files "EPC_PPC-CM5-070.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/A76/Manuals/Hardware/CS10600RA5070.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-CM5-050.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/A76/Manuals/Hardware/CS12720RA5050.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-CM5-070-D.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/A76/Manuals/Hardware/CS10600RA5070P-D.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-CM5-101.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/A76/Manuals/Hardware/CS12800RA5101.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-CM5-121.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/A76/Manuals/Hardware/CS10768RA5121.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-CM5-133.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/A76/Manuals/Hardware/CS19108RA5133.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-CM5-150.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/A76/Manuals/Hardware/CS10768RA5150.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-CM5-156.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/A76/Manuals/Hardware/CS19108RA5156.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-CM5-170.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/A76/Manuals/Hardware/CS12102RA5170.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-CM5-190.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/A76/Manuals/Hardware/CS12102RA5190.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-CM5-215.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/A76/Manuals/Hardware/CS19108RA5215.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-CM5-236.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/A76/Manuals/Hardware/CS19108RA5236.html>; rel="canonical"'
+  </Files>
+</IfModule>

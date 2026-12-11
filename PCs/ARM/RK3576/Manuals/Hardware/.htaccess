@@ -1,0 +1,44 @@
+<IfModule mod_headers.c>
+  <Files "AIO-RK3576-101.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3576/Manuals/Hardware/CS12800-RK3576-101A.html>; rel="canonical"'
+  </Files>
+  <Files "CS-RK3576-BOX.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3576/Manuals/Hardware/CS-RK3576-BOX.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-RK3576-050.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3576/Manuals/Hardware/CS12720-RK3576-050P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-RK3576-070.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3576/Manuals/Hardware/CS10600-RK3576-070P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-RK3576-101.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3576/Manuals/Hardware/CS12800-RK3576-101P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-RK3576-121.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3576/Manuals/Hardware/CS10768-RK3576-121P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-RK3576-133.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3576/Manuals/Hardware/CS19108-RK3576-133P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-RK3576-150.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3576/Manuals/Hardware/CS10768-RK3576-150P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-RK3576-156.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3576/Manuals/Hardware/CS19108-RK3576-156P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-RK3576-170.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3576/Manuals/Hardware/CS12102-RK3576-170P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-RK3576-185.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3576/Manuals/Hardware/CS19108-RK3576-185P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-RK3576-190.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3576/Manuals/Hardware/CS12102-RK3576-190P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-RK3576-215.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3576/Manuals/Hardware/CS19108-RK3576-215P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-RK3576-236.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3576/Manuals/Hardware/CS19108-RK3576-236P.html>; rel="canonical"'
+  </Files>
+</IfModule>

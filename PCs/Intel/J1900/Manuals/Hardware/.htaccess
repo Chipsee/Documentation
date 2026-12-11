@@ -1,0 +1,38 @@
+<IfModule mod_headers.c>
+  <Files "CS86-BOX-J1900.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Intel/J1900/Manuals/Hardware/CS86-BOX-J1900.html>; rel="canonical"'
+  </Files>
+  <Files "CS86-BOX-J1900_PRO.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Intel/J1900/Manuals/Hardware/CS86-BOX-J1900-PRO.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-J1900-101-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Intel/J1900/Manuals/Hardware/PPC-J1900-101-C.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-J1900-104-R.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Intel/J1900/Manuals/Hardware/PPC-J1900-104-R.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-J1900-121-R.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Intel/J1900/Manuals/Hardware/PPC-J1900-121-R.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-J1900-133-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Intel/J1900/Manuals/Hardware/PPC-J1900-133-C.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-J1900-150-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Intel/J1900/Manuals/Hardware/PPC-J1900-150-C.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-J1900-156-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Intel/J1900/Manuals/Hardware/PPC-J1900-156-C.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-J1900-170-R.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Intel/J1900/Manuals/Hardware/PPC-J1900-170-R.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-J1900-190-R.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Intel/J1900/Manuals/Hardware/PPC-J1900-190-R.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-J1900-215-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Intel/J1900/Manuals/Hardware/PPC-J1900-215-C.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-J1900-236-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Intel/J1900/Manuals/Hardware/PPC-J1900-236-C.html>; rel="canonical"'
+  </Files>
+</IfModule>

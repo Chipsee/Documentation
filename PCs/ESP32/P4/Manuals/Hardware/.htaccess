@@ -1,0 +1,17 @@
+<IfModule mod_headers.c>
+  <Files "AIO-ESP32P4-101.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ESP32/P4/Manuals/Hardware/CS12800-ESP32P4-101A.html>; rel="canonical"'
+  </Files>
+  <Files "EPC-ESP32P4-050.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ESP32/P4/Manuals/Hardware/CS12720-ESP32P4-050E.html>; rel="canonical"'
+  </Files>
+  <Files "EPC-ESP32P4-070.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ESP32/P4/Manuals/Hardware/CS10600-ESP32P4-070E.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-ESP32P4-050.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ESP32/P4/Manuals/Hardware/CS12720-ESP32P4-050P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-ESP32P4-070.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ESP32/P4/Manuals/Hardware/CS10600-ESP32P4-070P.html>; rel="canonical"'
+  </Files>
+</IfModule>

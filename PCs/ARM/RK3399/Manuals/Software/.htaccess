@@ -1,0 +1,11 @@
+<IfModule mod_headers.c>
+  <Files "Buildroot_Linux_Qt_5.14_OS_on_RK3399_User_Manual.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Software/Buildroot_Linux_Qt_5_14.html>; rel="canonical"'
+  </Files>
+  <Files "Debian_10_OS_on_RK3399_User_Manual.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Software/Debian_10.html>; rel="canonical"'
+  </Files>
+  <Files "Debian_11_OS_on_RK3399_User_Manual.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Software/Debian_11.html>; rel="canonical"'
+  </Files>
+</IfModule>

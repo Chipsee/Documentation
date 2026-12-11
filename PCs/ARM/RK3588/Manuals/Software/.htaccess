@@ -1,0 +1,8 @@
+<IfModule mod_headers.c>
+  <Files "Buildroot_Linux_Qt_5.15_OS_on_RK3588_User_Manual.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3588/Manuals/Software/Buildroot_Linux_Qt_5_15.html>; rel="canonical"'
+  </Files>
+  <Files "Debian_11_OS_on_RK3588_User_Manual.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3588/Manuals/Software/Debian_11.html>; rel="canonical"'
+  </Files>
+</IfModule>

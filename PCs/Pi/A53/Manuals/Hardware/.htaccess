@@ -1,0 +1,8 @@
+<IfModule mod_headers.c>
+  <Files "EPC_PPC-CM3-070.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/A53/Manuals/Hardware/CS10600RA070.html>; rel="canonical"'
+  </Files>
+  <Files "EPC_PPC-CM3-101.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/A53/Manuals/Hardware/CS12800RA101.html>; rel="canonical"'
+  </Files>
+</IfModule>

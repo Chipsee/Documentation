@@ -1,0 +1,14 @@
+<IfModule mod_headers.c>
+  <Files "Android_OS_on_AIO_CM4_User_Manual.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/Software/AIO156AndroidSystem.html>; rel="canonical"'
+  </Files>
+  <Files "Raspberry_Pi_OS_on_AIO_CM4_User_Manual.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/Software/AIO156StartGuide.html>; rel="canonical"'
+  </Files>
+  <Files "Raspberry_Pi_OS_on_CM4_User_Manual.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/Software/Debian.html>; rel="canonical"'
+  </Files>
+  <Files "Raspberry_Pi_OS_on_Raspberry_Pi_CM5_User_Manual.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/Pi/Software/CM5.html>; rel="canonical"'
+  </Files>
+</IfModule>

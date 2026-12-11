@@ -1,0 +1,17 @@
+<IfModule mod_headers.c>
+  <Files "Android_4_OS_on_iMX6Q_User_Manual.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX6Q/Manuals/Software/Android_43.html>; rel="canonical"'
+  </Files>
+  <Files "Android_6.0_OS_on_iMX6Q_User_Manual.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX6Q/Manuals/Software/Android_60.html>; rel="canonical"'
+  </Files>
+  <Files "Linux_Qt_5.5_OS_on_iMX6Q_User_Manual.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX6Q/Manuals/Software/Linux_Qt55.html>; rel="canonical"'
+  </Files>
+  <Files "Ubuntu_12.04_OS_on_iMX6Q_User_Manual.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX6Q/Manuals/Software/Ubuntu_12.html>; rel="canonical"'
+  </Files>
+  <Files "Ubuntu_14.04_OS_on_iMX6Q_User_Manual.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX6Q/Manuals/Software/Ubuntu_14.html>; rel="canonical"'
+  </Files>
+</IfModule>

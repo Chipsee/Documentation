@@ -1,0 +1,5 @@
+<IfModule mod_headers.c>
+  <Files "Ubuntu_24.04_OS_on_Jetson_Orin_NanoNX_User_Manual.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/NVIDIA/Jetson-Orin-Nano_NX/Manuals/Software/Ubuntu_24.html>; rel="canonical"'
+  </Files>
+</IfModule>

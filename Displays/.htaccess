@@ -1,0 +1,53 @@
+<IfModule mod_headers.c>
+  <Files "PIM-101-C.pdf">
+    Header set Link '<https://chipsee.com/docs/Displays/PIM-101-C.html>; rel="canonical"'
+  </Files>
+  <Files "PIM-125-C.pdf">
+    Header set Link '<https://chipsee.com/docs/Displays/PIM-125-C.html>; rel="canonical"'
+  </Files>
+  <Files "PIM-133-P.pdf">
+    Header set Link '<https://chipsee.com/docs/Displays/PIM-133-P.html>; rel="canonical"'
+  </Files>
+  <Files "PIM-150-C.pdf">
+    Header set Link '<https://chipsee.com/docs/Displays/PIM-150-C.html>; rel="canonical"'
+  </Files>
+  <Files "PIM-156-C.pdf">
+    Header set Link '<https://chipsee.com/docs/Displays/PIM-156-C.html>; rel="canonical"'
+  </Files>
+  <Files "PIM-156-P.pdf">
+    Header set Link '<https://chipsee.com/docs/Displays/PIM-156-C-P.html>; rel="canonical"'
+  </Files>
+  <Files "PIM-170-C.pdf">
+    Header set Link '<https://chipsee.com/docs/Displays/PIM-170-C.html>; rel="canonical"'
+  </Files>
+  <Files "PIM-170-P.pdf">
+    Header set Link '<https://chipsee.com/docs/Displays/PIM-170-P.html>; rel="canonical"'
+  </Files>
+  <Files "PIM-185-C.pdf">
+    Header set Link '<https://chipsee.com/docs/Displays/PIM-185-C.html>; rel="canonical"'
+  </Files>
+  <Files "PIM-185-P.pdf">
+    Header set Link '<https://chipsee.com/docs/Displays/PIM-185-P.html>; rel="canonical"'
+  </Files>
+  <Files "PIM-190-C.pdf">
+    Header set Link '<https://chipsee.com/docs/Displays/PIM-190-C.html>; rel="canonical"'
+  </Files>
+  <Files "PIM-190-P.pdf">
+    Header set Link '<https://chipsee.com/docs/Displays/PIM-190-P.html>; rel="canonical"'
+  </Files>
+  <Files "PIM-215-C.pdf">
+    Header set Link '<https://chipsee.com/docs/Displays/PIM-215-C.html>; rel="canonical"'
+  </Files>
+  <Files "PIM-215-P.pdf">
+    Header set Link '<https://chipsee.com/docs/Displays/PIM-215-P.html>; rel="canonical"'
+  </Files>
+  <Files "PIM-236-C.pdf">
+    Header set Link '<https://chipsee.com/docs/Displays/PIM-236-C.html>; rel="canonical"'
+  </Files>
+  <Files "PIM-236-P.pdf">
+    Header set Link '<https://chipsee.com/docs/Displays/PIM-236-P.html>; rel="canonical"'
+  </Files>
+  <Files "PIM-270-C.pdf">
+    Header set Link '<https://chipsee.com/docs/Displays/PIM-270-C.html>; rel="canonical"'
+  </Files>
+</IfModule>

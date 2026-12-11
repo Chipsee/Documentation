@@ -1,0 +1,56 @@
+<IfModule mod_headers.c>
+  <Files "EPC_PPC-A72-070-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Hardware/CS10600R070.html>; rel="canonical"'
+  </Files>
+  <Files "EPC_PPC-A72-101-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Hardware/CS12800R101.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A72-101.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Hardware/CS12800R101P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A72-121-P.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Hardware/CS10768R121P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A72-125-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Hardware/CS19108R125.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A72-133-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Hardware/CS19108R133.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A72-133-P.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Hardware/CS19108R133P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A72-150-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Hardware/CS10768R150.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A72-150-P.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Hardware/CS10768R150P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A72-156-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Hardware/CS19108R156.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A72-156-P.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Hardware/CS19108R156P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A72-170-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Hardware/CS12102R170P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A72-173-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Hardware/CS19108R173.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A72-185-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Hardware/CS19108R185P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A72-190-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Hardware/CS12102R190P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A72-215-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Hardware/CS19108R215.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A72-215-P.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Hardware/CS19108R215P2.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A72-236.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/RK3399/Manuals/Hardware/CS19108R236P.html>; rel="canonical"'
+  </Files>
+</IfModule>

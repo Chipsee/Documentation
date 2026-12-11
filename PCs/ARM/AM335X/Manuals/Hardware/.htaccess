@@ -1,0 +1,26 @@
+<IfModule mod_headers.c>
+  <Files "BBB-EXP7H.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/AM335X/Manuals/Hardware/BBB-EXP7H.html>; rel="canonical"'
+  </Files>
+  <Files "EPC_PPC-A8-050-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/AM335X/Manuals/Hardware/CS80480T050.html>; rel="canonical"'
+  </Files>
+  <Files "EPC_PPC-A8-070-R.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/AM335X/Manuals/Hardware/CS80480T070.html>; rel="canonical"'
+  </Files>
+  <Files "EPC_PPC-A8-070H-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/AM335X/Manuals/Hardware/CS10600T070.html>; rel="canonical"'
+  </Files>
+  <Files "EPC_PPC-A8-070HB-R.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/AM335X/Manuals/Hardware/CS80480T070-R233.html>; rel="canonical"'
+  </Files>
+  <Files "EPC_PPC-A8-080-R.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/AM335X/Manuals/Hardware/CS80600T080.html>; rel="canonical"'
+  </Files>
+  <Files "EPC_PPC-A8-097-C.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/AM335X/Manuals/Hardware/CS10768T097.html>; rel="canonical"'
+  </Files>
+  <Files "EPC_PPC-A8-101-R.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/AM335X/Manuals/Hardware/CS10600T101.html>; rel="canonical"'
+  </Files>
+</IfModule>

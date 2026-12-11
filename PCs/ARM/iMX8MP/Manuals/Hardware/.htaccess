@@ -1,0 +1,41 @@
+<IfModule mod_headers.c>
+  <Files "CS-A53-BOX.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX8MP/Manuals/Hardware/CS-IMX8MP-BOX.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A53-050.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX8MP/Manuals/Hardware/CS12720-IMX8MP-050P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A53-070.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX8MP/Manuals/Hardware/CS10600-IMX8MP-070P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A53-101.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX8MP/Manuals/Hardware/CS12800-IMX8MP-101P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A53-121.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX8MP/Manuals/Hardware/CS10768-IMX8MP-121P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A53-133.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX8MP/Manuals/Hardware/CS19108-IMX8MP-133P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A53-150.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX8MP/Manuals/Hardware/CS10768-IMX8MP-150P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A53-156.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX8MP/Manuals/Hardware/CS19108-IMX8MP-156P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A53-170.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX8MP/Manuals/Hardware/CS12102-IMX8MP-170P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A53-185.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX8MP/Manuals/Hardware/CS19108-IMX8MP-185P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A53-190.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX8MP/Manuals/Hardware/CS12102-IMX8MP-190P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A53-215.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX8MP/Manuals/Hardware/CS19108-IMX8MP-215P.html>; rel="canonical"'
+  </Files>
+  <Files "PPC-A53-236.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX8MP/Manuals/Hardware/CS19108-IMX8MP-236P.html>; rel="canonical"'
+  </Files>
+</IfModule>

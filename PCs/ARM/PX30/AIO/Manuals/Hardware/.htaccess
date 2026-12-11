@@ -1,0 +1,5 @@
+<IfModule mod_headers.c>
+  <Files "AIO-PX30-101.pdf">
+    Header set Link '<https://chipsee.com/docs/PCs/ARM/PX30/AIO/Manuals/Hardware/CS12800PX101A.html>; rel="canonical"'
+  </Files>
+</IfModule>
