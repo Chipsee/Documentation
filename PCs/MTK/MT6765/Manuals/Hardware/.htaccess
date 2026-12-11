@@ -1,5 +1,0 @@
-<IfModule mod_headers.c>
-  <Files "HPC-MT6765-101.pdf">
-    Header set Link '<https://chipsee.com/docs/PCs/MTK/MT6765/Manuals/Hardware/HPC-MT6765-101.html>; rel="canonical"'
-  </Files>
-</IfModule>

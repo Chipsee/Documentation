@@ -1,5 +1,0 @@
-<IfModule mod_headers.c>
-  <Files "EPC_PPC-A7-070HB-C.pdf">
-    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX6UL/Manuals/Hardware/CS10600U070.html>; rel="canonical"'
-  </Files>
-</IfModule>

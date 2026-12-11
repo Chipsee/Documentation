@@ -1,8 +1,0 @@
-<IfModule mod_headers.c>
-  <Files "Debian_8.10_OS_on_iMX6UL_User_Manual.pdf">
-    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX6UL/Manuals/Software/Debian.html>; rel="canonical"'
-  </Files>
-  <Files "Linux_Qt_5.5_OS_on_iMX6UL_User_Manual.pdf">
-    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX6UL/Manuals/Software/LinuxQT.html>; rel="canonical"'
-  </Files>
-</IfModule>

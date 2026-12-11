@@ -1,5 +1,0 @@
-<IfModule mod_headers.c>
-  <Files "Yocto_Linux_OS_on_STM32MP257F_User_Manual.pdf">
-    Header set Link '<https://chipsee.com/docs/PCs/ARM/STM32MP257F/Manuals/Software/Yocto_Linux.html>; rel="canonical"'
-  </Files>
-</IfModule>

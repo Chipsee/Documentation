@@ -1,8 +1,0 @@
-<IfModule mod_headers.c>
-  <Files "Android_12_OS_on_i.MX8MP_User_Manual.pdf">
-    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX8MP/Manuals/Software/Android_12.html>; rel="canonical"'
-  </Files>
-  <Files "Yocto_Linux_Qt_6.3_OS_on_i.MX8MP_User_Manual.pdf">
-    Header set Link '<https://chipsee.com/docs/PCs/ARM/iMX8MP/Manuals/Software/Yocto_Linux_QT_6_3.html>; rel="canonical"'
-  </Files>
-</IfModule>

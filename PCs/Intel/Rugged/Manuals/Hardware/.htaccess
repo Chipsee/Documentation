@@ -1,8 +1,0 @@
-<IfModule mod_headers.c>
-  <Files "PPC-101-A1X.pdf">
-    Header set Link '<https://chipsee.com/docs/PCs/Intel/Rugged/Manuals/Hardware/PPC-101-A1X.html>; rel="canonical"'
-  </Files>
-  <Files "PPC-156-B1X.pdf">
-    Header set Link '<https://chipsee.com/docs/PCs/Intel/Rugged/Manuals/Hardware/PPC-156-B1X.html>; rel="canonical"'
-  </Files>
-</IfModule>
