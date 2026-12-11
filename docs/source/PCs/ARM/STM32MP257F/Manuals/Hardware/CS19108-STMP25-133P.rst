@@ -74,10 +74,6 @@
                   :align: middle
                   :width: 800
 
-.. _product_link: https://chipsee.com/product/ppc-a35-133/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A35/CS19108-STMP25-133P/CS19108-STMP25-133P-Front.png
 
 .. |Front View| image:: /Media/ARM/A35/CS19108-STMP25-133P/CS19108-STMP25-133P-Front.jpg
@@ -93,7 +89,6 @@
                   :class: product-img                 
                   
 .. _PPC-A35-133:
-
 
 |product|
 #########
@@ -156,7 +151,6 @@
    |dimension_img|
 
    *Dimensions* (|product|)
-
 
 :pagebreak:`True`
 

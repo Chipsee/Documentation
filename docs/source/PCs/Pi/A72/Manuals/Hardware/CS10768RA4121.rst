@@ -8,10 +8,6 @@
 
 .. |PN| replace:: PN: CS10768RA4121
 
-.. _product_link: https://chipsee.com/product/PPC-CM4-121/
-
-.. |product_link| replace:: PPC-CM4-121
-
 .. |power_img| image:: /Media/Pi/A72/CS10768RA4121/CS10768RA4121-Power.jpg
                   :align: middle
                   :width: 480
@@ -35,7 +31,6 @@
 .. |usb_c_img| image:: /Media/Pi/A72/CS10768RA4121/CS10768RA4121-USB-C.jpg
                    :align: middle
                    :width: 192
-
 
 .. |tf_img| image:: /Media/Pi/A72/CS10768RA4121/CS10768RA4121-TF.jpg
                   :align: middle
@@ -79,8 +74,6 @@
 .. |Side View 2| image:: /Media/Pi/A72/CS10768RA4121/PPC-CM4-121-Side2.jpg
                   :class: product-img
 
-
-
 .. _PPC-CM4-121:
 
 |product|
@@ -100,7 +93,6 @@
    :figclass: align-center
 
    |productP| Technical Drawing
-
 
 :pagebreak:`True`
 

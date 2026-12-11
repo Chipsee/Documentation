@@ -6,10 +6,6 @@
 
 .. |PN| replace:: PN: PPC-10510U-150-C
 
-.. _product_link: https://chipsee.com/product/ppc-10510u-150-c/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/Intel/i5-i7-3865/150/PPC-10510U-150-C-Front.png
 
 .. |Front View| image:: /Media/Intel/i5-i7-3865/150/PPC-10510U-150-C-Front.jpg
@@ -25,7 +21,6 @@
                   :class: product-img 
                   
 .. _PPC-10510U-150-C:
-
 
 |product|
 #########

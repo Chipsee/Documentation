@@ -6,10 +6,6 @@
 
 .. |Product| replace:: The |product| Industrial Panel PC
 
-.. _product_link: https://chipsee.com/product/ppc-a9-121-u-c/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A9/CS10768F121-U/PPC-A9-121-U-C-Front.png
 
 .. |Front View| image:: /Media/ARM/A9/CS10768F121-U/PPC-A9-121-U-C-Front.jpeg
@@ -189,7 +185,6 @@ Audio Connector
 ===============
 
 |Product| features some audio peripherals, as well. It has 1 x **3.5mm audio output jack**.
-
 
 .. figure:: /Media/ARM/A9/CS10768F121-U/Audio.jpeg
   :figclass: align-center

@@ -100,10 +100,6 @@
                    :align: middle
                    :width: 384
 
-.. _product_link: https://chipsee.com/product/ppc-A76-070/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A76/CS10600-RK3588-070P/CS10600-RK3588-070P-Front.png
 
 .. |Front View| image:: /Media/ARM/A76/CS10600-RK3588-070P/CS10600-RK3588-070P-Front.jpg
@@ -117,7 +113,6 @@
 
 .. |Side View 2| image:: /Media/ARM/A76/CS10600-RK3588-070P/CS10600-RK3588-070P-Side2.jpg
                   :class: product-img                  
-
 
 .. _PPC-A76-070:
 

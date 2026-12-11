@@ -98,10 +98,6 @@
                    :align: middle
                    :width: 384
 
-.. _product_link: https://chipsee.com/product/cs-a76-box/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A76/CS-RK3588-BOX/CS-RK3588-BOX-Front.png
 
 .. |Front View| image:: /Media/ARM/A76/CS-RK3588-BOX/CS-RK3588-BOX-Front.jpg
@@ -115,7 +111,6 @@
 
 .. |Side View 2| image:: /Media/ARM/A76/CS-RK3588-BOX/CS-RK3588-BOX-Side2.jpg
                   :class: product-img                  
-
 
 .. _CS-A76-BOX:
 

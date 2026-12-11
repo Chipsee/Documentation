@@ -8,10 +8,6 @@
 
 .. |PN| replace:: PN: CS19108RA5215
 
-.. _product_link: https://chipsee.com/product/ppc-cm5-215/
-
-.. |product_link| replace:: PPC-CM5-215
-
 .. |wifi_img| image:: /Media/Pi/A76/CS19108RA5215/CS19108RA5215-Wifi.jpg
                   :align: middle
                   :width: 480

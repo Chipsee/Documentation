@@ -6,10 +6,6 @@
 
 .. |Product| replace:: The |product| industrial Pi PC
 
-.. _product_link: https://chipsee.com/product/aio-cm4-101/
-
-.. |product_link| replace:: AIO-CM4-101
-
 .. |Cover PNG| image:: /Media/Pi/AIO/CS12800RA4101A/CS12800RA4101A-Front.png
 
 .. |Front View| image:: /Media/Pi/AIO/CS12800RA4101A/CS12800RA4101A-Front.jpeg

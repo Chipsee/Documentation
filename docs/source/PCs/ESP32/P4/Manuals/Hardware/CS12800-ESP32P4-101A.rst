@@ -15,10 +15,6 @@
 
 .. |overview_desc| replace:: |Product| (|PN|) is an all-in-one programmable capacitive touch HMI display featuring an ESP32 P4 processor. The product features a lightweight plastic enclosure available in black or white. It can be used as a portable device or mounted in a fixed location.
 
-.. _product_link: https://chipsee.com/product/aio-esp32p4-101/
-
-.. |product_link| replace:: AIO-ESP32P4-101
-
 .. |power_conn_img| image:: /Media/ESP32/CS12800-ESP32P4-101A/CS12800-ESP32P4-101A-Power-Conn.jpg
                           :align: middle
                           :width: 480

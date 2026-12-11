@@ -6,10 +6,6 @@
 
 .. |Product| replace:: The |product| industrial Pi PC
 
-.. _product_link: https://chipsee.com/product/aio-cm4-156/
-
-.. |product_link| replace:: AIO-CM4-156
-
 .. |Cover PNG| image:: /Media/Pi/AIO/CS19108RA4156A/CS19108RA4156A-Front.png
 
 .. |Front View| image:: /Media/Pi/AIO/CS19108RA4156A/CS19108RA4156A-Front.jpeg

@@ -8,11 +8,6 @@
 .. |Product| replace:: The |product| fully rugged tablet PC
 
 ..
-  .. _product_link: https://chipsee.com/product/ppc-101-a1x/
-
-.. _product_link: https://chipsee.com
-
-.. |product_link| replace:: |product|
 
 .. |Front View| image:: /Media/Intel/Rugged/PPC-101-A1X/PPC-101-A1X-Front.jpg
                   :class: product-img
@@ -49,10 +44,6 @@ Ordering Options
 ================
 
 Most of the Chipsee products can be customized during the ordering process. The product will be shipped with the factory defaults if no extra requirements are specified. The table in the `Hardware Features`_ section lists the default and optional features of the product.
-
-.. note::
-  
-  You can order |product_link|_ from the official |cstore|_ or from your nearest distributor.
 
 Operating System
 ----------------

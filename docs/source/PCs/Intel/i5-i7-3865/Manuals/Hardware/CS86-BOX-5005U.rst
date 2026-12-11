@@ -4,9 +4,6 @@
 
 .. |PN| replace:: PN: CS86-BOX-5005U
 
-.. _product_link: https://chipsee.com/product/cs86-box-5005u
-
-.. |product_link| replace:: |product|
                   
 .. |cpu_name| replace:: i3 5005U
 

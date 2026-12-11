@@ -70,14 +70,9 @@
                   :align: middle
                   :width: 640
 
-
 .. |td_img| image:: /Media/ARM/RK3576/CS12102-RK3576-190P/CS12102-RK3576-190P-TD.png
                   :align: middle
                   :width: 1024
-
-.. _product_link: https://chipsee.com/product/ppc-rk3576-190/
-
-.. |product_link| replace:: |product|
 
 .. |Cover PNG| image:: /Media/ARM/RK3576/CS12102-RK3576-190P/CS12102-RK3576-190P-Front.png
 
@@ -94,7 +89,6 @@
                   :class: product-img                 
 
 .. _PPC-RK3576-190:
-
 
 |product|
 #########

@@ -74,10 +74,6 @@
                    :align: middle
                    :width: 384
 
-.. _product_link: https://chipsee.com/product/cs-rk3568-box/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A55/CS-RK3568-BOX/CS-RK3568-BOX-Front.png
 
 .. |Front View| image:: /Media/ARM/A55/CS-RK3568-BOX/CS-RK3568-BOX-Front.jpg
@@ -91,7 +87,6 @@
 
 .. |Side View 2| image:: /Media/ARM/A55/CS-RK3568-BOX/CS-RK3568-BOX-Side2.jpg
                   :class: product-img                  
-
 
 .. _CS-A55-BOX:
 

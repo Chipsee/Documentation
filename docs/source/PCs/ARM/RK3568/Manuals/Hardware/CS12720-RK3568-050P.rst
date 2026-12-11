@@ -45,7 +45,6 @@
                   :align: middle
                   :width: 384
 
-
 .. |USB2_img| image:: /Media/ARM/A55/CS12800-RK3568-050P/CS12800-RK3568-050P-USB2.jpg
                    :align: middle
                    :width: 384
@@ -61,10 +60,6 @@
 .. |PROG_btn_img| image:: /Media/ARM/A55/CS12800-RK3568-050P/CS12800-RK3568-050P-Prog-Button.jpg
                   :align: middle
                   :width: 384
-
-.. _product_link: https://chipsee.com/product/ppc-a55-050/
-
-.. |product_link| replace:: |product|
 
 .. |Cover PNG| image:: /Media/ARM/A55/CS12800-RK3568-050P/PPC-A55-050-C-Front.png
 

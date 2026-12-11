@@ -10,10 +10,6 @@
 
 .. |PN| replace:: PN: CS-D215P
 
-.. _product_link: https://chipsee.com/product/pim-215-p/
-
-.. |product_link| replace:: PIM-215-P
-
 .. |Cover PNG| image:: /Media/Displays/PIM-215-P/pim-215p-front.png
 
 .. |Front View| image:: /Media/Displays/PIM-215-P/pim-215p-front.jpg

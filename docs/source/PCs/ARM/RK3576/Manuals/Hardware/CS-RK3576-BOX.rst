@@ -76,10 +76,6 @@
                   :align: middle
                   :width: 960
 
-.. _product_link: https://chipsee.com/product/cs-rk3576-box/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/RK3576/CS-RK3576-BOX/CS-RK3576-BOX-Front.png
 
 .. |Front View| image:: /Media/ARM/RK3576/CS-RK3576-BOX/CS-RK3576-BOX-Front.jpg

@@ -48,10 +48,6 @@
                   :align: middle
                   :width: 384
 
-.. _product_link: https://chipsee.com/product/ppc-a72-170-c/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A72/CS12102R170P/CS12102R170P-Front.png
 
 .. |Front View| image:: /Media/ARM/A72/CS12102R170P/CS12102R170P-Front.jpg

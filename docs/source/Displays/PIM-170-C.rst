@@ -12,10 +12,6 @@
 
 .. |Product| replace:: The |product| industrial display
 
-.. _product_link: https://chipsee.com/product/pim170c/
-
-.. |product_link| replace:: PIM-170-C
-
 .. |Cover PNG| image:: /Media/Displays/PIM-170-C/pim-170-front.png
 
 .. |Front View| image:: /Media/Displays/PIM-170-C/pim-170-front.png

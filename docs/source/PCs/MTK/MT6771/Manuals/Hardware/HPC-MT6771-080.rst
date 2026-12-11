@@ -6,10 +6,6 @@
 
 .. |PN| replace:: PN: |product|
 
-.. _product_link: https://chipsee.com/product/hpc-mt6771-080/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/MTK/MT6771/080/HPC-MT6771-080-Front.png
 
 .. |Front View| image:: /Media/MTK/MT6771/080/HPC-MT6771-080-Front.jpg
@@ -25,7 +21,6 @@
                   :class: product-img 
                   
 .. _HPC-MT6771-080:
-
 
 |product|
 #########
@@ -49,7 +44,6 @@ Standard Accessories
 * 1 x 5V/3A Charger.
 * 1 x Hand strap.
 * 1 x Screen Protector
-
 
 .. image:: /Media/MTK/MT6771/080/HPC-MT6771-080-Accessory.jpg
    :align: center
@@ -162,7 +156,6 @@ The bottom pogo pin supports charging the device in a dock, here is the pin defi
 
 An **optional** dock is available for this product, it has 2 USB-A ports and an Ethernet port, it can also be used to charge the product.
 
-
 .. image:: /Media/MTK/MT6771/080/HPC-MT6771-080-Dock2.jpg
    :align: center
    :width: 360
@@ -185,7 +178,6 @@ There is a Serial Chat app installed in the Android system, you can use a mini U
    :align: center
    :width: 800
    :alt: mini-usb-rs232
-
 
 :pagebreak:`True`
 

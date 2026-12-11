@@ -12,10 +12,6 @@
 
 .. |gpio_desc| replace:: The GPIO has been Opt-Isolated and it uses the 24V Logic by default. The GPIO is driven by the on board VDD, you do not need an external isolated power input.
 
-.. _product_link: https://chipsee.com/product/epca897c/
-
-.. |product_link| replace:: EPC/PPC-A8-097-C
-
 .. |Cover PNG| image:: /Media/ARM/A8/CS10768T097/PPC-A8-097-C-Front.png
 
 .. |Front View| image:: /Media/ARM/A8/CS10768T097/PPC-A8-097-C-Front.jpeg
@@ -33,7 +29,6 @@
                   :alt: Rear View (Embedded Variant)
 
 .. _EPC/PPC-A8-097-C:
-
 
 |product|
 #########
@@ -85,7 +80,6 @@ The table below offers more detailed description of every pin and its definition
    :width: 100%
    :class: align-center
    :widths: auto
-
 
    +-----------------------------------------------------------------------------------------------------------+
    | **RS232 / RS485 / CAN Pin Definition:**                                                                   |
@@ -175,7 +169,6 @@ product measurements.
    :figclass: align-center
 
    |productE| *Technical Drawing*
-
 
 |productP|
 ----------

@@ -48,10 +48,6 @@
                   :align: middle
                   :width: 384
 
-.. _product_link: https://chipsee.com/product/ppc-a72-185-c/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A72/CS19108R185P/CS19108R185P-Front.png
 
 .. |Front View| image:: /Media/ARM/A72/CS19108R185P/CS19108R185P-Front.jpg

@@ -8,10 +8,6 @@
 
 .. |cap_screen_conn| replace:: FPC connector
 
-.. _product_link: https://chipsee.com/product/ppc-cm5-070-d/
-
-.. |product_link| replace:: PPC-CM5-070-D
-
 .. |wifi_img| image:: /Media/Pi/A76/CS10600RA5070P-D/CS10600RA5070P-D-WIFI.jpg
                   :align: middle
                   :width: 480

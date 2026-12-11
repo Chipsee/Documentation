@@ -6,10 +6,6 @@
 
 .. |Product| replace:: The |product| Industrial PC
 
-.. _product_link: https://chipsee.com/product/aio-px30-101/
-
-.. |product_link| replace:: AIO-PX30-101
-
 .. |Cover PNG| image:: /Media/ARM/A35/AIO/CS12800PX101A/CS12800PX101A-Front.png
 
 .. |Front View| image:: /Media/ARM/A35/AIO/CS12800PX101A/CS12800PX101A-Front.jpg

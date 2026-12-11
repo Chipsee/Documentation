@@ -15,10 +15,6 @@
 
 .. |overview_desc| replace:: |Product| (|PN|) is a programmable capacitive touch HMI display featuring an ESP32 P4 processor. The product features an ABS plastic enclosure with panel and VESA mounting options.
 
-.. _product_link: https://chipsee.com/
-
-.. |product_link| replace:: PPC-ESP32P4-070
-
 .. |power_conn_img| image:: /Media/ESP32/CS10600-ESP32P4-070P/CS10600-ESP32P4-070P-Power-Conn.jpg
                            :align: middle
                            :width: 640

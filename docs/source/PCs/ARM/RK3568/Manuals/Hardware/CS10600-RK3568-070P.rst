@@ -76,10 +76,6 @@
                    :align: middle
                    :width: 384
 
-.. _product_link: https://chipsee.com/product/ppc-a55-070/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A55/CS10600-RK3568-070P/CS10600RK3568070P-Front.png
 
 .. |Front View| image:: /Media/ARM/A55/CS10600-RK3568-070P/CS10600RK3568070P-Front.jpg
@@ -93,7 +89,6 @@
 
 .. |Side View 2| image:: /Media/ARM/A55/CS10600-RK3568-070P/CS10600RK3568070P-Side2.jpg
                   :class: product-img                  
-
 
 .. _PPC-A55-070:
 

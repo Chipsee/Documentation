@@ -6,10 +6,6 @@
 
 .. |PN| replace:: PN: |product|
 
-.. _product_link: https://chipsee.com/product/hpc-MT6765-101/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/MTK/MT6765/101/HPC-MT6765-101-Front.png
 
 .. |Front View| image:: /Media/MTK/MT6765/101/HPC-MT6765-101-Front.jpg
@@ -25,7 +21,6 @@
                   :class: product-img 
                   
 .. _HPC-MT6765-101:
-
 
 |product|
 #########
