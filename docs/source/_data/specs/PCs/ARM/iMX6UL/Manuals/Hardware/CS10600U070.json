@@ -5,14 +5,18 @@
       "slug": "epc-a7-070hb-c",
       "title": "EPC-A7-070HB-C",
       "pn": "CS10600U070E",
-      "shop_url": "https://chipsee.com/product/epca7070hc/"
+      "shop_url": "https://chipsee.com/product/epca7070hc/",
+      "price": "212.00",
+      "currency": "USD"
     },
     {
       "id": 74,
       "slug": "ppc-a7-070hb-c",
       "title": "PPC-A7-070HB-C",
       "pn": "CS10600U070P",
-      "shop_url": "https://chipsee.com/product/epca7070hc/"
+      "shop_url": "https://chipsee.com/product/epca7070hc/",
+      "price": "186.00",
+      "currency": "USD"
     }
   ],
   "specs": [

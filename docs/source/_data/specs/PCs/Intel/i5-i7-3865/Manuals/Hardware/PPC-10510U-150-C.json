@@ -5,14 +5,18 @@
       "slug": "ppc-10510u-150-c",
       "title": "PPC-10510U-150-C",
       "pn": "",
-      "shop_url": "https://chipsee.com/product/ppc-10510u-150-c/"
+      "shop_url": "https://chipsee.com/product/ppc-10510u-150-c/",
+      "price": "1128.00",
+      "currency": "USD"
     },
     {
       "id": 127,
       "slug": "ppc-10210u-150-c",
       "title": "PPC-10210U-150-C",
       "pn": "",
-      "shop_url": "https://chipsee.com/product/ppc-10210u-150-c/"
+      "shop_url": "https://chipsee.com/product/ppc-10210u-150-c/",
+      "price": "1028.00",
+      "currency": "USD"
     }
   ],
   "specs": [

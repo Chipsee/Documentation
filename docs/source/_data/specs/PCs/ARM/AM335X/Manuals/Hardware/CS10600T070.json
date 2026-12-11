@@ -5,14 +5,18 @@
       "slug": "epc-a8-070h-c",
       "title": "EPC-A8-070H-C",
       "pn": "CS10600T070E",
-      "shop_url": "https://chipsee.com/product/epca870hbc/"
+      "shop_url": "https://chipsee.com/product/epca870hbc/",
+      "price": "255.00",
+      "currency": "USD"
     },
     {
       "id": 14,
       "slug": "ppc-a8-070h-c",
       "title": "PPC-A8-070H-C",
       "pn": "CS10600T070P",
-      "shop_url": "https://chipsee.com/product/epca870hbc/"
+      "shop_url": "https://chipsee.com/product/epca870hbc/",
+      "price": "289.00",
+      "currency": "USD"
     }
   ],
   "specs": [

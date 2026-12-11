@@ -5,14 +5,18 @@
       "slug": "epc-a9-097-c",
       "title": "EPC-A9-097-C",
       "pn": "CS10768F097E",
-      "shop_url": "https://chipsee.com/product/ppc-a9-097-c/"
+      "shop_url": "https://chipsee.com/product/ppc-a9-097-c/",
+      "price": "379.00",
+      "currency": "USD"
     },
     {
       "id": 64,
       "slug": "ppc-a9-097-c",
       "title": "PPC-A9-097-C",
       "pn": "CS10768F097P",
-      "shop_url": "https://chipsee.com/product/ppc-a9-097-c/"
+      "shop_url": "https://chipsee.com/product/ppc-a9-097-c/",
+      "price": "409.00",
+      "currency": "USD"
     }
   ],
   "specs": [

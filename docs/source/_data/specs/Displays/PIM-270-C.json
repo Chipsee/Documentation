@@ -5,7 +5,9 @@
       "slug": "pim-270-c",
       "title": "PIM-270-C",
       "pn": "CS-D270",
-      "shop_url": "https://chipsee.com/product/pim270c/"
+      "shop_url": "https://chipsee.com/product/pim270c/",
+      "price": "0.00",
+      "currency": "USD"
     }
   ],
   "specs": [

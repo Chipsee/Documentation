@@ -5,14 +5,18 @@
       "slug": "epc-a8-080-r",
       "title": "EPC-A8-080-R",
       "pn": "CS80600T080E",
-      "shop_url": "https://chipsee.com/product/ppca8080r/"
+      "shop_url": "https://chipsee.com/product/ppca8080r/",
+      "price": "366.00",
+      "currency": "USD"
     },
     {
       "id": 26,
       "slug": "ppc-a8-080-r",
       "title": "PPC-A8-080-R",
       "pn": "CS80600T080P",
-      "shop_url": "https://chipsee.com/product/ppca8080r/"
+      "shop_url": "https://chipsee.com/product/ppca8080r/",
+      "price": "396.00",
+      "currency": "USD"
     }
   ],
   "specs": [

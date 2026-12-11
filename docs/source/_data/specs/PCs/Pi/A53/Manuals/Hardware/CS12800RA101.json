@@ -5,14 +5,18 @@
       "slug": "epc-cm3-101",
       "title": "EPC-CM3-101",
       "pn": "CS12800RA101E",
-      "shop_url": null
+      "shop_url": null,
+      "price": "244.00",
+      "currency": "USD"
     },
     {
       "id": 105,
       "slug": "ppc-cm3-101",
       "title": "PPC-CM3-101",
       "pn": "CS12800RA101P",
-      "shop_url": null
+      "shop_url": null,
+      "price": "264.00",
+      "currency": "USD"
     }
   ],
   "specs": [

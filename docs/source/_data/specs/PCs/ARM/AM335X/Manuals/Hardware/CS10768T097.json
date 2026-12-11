@@ -5,14 +5,18 @@
       "slug": "epc-a8-097-c",
       "title": "EPC-A8-097-C",
       "pn": "CS10768T097E",
-      "shop_url": "https://chipsee.com/product/epca897c/"
+      "shop_url": "https://chipsee.com/product/epca897c/",
+      "price": "0.00",
+      "currency": "USD"
     },
     {
       "id": 18,
       "slug": "ppc-a8-097-c",
       "title": "PPC-A8-097-C",
       "pn": "CS10768T097P",
-      "shop_url": "https://chipsee.com/product/epca897c/"
+      "shop_url": "https://chipsee.com/product/epca897c/",
+      "price": "0.00",
+      "currency": "USD"
     }
   ],
   "specs": [
