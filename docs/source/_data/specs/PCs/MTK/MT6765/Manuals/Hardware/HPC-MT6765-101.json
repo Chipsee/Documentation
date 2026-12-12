@@ -7,7 +7,8 @@
       "pn": "",
       "shop_url": "https://chipsee.com/product/hpc-MT6765-101/",
       "price": "370.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "MTK"
     }
   ],
   "specs": [

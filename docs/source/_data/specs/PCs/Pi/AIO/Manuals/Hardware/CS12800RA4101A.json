@@ -7,7 +7,8 @@
       "pn": "CS12800RA4101A",
       "shop_url": "https://chipsee.com/product/aio-cm4-101/",
       "price": "199.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Raspberry Pi CM4"
     }
   ],
   "specs": [

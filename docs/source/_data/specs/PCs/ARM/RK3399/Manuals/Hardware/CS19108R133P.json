@@ -7,7 +7,8 @@
       "pn": "CS19108R133P2",
       "shop_url": "https://chipsee.com/product/ppc-a72-133-p/",
       "price": "538.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Rockchip RK3399"
     }
   ],
   "specs": [

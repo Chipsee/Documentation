@@ -7,7 +7,8 @@
       "pn": "CS19108-IMX8MP-185P",
       "shop_url": "https://chipsee.com/product/ppc-a53-185/",
       "price": "555.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "NXP i.MX8MP"
     }
   ],
   "specs": [

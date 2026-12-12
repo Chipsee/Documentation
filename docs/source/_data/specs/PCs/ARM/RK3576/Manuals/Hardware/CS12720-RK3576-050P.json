@@ -7,7 +7,8 @@
       "pn": "CS12720-RK3576-050P",
       "shop_url": "https://chipsee.com/product/ppc-rk3576-050",
       "price": "258.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Rockchip RK3576"
     }
   ],
   "specs": [

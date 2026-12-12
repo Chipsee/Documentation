@@ -7,7 +7,8 @@
       "pn": "",
       "shop_url": "https://chipsee.com/product/cs86-box-10510u/",
       "price": "753.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Intel"
     },
     {
       "id": 124,
@@ -16,7 +17,8 @@
       "pn": "",
       "shop_url": "https://chipsee.com/product/cs86-box-3855u/",
       "price": "229.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Intel"
     },
     {
       "id": 125,
@@ -25,7 +27,8 @@
       "pn": "",
       "shop_url": "https://chipsee.com/product/cs86-box-10210u/",
       "price": "653.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Intel"
     }
   ],
   "specs": [

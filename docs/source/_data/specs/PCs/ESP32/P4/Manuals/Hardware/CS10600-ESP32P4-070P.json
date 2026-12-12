@@ -7,7 +7,8 @@
       "pn": "CS10600-ESP32P4-070P",
       "shop_url": null,
       "price": "105.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "ESP32-P4"
     }
   ],
   "specs": [

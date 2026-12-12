@@ -7,7 +7,8 @@
       "pn": "CS12800-ESP32P4-101A",
       "shop_url": "https://chipsee.com/product/aio-esp32p4-101",
       "price": "98.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "ESP32-P4"
     }
   ],
   "specs": [

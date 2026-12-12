@@ -7,7 +7,8 @@
       "pn": "CS19108RA5215",
       "shop_url": "https://chipsee.com/product/ppc-cm5-215/",
       "price": "448.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Raspberry Pi CM5"
     }
   ],
   "specs": [

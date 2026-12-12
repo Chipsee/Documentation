@@ -7,7 +7,8 @@
       "pn": "CS10600-RK3576-070P",
       "shop_url": "https://chipsee.com/product/ppc-rk3576-070",
       "price": "302.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Rockchip RK3576"
     }
   ],
   "specs": [

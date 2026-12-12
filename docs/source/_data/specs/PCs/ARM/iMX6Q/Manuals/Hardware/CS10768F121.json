@@ -7,7 +7,8 @@
       "pn": "CS10768F121",
       "shop_url": "https://chipsee.com/product/ppca9120c/",
       "price": "466.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "NXP i.MX6Q"
     }
   ],
   "specs": [

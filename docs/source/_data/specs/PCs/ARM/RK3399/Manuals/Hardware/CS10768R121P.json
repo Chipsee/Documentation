@@ -7,7 +7,8 @@
       "pn": "CS10768R121P",
       "shop_url": "https://chipsee.com/product/ppc-a72-121-p/",
       "price": "488.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Rockchip RK3399"
     }
   ],
   "specs": [

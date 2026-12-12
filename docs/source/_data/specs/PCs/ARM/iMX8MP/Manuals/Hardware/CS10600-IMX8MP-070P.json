@@ -7,7 +7,8 @@
       "pn": "CS10600-IMX8MP-070P",
       "shop_url": "https://chipsee.com/product/ppc-a53-070/",
       "price": "317.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "NXP i.MX8MP"
     }
   ],
   "specs": [

@@ -7,7 +7,8 @@
       "pn": "CS10600F070E",
       "shop_url": "https://chipsee.com/product/ppca9070c/",
       "price": "316.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "NXP i.MX6Q"
     },
     {
       "id": 62,
@@ -16,7 +17,8 @@
       "pn": "CS10600F070P",
       "shop_url": "https://chipsee.com/product/ppca9070c/",
       "price": "346.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "NXP i.MX6Q"
     }
   ],
   "specs": [

@@ -7,7 +7,8 @@
       "pn": "CSRA5BOX",
       "shop_url": "https://chipsee.com/product/cs-cm5-box/",
       "price": "128.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Raspberry Pi CM5"
     }
   ],
   "specs": [

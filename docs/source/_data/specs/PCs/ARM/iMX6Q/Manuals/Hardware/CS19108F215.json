@@ -7,7 +7,8 @@
       "pn": "CS19108F215",
       "shop_url": "https://chipsee.com/product/ppca9215c/",
       "price": "632.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "NXP i.MX6Q"
     }
   ],
   "specs": [

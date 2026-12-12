@@ -7,7 +7,8 @@
       "pn": "CS19108R173",
       "shop_url": "https://chipsee.com/product/ppc-a72-173-c/",
       "price": "499.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Rockchip RK3399"
     }
   ],
   "specs": [

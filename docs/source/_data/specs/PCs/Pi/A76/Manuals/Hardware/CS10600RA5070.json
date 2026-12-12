@@ -7,7 +7,8 @@
       "pn": "CS10600RA5070P",
       "shop_url": "https://chipsee.com/product/ppc-cm5-070",
       "price": "179.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Raspberry Pi CM5"
     },
     {
       "id": 153,
@@ -16,7 +17,8 @@
       "pn": "CS10600RA5070E",
       "shop_url": "https://chipsee.com/product/epc-cm5-070/",
       "price": "159.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Raspberry Pi CM5"
     }
   ],
   "specs": [

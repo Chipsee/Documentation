@@ -7,7 +7,8 @@
       "pn": "CS-RK3576-BOX",
       "shop_url": "https://chipsee.com/product/cs-rk3576-box",
       "price": "253.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Rockchip RK3576"
     }
   ],
   "specs": [

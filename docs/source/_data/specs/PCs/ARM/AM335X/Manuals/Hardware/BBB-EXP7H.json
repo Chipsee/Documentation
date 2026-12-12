@@ -7,7 +7,8 @@
       "pn": "BBB-EXP7H",
       "shop_url": "https://chipsee.com/product/bbb-exp7h/",
       "price": "158.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "BeagleBone"
     }
   ],
   "specs": [

@@ -7,7 +7,8 @@
       "pn": "CS12800RA101E",
       "shop_url": null,
       "price": "244.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Raspberry Pi CM3"
     },
     {
       "id": 105,
@@ -16,7 +17,8 @@
       "pn": "CS12800RA101P",
       "shop_url": null,
       "price": "264.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Raspberry Pi CM3"
     }
   ],
   "specs": [

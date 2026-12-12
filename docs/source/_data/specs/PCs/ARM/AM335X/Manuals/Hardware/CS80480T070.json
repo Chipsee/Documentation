@@ -7,7 +7,8 @@
       "pn": "CS80480T070E",
       "shop_url": "https://chipsee.com/product/ppca8070r/",
       "price": "212.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "TI AM335x"
     },
     {
       "id": 24,
@@ -16,7 +17,8 @@
       "pn": "CS80480T070P",
       "shop_url": "https://chipsee.com/product/ppca8070r/",
       "price": "241.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "TI AM335x"
     }
   ],
   "specs": [

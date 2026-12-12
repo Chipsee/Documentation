@@ -7,7 +7,8 @@
       "pn": "",
       "shop_url": "https://chipsee.com/product/ppc-10510u-150-c/",
       "price": "1128.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Intel"
     },
     {
       "id": 127,
@@ -16,7 +17,8 @@
       "pn": "",
       "shop_url": "https://chipsee.com/product/ppc-10210u-150-c/",
       "price": "1028.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Intel"
     }
   ],
   "specs": [

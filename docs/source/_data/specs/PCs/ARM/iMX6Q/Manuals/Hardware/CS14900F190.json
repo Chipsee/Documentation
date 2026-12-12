@@ -7,7 +7,8 @@
       "pn": "CS14900F190",
       "shop_url": "https://chipsee.com/product/ppca9190c/",
       "price": "593.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "NXP i.MX6Q"
     }
   ],
   "specs": [

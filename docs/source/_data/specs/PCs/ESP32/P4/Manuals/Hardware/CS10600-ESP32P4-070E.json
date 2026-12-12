@@ -7,7 +7,8 @@
       "pn": "CS10600-ESP32P4-070E",
       "shop_url": "https://chipsee.com/product/epc-esp32p4-070",
       "price": "90.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "ESP32-P4"
     }
   ],
   "specs": [

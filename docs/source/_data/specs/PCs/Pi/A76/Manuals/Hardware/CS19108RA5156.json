@@ -7,7 +7,8 @@
       "pn": "CS19108RA5156",
       "shop_url": "https://chipsee.com/product/ppc-cm5-156",
       "price": "478.00",
-      "currency": "USD"
+      "currency": "USD",
+      "platform": "Raspberry Pi CM5"
     }
   ],
   "specs": [
