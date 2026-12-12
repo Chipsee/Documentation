@@ -7,6 +7,8 @@ The total power consumption is about |spec:Power Consumption|, depending on the 
 
 |power_conn_desc|
 
+The DC input and the **5V USB-C** port can be connected simultaneously. For flashing firmware and debugging purposes, using only the **5V USB-C** to power the product is also enough.
+
 .. rst-class:: text-center
 
   |power_adapter_img|
