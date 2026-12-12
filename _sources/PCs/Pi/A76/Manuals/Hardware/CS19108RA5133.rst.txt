@@ -8,10 +8,6 @@
 
 .. |PN| replace:: PN: CS19108RA5133
 
-.. _product_link: https://chipsee.com/product/ppc-cm5-133/
-
-.. |product_link| replace:: PPC-CM5-133
-
 .. |wifi_img| image:: /Media/Pi/A76/CS19108RA5133/CS19108RA5133-Wifi.jpg
                   :align: middle
                   :width: 480

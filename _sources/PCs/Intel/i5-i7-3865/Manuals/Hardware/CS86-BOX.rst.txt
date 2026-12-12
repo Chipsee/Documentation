@@ -6,10 +6,6 @@
 
 .. |PN| replace:: PN: CS86-BOX
 
-.. _product_link: https://chipsee.com/product/cs86-box-10510u/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/Intel/i5-i7-3865/CS86-BOX/CS86-BOX-Front.png
 
 .. |Front View| image:: /Media/Intel/i5-i7-3865/CS86-BOX/CS86-BOX-Front.jpg
@@ -25,7 +21,6 @@
                   :class: product-img 
                   
 .. _CS86-BOX:
-
 
 |product|
 #########

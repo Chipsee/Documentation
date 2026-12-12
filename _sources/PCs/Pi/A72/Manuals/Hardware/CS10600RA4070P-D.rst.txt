@@ -12,10 +12,6 @@
 
 .. |cap_screen_conn| replace:: FPC connector
 
-.. _product_link: https://chipsee.com/product/ppc-cm4-070-d/
-
-.. |product_link| replace:: PPC-CM4-070-D
-
 .. |rs232_485_can_img| image:: /Media/Pi/A72/CS10600RA4070P-D/CS10600RA4070P-D-rs232_485_can_connectors.jpg
                   :align: middle
                   :width: 768
@@ -82,7 +78,6 @@
 
 .. |Cover PNG| image:: /Media/Pi/A72/CS10600RA4070P-D/CS10600RA4070P-D-Front.png
 
-
 .. |Front View| image:: /Media/Pi/A72/CS10600RA4070P-D/CS10600RA4070P-D-Front.jpg
                   :class: product-img
 
@@ -95,9 +90,7 @@
 .. |Side View 2| image:: /Media/Pi/A72/CS10600RA4070P-D/CS10600RA4070P-D-Side2.jpg
                   :class: product-img
 
-
 .. _PPC-CM4-070-D:
-
 
 |product|
 #########

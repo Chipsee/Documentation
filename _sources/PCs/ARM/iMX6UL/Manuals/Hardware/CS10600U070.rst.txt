@@ -6,10 +6,6 @@
    
 .. |Product| replace:: The |product| Industrial Panel PC 
 
-.. _product_link: https://chipsee.com/product/epca7070hc/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A7/CS10600U070/PPC-A7-070HB-C-Front.png
 
 .. |Front View| image:: /Media/ARM/A7/CS10600U070/PPC-A7-070HB-C-Front.jpg
@@ -27,7 +23,6 @@
                   :alt: Rear View (Embedded Variant)
                   
 .. _EPC/PPC-A7-070HB-C:
-
 
 |product|
 #########

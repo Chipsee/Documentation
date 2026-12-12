@@ -66,10 +66,6 @@
                   :align: middle
                   :width: 384
 
-.. _product_link: https://chipsee.com/product/ppc-a53-185/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A53/CS19108-IMX8MP-185P/CS19108-IMX8MP-185P-Front.png
 
 .. |Front View| image:: /Media/ARM/A53/CS19108-IMX8MP-185P/CS19108-IMX8MP-185P-Front.jpg
@@ -85,8 +81,6 @@
                   :class: product-img                 
                   
 .. _PPC-A53-185:
-
-
 
 |product|
 #########

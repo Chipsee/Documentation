@@ -6,10 +6,6 @@
 
 .. |Product| replace:: The |product| Industrial Panel PC
 
-.. _product_link: https://chipsee.com/product/cs19108r156p/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A72/CS19108R156/PPC-A72-156-C-Front.png
 
 .. |Front View| image:: /Media/ARM/A72/CS19108R156/PPC-A72-156-C-Front.jpeg

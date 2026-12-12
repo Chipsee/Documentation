@@ -8,10 +8,6 @@
 
 .. |PN| replace:: PN: CS10768RA5121
 
-.. _product_link: https://chipsee.com/product/ppc-cm5-121/
-
-.. |product_link| replace:: PPC-CM5-121
-
 .. |wifi_img| image:: /Media/Pi/A76/CS10768RA5121/CS10768RA5121-Wifi.jpg
                   :align: middle
                   :width: 480

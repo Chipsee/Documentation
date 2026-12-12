@@ -4,9 +4,6 @@
 
 .. |PN| replace:: PN: CS86-BOX-J1900 PRO
 
-.. _product_link: https://chipsee.com/product/cs86-box-j1900-pro
-
-.. |product_link| replace:: |product|
                   
 .. |cpu_name| replace:: Celeron J1900
 

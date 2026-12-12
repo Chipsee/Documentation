@@ -12,10 +12,6 @@
 
 .. |Product| replace:: The |product| industrial display
 
-.. _product_link: https://chipsee.com/product/pim236c/
-
-.. |product_link| replace:: PIM-236-C
-
 .. |Cover PNG| image:: /Media/Displays/PIM-236-C/pim-236-front.png
 
 .. |Front View| image:: /Media/Displays/PIM-236-C/pim-236-front.png

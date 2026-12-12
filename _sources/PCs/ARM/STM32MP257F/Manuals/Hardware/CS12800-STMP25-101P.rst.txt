@@ -10,7 +10,6 @@
 
 .. |Product| replace:: The |product| Industrial Panel PC
 
-
 .. |power_img| image:: /Media/ARM/A35/CS12800-STMP25-101P/CS12800-STMP25-101P-Power.jpg
                   :align: middle
                   :width: 576
@@ -75,10 +74,6 @@
                   :align: middle
                   :width: 800
 
-.. _product_link: https://chipsee.com/product/ppc-a35-101/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A35/CS12800-STMP25-101P/CS12800-STMP25-101P-Front.png
 
 .. |Front View| image:: /Media/ARM/A35/CS12800-STMP25-101P/CS12800-STMP25-101P-Front.jpg
@@ -94,7 +89,6 @@
                   :class: product-img                 
                   
 .. _PPC-A35-101:
-
 
 |product|
 #########
@@ -157,7 +151,6 @@
    |dimension_img|
 
    *Dimensions* (|product|)
-
 
 :pagebreak:`True`
 

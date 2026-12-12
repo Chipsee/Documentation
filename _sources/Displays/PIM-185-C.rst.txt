@@ -12,10 +12,6 @@
 
 .. |Product| replace:: The |product| industrial display
 
-.. _product_link: https://chipsee.com/product/pim185c/
-
-.. |product_link| replace:: PIM-185-C
-
 .. |Cover PNG| image:: /Media/Displays/PIM-185-C/pim-185-front.png
 
 .. |Front View| image:: /Media/Displays/PIM-185-C/pim-185-front.png

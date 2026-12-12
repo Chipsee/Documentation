@@ -8,10 +8,6 @@
 
 .. |PN| replace:: PN: CS10768RA5150
 
-.. _product_link: https://chipsee.com/product/ppc-cm5-150/
-
-.. |product_link| replace:: PPC-CM5-150
-
 .. |wifi_img| image:: /Media/Pi/A76/CS10768RA5150/CS10768RA5150-Wifi.jpg
                   :align: middle
                   :width: 480

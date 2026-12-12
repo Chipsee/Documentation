@@ -10,10 +10,6 @@
 
 .. |Product| replace:: The |product| industrial Pi PC
 
-.. _product_link: https://chipsee.com/
-
-.. |product_link| replace:: EPC/PPC-CM3-101
-
 .. |Cover PNG| image:: /Media/Pi/A53/CS12800RA101/CS12800RA101P-Front.png
 
 .. |Front View| image:: /Media/Pi/A53/CS12800RA101/CS12800RA101P-Front.jpeg

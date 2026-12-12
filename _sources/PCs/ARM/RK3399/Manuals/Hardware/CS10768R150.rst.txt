@@ -6,10 +6,6 @@
 
 .. |Product| replace:: The |product| Industrial Panel PC
 
-.. _product_link: https://chipsee.com/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A72/CS10768R150/PPC-A72-150-C-Front.png
 
 .. |Front View| image:: /Media/ARM/A72/CS10768R150/PPC-A72-150-C-Front.jpeg
@@ -25,7 +21,6 @@
                   :class: product-img 
                   
 .. _PPC-A72-150-C:
-
 
 |product|
 #########

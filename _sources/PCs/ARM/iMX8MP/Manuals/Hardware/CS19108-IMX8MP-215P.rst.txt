@@ -70,10 +70,6 @@
                   :align: middle
                   :width: 800
 
-.. _product_link: https://chipsee.com/product/PPC-A53-215/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A53/CS19108-IMX8MP-215P/CS19108-IMX8MP-215P-Front.png
 
 .. |Front View| image:: /Media/ARM/A53/CS19108-IMX8MP-215P/CS19108-IMX8MP-215P-Front.jpg
@@ -89,8 +85,6 @@
                   :class: product-img                 
                   
 .. _PPC-A53-215:
-
-
 
 |product|
 #########

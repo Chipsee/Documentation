@@ -26,10 +26,6 @@
 
 .. |TF_storage| replace:: This storage extension SD uses the same pins as WiFi on CM4. SD storage and WiFi **can't** be used at the same time.
 
-.. _product_link: https://chipsee.com/product/KIOSK-CM4-215/
-
-.. |product_link| replace:: KIOSK-CM4-215
-
 .. |power_img| image:: /Media/Pi/A72/CS19108RA4215-KK/CS19108RA4215-KK-Power.jpg
                   :align: middle
                   :width: 960
@@ -53,7 +49,6 @@
 .. |usb_c_img| image:: /Media/Pi/A72/CS19108RA4215-KK/CS19108RA4215-KK-USBC.jpg
                    :align: middle
                    :width: 960
-
 
 .. |tf_img| image:: /Media/Pi/A72/CS19108RA4215-KK/CS19108RA4215-KK-TF.jpg
                   :align: middle
@@ -131,7 +126,6 @@ The |Cortex|-A72 Raspberry |Pi| series |product| (|PN|) is a high-quality KIOSK 
 |Product| is based around the powerful Raspberry |Pi| Compute Module 4, powered by the Quad |Cortex|-A72 processor with a processor speed of 1.5GHz.
 
 :pagebreak:`True`
-
 
 .. include:: Resources/ordering
 

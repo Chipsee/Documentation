@@ -8,10 +8,6 @@
 
 .. |PN| replace:: PN: CS10768RA4150
 
-.. _product_link: https://chipsee.com/product/PPC-CM4-150/
-
-.. |product_link| replace:: PPC-CM4-150
-
 .. |power_img| image:: /Media/Pi/A72/CS10768RA4150/PPC-CM4-150-Power.jpg
                   :align: middle
                   :width: 480
@@ -35,7 +31,6 @@
 .. |usb_c_img| image:: /Media/Pi/A72/CS10768RA4150/PPC-CM4-150-USBC.jpg
                    :align: middle
                    :width: 384
-
 
 .. |tf_img| image:: /Media/Pi/A72/CS10768RA4150/PPC-CM4-150-TF.jpg
                   :align: middle

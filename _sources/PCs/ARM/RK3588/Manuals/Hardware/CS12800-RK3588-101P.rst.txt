@@ -100,10 +100,6 @@
                   :align: middle
                   :width: 1024
 
-.. _product_link: https://chipsee.com/product/ppc-A76-101/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A76/CS12800-RK3588-101P/CS12800-RK3588-101P-Front.png
 
 .. |Front View| image:: /Media/ARM/A76/CS12800-RK3588-101P/CS12800-RK3588-101P-Front.jpg
@@ -117,7 +113,6 @@
 
 .. |Side View 2| image:: /Media/ARM/A76/CS12800-RK3588-101P/CS12800-RK3588-101P-Side2.jpg
                   :class: product-img                  
-
 
 .. _PPC-A76-101:
 

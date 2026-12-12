@@ -74,10 +74,6 @@
                   :align: middle
                   :width: 960
 
-.. _product_link: https://chipsee.com/product/ppc-rk3576-101/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/RK3576/CS12800-RK3576-101P/CS12800-RK3576-101P-Front.png
 
 .. |Front View| image:: /Media/ARM/RK3576/CS12800-RK3576-101P/CS12800-RK3576-101P-Front.jpg

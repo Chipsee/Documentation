@@ -66,10 +66,6 @@
                   :align: middle
                   :width: 384
 
-.. _product_link: https://chipsee.com/product/PPC-A53-190/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A53/CS12102-IMX8MP-190P/CS12102-IMX8MP-190P-Front.png
 
 .. |Front View| image:: /Media/ARM/A53/CS12102-IMX8MP-190P/CS12102-IMX8MP-190P-Front.jpg
@@ -85,8 +81,6 @@
                   :class: product-img                 
                   
 .. _PPC-A53-190:
-
-
 
 |product|
 #########

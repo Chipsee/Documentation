@@ -10,10 +10,6 @@
 
 .. |Product| replace:: The |product| industrial Pi PC
 
-.. _product_link: https://chipsee.com/product/cs-cm4-box/
-
-.. |product_link| replace:: CSRA4BOX
-
 .. |rs232_485_can_img| image:: /Media/Pi/A72/CSRA4BOX/CSRA4BOX-RS232-RS485-CAN.jpg
                   :align: middle
                   :width: 768
@@ -93,7 +89,6 @@
                   :class: product-img
 
 .. _CS-CM4-BOX:
-
 
 |product|
 #########

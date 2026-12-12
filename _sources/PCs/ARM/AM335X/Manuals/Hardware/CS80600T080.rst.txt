@@ -12,10 +12,6 @@
 
 .. |gpio_desc| replace:: The GPIO has been Opt-Isolated and it uses the 24V Logic by default. The GPIO is driven by the on board VDD, you do not need an external isolated power input.
 
-.. _product_link: https://chipsee.com/product/ppca8080r/
-
-.. |product_link| replace:: EPC/PPC-A8-080-R
-
 .. |Cover PNG| image:: /Media/ARM/A8/CS80600T080/PPC-A8-080-R-Front.png
 
 .. |Front View| image:: /Media/ARM/A8/CS80600T080/PPC-A8-080-R-Front.jpeg
@@ -33,7 +29,6 @@
                   :alt: Rear View (Embedded Variant) 
 
 .. _EPC/PPC-A8-080-R:
-
 
 |product|
 #########

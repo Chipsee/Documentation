@@ -10,10 +10,6 @@
 
 .. |power_conn_desc| replace:: It is a **3 Pin, 3.81mm screw terminal** connector.
 
-.. _product_link: https://chipsee.com/product/cs-jetorin-box/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-Front.png
 
 .. |Front View| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-Front.jpg
@@ -63,7 +59,6 @@
 .. |hdmi_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-HDMI.png
                  :align: middle
                  :width: 200
-
 
 .. _CS-JETORIN-BOX:
 

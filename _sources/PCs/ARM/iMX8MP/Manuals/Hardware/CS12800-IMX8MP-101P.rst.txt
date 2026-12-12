@@ -70,10 +70,6 @@
                   :align: middle
                   :width: 960
 
-.. _product_link: https://chipsee.com/product/ppc-a53-101/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A53/CS12800-IMX8MP-101P/CS12800-IMX8MP-101P-Front.png
 
 .. |Front View| image:: /Media/ARM/A53/CS12800-IMX8MP-101P/CS12800-IMX8MP-101P-Front.jpg
@@ -89,8 +85,6 @@
                   :class: product-img                 
                   
 .. _PPC-A53-101:
-
-
 
 |product|
 #########

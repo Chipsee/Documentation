@@ -6,10 +6,6 @@
 
 .. include:: Resources/BOX-070-070D-Shared/base_replaces_070D_BOX
 
-.. _product_link: https://chipsee.com/product/cs-cm5-box/
-
-.. |product_link| replace:: CS-CM5-BOX
-
 .. |wifi_img| image:: /Media/Pi/A76/CSRA5BOX/CSRA5BOX-Wifi.jpg
                   :align: middle
                   :width: 480

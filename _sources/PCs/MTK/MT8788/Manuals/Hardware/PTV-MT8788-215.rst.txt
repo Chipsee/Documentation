@@ -4,8 +4,6 @@
 
 .. |p_title| replace:: Portable Touchscreen
 
-.. _product_link: https://chipsee.com/product/ptv-mt8788-215/
-
 .. |dimension| replace:: 525.9 * 293.8 * 15
 
 .. |Cover PNG| image:: /Media/MTK/MT8788/215/PTV-MT8788-215-Front.png
@@ -27,7 +25,6 @@
                   :width: 1440
                   :class: rounded rounded-2
 
-
 .. |product_img2| image:: /Media/MTK/MT8788/215/PTV-MT8788-215-Product_2.jpg
                   :align: middle
                   :width: 1440
@@ -44,7 +41,6 @@
                   :class: rounded rounded-2
 
 .. _PTV-MT8788-215:
-
 
 |product| |p_title|
 #####################
@@ -146,8 +142,6 @@ Overview
     </div>
   </div>
 
-
-
 .. rst-class:: text-center
 
     |product_img1|
@@ -197,7 +191,6 @@ Overview
     </div>
   </div>
 
-
 :pagebreak:`True`
 
 .. raw:: html
@@ -243,7 +236,6 @@ Overview
     </div>
   </div>
 
-
 .. rst-class:: text-center
 
     |product_img4|
@@ -266,7 +258,6 @@ HDMI Input
 ==========
 
 The product has an HDMI input port, you can play video in another device and let this product to display it on the large screen.
-
 
 .. rst-class:: text-center
 

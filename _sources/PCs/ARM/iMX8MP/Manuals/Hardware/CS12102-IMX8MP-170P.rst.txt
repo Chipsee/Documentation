@@ -66,10 +66,6 @@
                   :align: middle
                   :width: 384
 
-.. _product_link: https://chipsee.com/product/ppc-a53-170/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A53/CS12102-IMX8MP-170P/CS12102-IMX8MP-170P-Front.png
 
 .. |Front View| image:: /Media/ARM/A53/CS12102-IMX8MP-170P/CS12102-IMX8MP-170P-Front.jpg
@@ -85,8 +81,6 @@
                   :class: product-img                 
                   
 .. _PPC-A53-170:
-
-
 
 |product|
 #########

@@ -14,10 +14,6 @@
                   :align: middle
                   :width: 768
 
-.. _product_link: https://chipsee.com/product/ppca9101c/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A9/CS12800F101/PPC-A9-101-C-Front.png
 
 .. |Front View| image:: /Media/ARM/A9/CS12800F101/PPC-A9-101-C-Front.jpeg
@@ -147,7 +143,6 @@ product measurements.
    :figclass: align-center
 
    |productE| *Technical Drawing*
-
 
 |productP|
 ----------
