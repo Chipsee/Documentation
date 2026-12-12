@@ -29,7 +29,7 @@ from markupsafe import escape
 from specs import SPECS
 
 MANIFEST = "pdf_manifest.json"
-HELPDESK_URL = "https://chipsee.com/helpdesk/"
+CONTACT_URL = "https://chipsee.com/contact"
 
 BUTTON = (
     '<a class="md-content__button md-icon pdf-download" style="margin:0;float:right;" href="{href}" download title="Download PDF">'
@@ -112,12 +112,10 @@ def _price_amount(data: dict) -> str:
         except (TypeError, ValueError):
             continue
         if val > 0:
-            prices.append((val, (p.get("currency") or "USD").strip()))
+            prices.append(val)
     if not prices:
         return ""
-    val, currency = min(prices, key=lambda x: x[0])
-    amount = f"{val:.2f}"
-    return f"${amount}" if currency == "USD" else f"{amount} {currency}"
+    return f"${min(prices):.2f}"
 
 
 def render_product_hero(pagename: str, data: dict, pdf_href: str | None) -> str:
@@ -165,7 +163,7 @@ def render_product_hero(pagename: str, data: dict, pdf_href: str | None) -> str:
         )
     quote_style = "product-hero__btn--secondary" if shop_links else "product-hero__btn--primary"
     buttons.append(
-        f'<a class="product-hero__btn {quote_style}" href="{escape(HELPDESK_URL)}" target="_blank" rel="noopener">'
+        f'<a class="product-hero__btn {quote_style}" href="{escape(CONTACT_URL)}" target="_blank" rel="noopener">'
         f"Request OEM Quote</a>"
     )
     if pdf_href:

@@ -7,7 +7,6 @@
       "pn": "CS10600RA070E",
       "shop_url": null,
       "price": "194.00",
-      "currency": "USD",
       "platform": "Raspberry Pi CM3"
     },
     {
@@ -17,7 +16,6 @@
       "pn": "CS10600RA070P",
       "shop_url": null,
       "price": "214.00",
-      "currency": "USD",
       "platform": "Raspberry Pi CM3"
     }
   ],

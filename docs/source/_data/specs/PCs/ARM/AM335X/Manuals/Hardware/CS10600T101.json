@@ -7,7 +7,6 @@
       "pn": "CS10600T101E",
       "shop_url": "https://chipsee.com/product/ppca8101r/",
       "price": "0.00",
-      "currency": "USD",
       "platform": "TI AM335x"
     },
     {
@@ -17,7 +16,6 @@
       "pn": "CS10600T101P",
       "shop_url": "https://chipsee.com/product/ppca8101r/",
       "price": "0.00",
-      "currency": "USD",
       "platform": "TI AM335x"
     }
   ],

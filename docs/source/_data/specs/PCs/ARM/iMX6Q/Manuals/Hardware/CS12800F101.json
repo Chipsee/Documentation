@@ -7,7 +7,6 @@
       "pn": "CS12800F101E",
       "shop_url": "https://chipsee.com/product/ppca9101c/",
       "price": "379.00",
-      "currency": "USD",
       "platform": "NXP i.MX6Q"
     },
     {
@@ -17,7 +16,6 @@
       "pn": "CS12800F101P",
       "shop_url": "https://chipsee.com/product/ppca9101c/",
       "price": "409.00",
-      "currency": "USD",
       "platform": "NXP i.MX6Q"
     }
   ],
