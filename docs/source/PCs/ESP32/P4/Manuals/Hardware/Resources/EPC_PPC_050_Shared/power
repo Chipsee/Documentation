@@ -5,6 +5,8 @@ Power Input
 
 |power_conn_desc|
 
+The DC input and the 5V USB-C port can be connected simultaneously.
+
 .. rst-class:: text-center
 
    |power_3pin_img|
