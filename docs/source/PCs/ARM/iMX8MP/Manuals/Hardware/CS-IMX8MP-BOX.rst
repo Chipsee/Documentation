@@ -10,10 +10,6 @@
 
 .. |Product| replace:: The |product| Industrial PC
 
-.. _product_link: https://chipsee.com/product/cs-a53-box/
-
-.. |product_link| replace:: |product|
-
 .. |power_img| image:: /Media/ARM/A53/CS-IMX8MP-BOX/CS-IMX8MP-BOX-Power.jpg
                   :align: middle
                   :width: 768

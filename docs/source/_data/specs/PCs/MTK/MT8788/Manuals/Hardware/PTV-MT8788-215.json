@@ -5,7 +5,9 @@
       "slug": "portable-touchscreen",
       "title": "Portable Touchscreen",
       "pn": "",
-      "shop_url": "https://chipsee.com/product/ptv-mt8788-215/"
+      "shop_url": "https://chipsee.com/product/ptv-mt8788-215/",
+      "price": "400.00",
+      "platform": "MTK"
     }
   ],
   "specs": [

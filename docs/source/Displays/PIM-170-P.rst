@@ -10,10 +10,6 @@
 
 .. |PN| replace:: PN: CS-D170P
 
-.. _product_link: https://chipsee.com/product/pim-170-p/
-
-.. |product_link| replace:: PIM-170-P
-
 .. |Cover PNG| image:: /Media/Displays/PIM-170-P/pim-170p-front.png
 
 .. |Front View| image:: /Media/Displays/PIM-170-P/pim-170p-front.jpg

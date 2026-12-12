@@ -10,10 +10,6 @@
 
 .. |power_conn_desc| replace:: It is a **3 Pin, 3.81mm screw terminal** connector.
 
-.. _product_link: https://chipsee.com/product/ppc-jetorin-101/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-Front.png
 
 .. |Front View| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-Front.jpg

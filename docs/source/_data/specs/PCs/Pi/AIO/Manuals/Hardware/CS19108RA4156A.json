@@ -5,7 +5,9 @@
       "slug": "aio-cm4-156",
       "title": "AIO-CM4-156",
       "pn": "CS19108RA4156A",
-      "shop_url": "https://chipsee.com/product/aio-cm4-156/"
+      "shop_url": "https://chipsee.com/product/aio-cm4-156/",
+      "price": "223.00",
+      "platform": "Raspberry Pi CM4"
     }
   ],
   "specs": [

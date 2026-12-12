@@ -62,10 +62,6 @@
                   :align: middle
                   :width: 384
 
-.. _product_link: https://chipsee.com/product/ppc-a55-190/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A55/CS12102-RK3568-190P/CS12102-RK3568-190P-Front.png
 
 .. |Front View| image:: /Media/ARM/A55/CS12102-RK3568-190P/CS12102-RK3568-190P-Front.jpg
@@ -81,7 +77,6 @@
                   :class: product-img                 
 
 .. _PPC-A55-190:
-
 
 |product|
 #########

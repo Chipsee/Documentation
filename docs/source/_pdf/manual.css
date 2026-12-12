@@ -121,6 +121,7 @@ a { color: var(--accent); text-decoration: none; }
 .cover-revision { font-weight: 700; color: #2d445e; }
 .cover-note { margin-top: 8mm !important; font-size: 8pt; }
 .cover-note a { font-weight: 700; }
+.cover-sep { color: var(--muted); margin: 0 1mm; }
 
 /* Contents */
 

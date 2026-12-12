@@ -5,7 +5,9 @@
       "slug": "ppc-a76-070",
       "title": "PPC-A76-070",
       "pn": "CS10600-RK3588-070P",
-      "shop_url": "https://chipsee.com/product/PPC-A76-070/"
+      "shop_url": "https://chipsee.com/product/PPC-A76-070/",
+      "price": "477.00",
+      "platform": "Rockchip RK3588"
     }
   ],
   "specs": [

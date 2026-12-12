@@ -10,10 +10,6 @@
 
 .. |PN| replace:: PN: CS-D156P
 
-.. _product_link: https://chipsee.com/product/pim-156-p/
-
-.. |product_link| replace:: PIM-156-P
-
 .. |Cover PNG| image:: /Media/Displays/PIM-156-P/pim-156p-front.png
 
 .. |Front View| image:: /Media/Displays/PIM-156-P/pim-156p-front.jpg

@@ -5,7 +5,9 @@
       "slug": "ppc-cm5-150",
       "title": "PPC-CM5-150",
       "pn": "CS10768RA5150",
-      "shop_url": "https://chipsee.com/product/ppc-cm5-150"
+      "shop_url": "https://chipsee.com/product/ppc-cm5-150",
+      "price": "378.00",
+      "platform": "Raspberry Pi CM5"
     }
   ],
   "specs": [

@@ -5,7 +5,9 @@
       "slug": "ppc-cm4-070-d",
       "title": "PPC-CM4-070-D",
       "pn": "CS10600RA4070P-D",
-      "shop_url": "https://chipsee.com/product/ppc-cm4-070-d/"
+      "shop_url": "https://chipsee.com/product/ppc-cm4-070-d/",
+      "price": "194.00",
+      "platform": "Raspberry Pi CM4"
     }
   ],
   "specs": [

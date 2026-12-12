@@ -5,7 +5,9 @@
       "slug": "epc-cm4-050",
       "title": "EPC-CM4-050",
       "pn": "CS12720RA4050E",
-      "shop_url": "https://chipsee.com/product/ppc-cm4-050/"
+      "shop_url": "https://chipsee.com/product/ppc-cm4-050/",
+      "price": "108.00",
+      "platform": "Raspberry Pi CM4"
     }
   ],
   "specs": [

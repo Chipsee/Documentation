@@ -71,10 +71,6 @@
                   :width: 640
                   
 
-.. _product_link: https://chipsee.com/product/ppc-rk3576-150/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/RK3576/CS10768-RK3576-150P/CS10768-RK3576-150P-Front.png
 
 .. |Front View| image:: /Media/ARM/RK3576/CS10768-RK3576-150P/CS10768-RK3576-150P-Front.jpg
@@ -90,7 +86,6 @@
                   :class: product-img                 
 
 .. _PPC-RK3576-150:
-
 
 |product|
 #########

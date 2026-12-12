@@ -10,10 +10,6 @@
 
 .. |Product| replace:: The |product| Industrial PC
 
-.. _product_link: https://chipsee.com/product/epca850c/
-
-.. |product_link| replace:: EPC/PPC-A8-050-C
-
 .. |Cover PNG| image:: /Media/ARM/A8/CS80480T050/PPC-A8-050-C-Front.png
 
 .. |Front View| image:: /Media/ARM/A8/CS80480T050/PPC-A8-050-C-Front.jpeg
@@ -31,7 +27,6 @@
                   :alt: Rear View (Embedded Variant)
 
 .. _EPC/PPC-A8-050-C:
-
 
 |product|
 #########
@@ -79,7 +74,6 @@ The table below offers more detailed description of every pin and its definition
    :width: 100%
    :class: align-center
    :widths: auto
-
 
    +-----------------------------------------------------------------------------------------------------------+
    | **RS232 / RS485 / CAN Pin Definition:**                                                                   |

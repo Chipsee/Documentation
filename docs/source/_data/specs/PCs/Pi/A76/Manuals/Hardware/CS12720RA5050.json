@@ -5,7 +5,9 @@
       "slug": "ppc-cm5-050",
       "title": "PPC-CM5-050",
       "pn": "CS12720RA5050P",
-      "shop_url": "https://chipsee.com/product/PPC-CM5-050/"
+      "shop_url": "https://chipsee.com/product/PPC-CM5-050/",
+      "price": "128.00",
+      "platform": "Raspberry Pi CM5"
     }
   ],
   "specs": [

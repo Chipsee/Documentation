@@ -5,7 +5,9 @@
       "slug": "ppc-a55-170",
       "title": "PPC-A55-170",
       "pn": "CS12102-RK3568-170P",
-      "shop_url": "https://chipsee.com/product/ppc-a55-170/"
+      "shop_url": "https://chipsee.com/product/ppc-a55-170/",
+      "price": "470.00",
+      "platform": "Rockchip RK3568"
     }
   ],
   "specs": [

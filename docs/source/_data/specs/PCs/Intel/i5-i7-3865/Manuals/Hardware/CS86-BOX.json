@@ -5,21 +5,27 @@
       "slug": "cs86-box-10510u",
       "title": "CS86-BOX-10510U",
       "pn": "",
-      "shop_url": "https://chipsee.com/product/cs86-box-10510u/"
+      "shop_url": "https://chipsee.com/product/cs86-box-10510u/",
+      "price": "753.00",
+      "platform": "Intel"
     },
     {
       "id": 124,
       "slug": "cs86-box-3855u",
       "title": "CS86-BOX-3855U",
       "pn": "",
-      "shop_url": "https://chipsee.com/product/cs86-box-3855u/"
+      "shop_url": "https://chipsee.com/product/cs86-box-3855u/",
+      "price": "229.00",
+      "platform": "Intel"
     },
     {
       "id": 125,
       "slug": "cs86-box-10210u",
       "title": "CS86-BOX-10210U",
       "pn": "",
-      "shop_url": "https://chipsee.com/product/cs86-box-10210u/"
+      "shop_url": "https://chipsee.com/product/cs86-box-10210u/",
+      "price": "653.00",
+      "platform": "Intel"
     }
   ],
   "specs": [

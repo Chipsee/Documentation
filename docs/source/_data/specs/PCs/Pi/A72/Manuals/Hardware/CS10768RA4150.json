@@ -5,7 +5,9 @@
       "slug": "ppc-cm4-150",
       "title": "PPC-CM4-150",
       "pn": "CS10768RA4150",
-      "shop_url": "https://chipsee.com/product/PPC-CM4-150/"
+      "shop_url": "https://chipsee.com/product/PPC-CM4-150/",
+      "price": "378.00",
+      "platform": "Raspberry Pi CM4"
     }
   ],
   "specs": [

@@ -8,10 +8,6 @@
 
 .. |PN| replace:: PN: CS19108RA4133
 
-.. _product_link: https://chipsee.com/product/PPC-CM4-133/
-
-.. |product_link| replace:: PPC-CM4-133
-
 .. |power_img| image:: /Media/Pi/A72/CS19108RA4133/Powerbig.jpg
                   :align: middle
                   :width: 480
@@ -35,7 +31,6 @@
 .. |usb_c_img| image:: /Media/Pi/A72/CS19108RA4133/TYPE-Cbig.jpg
                    :align: middle
                    :width: 96
-
 
 .. |tf_img| image:: /Media/Pi/A72/CS19108RA4133/TF_Cardbig.jpg
                   :align: middle
@@ -78,7 +73,6 @@
 
 .. |Side View 2| image:: /Media/Pi/A72/CS19108RA4133/PPC-CM4-133-Side2.jpg
                   :class: product-img
-
 
 .. _PPC-CM4-133:
 

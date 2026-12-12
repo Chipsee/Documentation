@@ -5,14 +5,18 @@
       "slug": "epc-cm3-070",
       "title": "EPC-CM3-070",
       "pn": "CS10600RA070E",
-      "shop_url": null
+      "shop_url": null,
+      "price": "194.00",
+      "platform": "Raspberry Pi CM3"
     },
     {
       "id": 103,
       "slug": "ppc-cm3-070",
       "title": "PPC-CM3-070",
       "pn": "CS10600RA070P",
-      "shop_url": null
+      "shop_url": null,
+      "price": "214.00",
+      "platform": "Raspberry Pi CM3"
     }
   ],
   "specs": [

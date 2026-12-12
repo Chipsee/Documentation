@@ -5,7 +5,9 @@
       "slug": "ppc-a35-101",
       "title": "PPC-A35-101",
       "pn": "CS12800-STMP25-101P",
-      "shop_url": "https://chipsee.com/product/ppc-a35-101/"
+      "shop_url": "https://chipsee.com/product/ppc-a35-101/",
+      "price": "273.00",
+      "platform": "STM32MP257F"
     }
   ],
   "specs": [

@@ -8,10 +8,6 @@
 
 .. |PN| replace:: PN: CS19108RA5156
 
-.. _product_link: https://chipsee.com/product/ppc-cm5-156/
-
-.. |product_link| replace:: PPC-CM5-156
-
 .. |wifi_img| image:: /Media/Pi/A76/CS19108RA5156/CS19108RA5156-Wifi.jpg
                   :align: middle
                   :width: 480

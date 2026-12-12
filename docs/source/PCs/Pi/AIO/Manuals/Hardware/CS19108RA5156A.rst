@@ -10,10 +10,6 @@
 
 .. |power_conn_desc| replace:: The power input connector is a 2.1mm I.D x 5.5mm O.D x 9.5mm DC connector. For a proper DC power adapter, refer to the figure below.
 
-.. _product_link: https://chipsee.com/product/aio-cm5-156/
-
-.. |product_link| replace:: AIO-CM5-156
-
 .. |power_conn_img| image:: /Media/Pi/AIO/CS19108RA5156A/AIO-CM5-156-Power-Conn.jpg
                           :align: middle
                           :width: 480

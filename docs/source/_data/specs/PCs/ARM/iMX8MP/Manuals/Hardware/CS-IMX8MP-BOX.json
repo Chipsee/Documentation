@@ -5,7 +5,9 @@
       "slug": "cs-a53-box",
       "title": "CS-A53-BOX",
       "pn": "CS-IMX8MP-BOX",
-      "shop_url": "https://chipsee.com/product/cs-a53-box/"
+      "shop_url": "https://chipsee.com/product/cs-a53-box/",
+      "price": "266.00",
+      "platform": "NXP i.MX8MP"
     }
   ],
   "specs": [

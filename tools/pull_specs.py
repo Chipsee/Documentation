@@ -24,7 +24,7 @@ DATA_DIR = SOURCE_DIR / "_data" / "specs"
 DOCS_BASE_URL = "https://chipsee.com/docs/"
 DEFAULT_API = "https://c3.printfinn.com/api/v1/products"
 STAFF_API = "https://c3.printfinn.com/api/v1/staff/products"
-PRODUCT_FIELDS = ("id", "slug", "title", "pn", "shop_url")
+PRODUCT_FIELDS = ("id", "slug", "title", "pn", "shop_url", "price", "platform")
 # GitHub cuts a pull request's description at 65536 characters.
 SUMMARY_LIMIT = 50000  # leaves room for the build result
 

@@ -5,14 +5,18 @@
       "slug": "epc-a8-050-c",
       "title": "EPC-A8-050-C",
       "pn": "CS80480T050E",
-      "shop_url": "https://chipsee.com/product/epca850c/"
+      "shop_url": "https://chipsee.com/product/epca850c/",
+      "price": "220.00",
+      "platform": "TI AM335x"
     },
     {
       "id": 20,
       "slug": "ppc-a8-050-c",
       "title": "PPC-A8-050-C",
       "pn": "CS80480T050P",
-      "shop_url": "https://chipsee.com/product/epca850c/"
+      "shop_url": "https://chipsee.com/product/epca850c/",
+      "price": "233.00",
+      "platform": "TI AM335x"
     }
   ],
   "specs": [

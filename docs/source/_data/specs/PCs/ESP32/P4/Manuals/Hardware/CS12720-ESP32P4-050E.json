@@ -5,7 +5,9 @@
       "slug": "epc-esp32p4-050",
       "title": "EPC-ESP32P4-050",
       "pn": "CS12720-ESP32P4-050E",
-      "shop_url": "https://chipsee.com/product/epc-esp32p4-050"
+      "shop_url": "https://chipsee.com/product/epc-esp32p4-050",
+      "price": "85.00",
+      "platform": "ESP32-P4"
     }
   ],
   "specs": [

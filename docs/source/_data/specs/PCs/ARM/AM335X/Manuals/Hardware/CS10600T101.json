@@ -5,14 +5,18 @@
       "slug": "epc-a8-101-r",
       "title": "EPC-A8-101-R",
       "pn": "CS10600T101E",
-      "shop_url": "https://chipsee.com/product/ppca8101r/"
+      "shop_url": "https://chipsee.com/product/ppca8101r/",
+      "price": "0.00",
+      "platform": "TI AM335x"
     },
     {
       "id": 16,
       "slug": "ppc-a8-101-r",
       "title": "PPC-A8-101-R",
       "pn": "CS10600T101P",
-      "shop_url": "https://chipsee.com/product/ppca8101r/"
+      "shop_url": "https://chipsee.com/product/ppca8101r/",
+      "price": "0.00",
+      "platform": "TI AM335x"
     }
   ],
   "specs": [

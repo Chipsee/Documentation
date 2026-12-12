@@ -5,14 +5,18 @@
       "slug": "epc-a72-070-c",
       "title": "EPC-A72-070-C",
       "pn": "CS10600R070E",
-      "shop_url": "https://chipsee.com/product/epc-a72-070-c/"
+      "shop_url": "https://chipsee.com/product/epc-a72-070-c/",
+      "price": "297.00",
+      "platform": "Rockchip RK3399"
     },
     {
       "id": 29,
       "slug": "ppc-a72-070-c",
       "title": "PPC-A72-070-C",
       "pn": "CS10600R070P",
-      "shop_url": "https://chipsee.com/product/epc-a72-070-c/"
+      "shop_url": "https://chipsee.com/product/epc-a72-070-c/",
+      "price": "327.00",
+      "platform": "Rockchip RK3399"
     }
   ],
   "specs": [

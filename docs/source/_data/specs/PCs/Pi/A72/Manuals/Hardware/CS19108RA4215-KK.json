@@ -5,7 +5,9 @@
       "slug": "kiosk-cm4-215",
       "title": "KIOSK-CM4-215",
       "pn": "CS19108RA4215-KK",
-      "shop_url": "https://chipsee.com/product/KIOSK-CM4-215/"
+      "shop_url": "https://chipsee.com/product/KIOSK-CM4-215/",
+      "price": "775.00",
+      "platform": "Raspberry Pi CM4"
     }
   ],
   "specs": [

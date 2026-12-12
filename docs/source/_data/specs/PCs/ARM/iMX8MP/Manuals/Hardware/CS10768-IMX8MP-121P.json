@@ -5,7 +5,9 @@
       "slug": "ppc-a53-121",
       "title": "PPC-A53-121",
       "pn": "CS10768-IMX8MP-121P ",
-      "shop_url": "https://chipsee.com/product/ppc-a53-121/"
+      "shop_url": "https://chipsee.com/product/ppc-a53-121/",
+      "price": "483.00",
+      "platform": "NXP i.MX8MP"
     }
   ],
   "specs": [

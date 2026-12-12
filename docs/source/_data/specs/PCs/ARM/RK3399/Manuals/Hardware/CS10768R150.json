@@ -5,7 +5,9 @@
       "slug": "ppc-a72-150-c",
       "title": "PPC-A72-150-C",
       "pn": "CS10768R150",
-      "shop_url": null
+      "shop_url": null,
+      "price": "548.00",
+      "platform": "Rockchip RK3399"
     }
   ],
   "specs": [

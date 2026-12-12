@@ -5,7 +5,9 @@
       "slug": "ppc-a35-156",
       "title": "PPC-A35-156",
       "pn": "CS19108-STMP25-156P",
-      "shop_url": "https://chipsee.com/product/ppc-a35-156/"
+      "shop_url": "https://chipsee.com/product/ppc-a35-156/",
+      "price": "483.00",
+      "platform": "STM32MP257F"
     }
   ],
   "specs": [

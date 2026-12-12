@@ -5,7 +5,9 @@
       "slug": "cs-cm4-box",
       "title": "CS-CM4-BOX",
       "pn": "CSRA4BOX",
-      "shop_url": "https://chipsee.com/product/cs-cm4-box/"
+      "shop_url": "https://chipsee.com/product/cs-cm4-box/",
+      "price": "128.00",
+      "platform": "Raspberry Pi CM4"
     }
   ],
   "specs": [

@@ -26,8 +26,12 @@
       <p class="cover-revision">Revision {{ revision }}</p>
       {%- endif %}
       <p class="cover-note">
-        Content can change at anytime, check our website for latest information of this product.<br>
-        <a href="{{ url }}">{{ url }}</a>
+        Content can change at any time; check our website for the latest information.<br>
+        <a href="{{ url }}">{{ url_label }}</a>
+        {%- for item in shop_urls %}
+        <span class="cover-sep">·</span> <a href="{{ item.url }}">{{ item.label }}</a>
+        {%- endfor %}
+        <span class="cover-sep">·</span> <a href="{{ contact_url }}">Request OEM Quote</a>
       </p>
     </div>
   </section>

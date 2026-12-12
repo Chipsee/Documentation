@@ -26,10 +26,6 @@
 
 .. |power_conn_desc| replace:: It is a **3 Pin, 3.81mm screw terminal** connector.
 
-.. _product_link: https://chipsee.com/product/ppc-cm5-050/
-
-.. |product_link| replace:: PPC-CM5-050
-
 .. |wifi_img| image:: /Media/Pi/A76/CS12720RA5050/CS12720RA5050-Wifi.jpg
                   :align: middle
                   :width: 960

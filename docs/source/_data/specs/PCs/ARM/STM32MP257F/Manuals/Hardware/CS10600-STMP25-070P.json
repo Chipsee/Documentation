@@ -5,7 +5,9 @@
       "slug": "ppc-a35-070",
       "title": "PPC-A35-070",
       "pn": "CS10600-STMP25-070P",
-      "shop_url": "https://chipsee.com/product/ppc-a35-070/"
+      "shop_url": "https://chipsee.com/product/ppc-a35-070/",
+      "price": "223.00",
+      "platform": "STM32MP257F"
     }
   ],
   "specs": [

@@ -5,7 +5,9 @@
       "slug": "ppc-a9-150-c",
       "title": "PPC-A9-150-C",
       "pn": "CS10768F150",
-      "shop_url": "https://chipsee.com/product/ppca9150c/"
+      "shop_url": "https://chipsee.com/product/ppca9150c/",
+      "price": "505.00",
+      "platform": "NXP i.MX6Q"
     }
   ],
   "specs": [

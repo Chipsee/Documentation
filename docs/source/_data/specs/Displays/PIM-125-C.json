@@ -5,7 +5,9 @@
       "slug": "pim-125-c",
       "title": "PIM-125-C",
       "pn": "CS-D125",
-      "shop_url": "https://chipsee.com/product/pim-125-c/"
+      "shop_url": "https://chipsee.com/product/pim-125-c/",
+      "price": "0.00",
+      "platform": "Industrial Display"
     }
   ],
   "specs": [

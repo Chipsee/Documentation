@@ -62,10 +62,6 @@
                   :align: middle
                   :width: 384                 
 
-.. _product_link: https://chipsee.com/product/ppc-a55-150/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A55/CS10768-RK3568-150P/CS10768-RK3568-150P-Front.png
 
 .. |Front View| image:: /Media/ARM/A55/CS10768-RK3568-150P/CS10768-RK3568-150P-Front.jpg

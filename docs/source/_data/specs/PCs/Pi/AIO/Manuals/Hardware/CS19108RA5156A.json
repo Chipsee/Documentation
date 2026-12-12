@@ -5,7 +5,9 @@
       "slug": "aio-cm5-156",
       "title": "AIO-CM5-156",
       "pn": "CS19108RA5156A",
-      "shop_url": "https://chipsee.com/product/aio-cm5-156/"
+      "shop_url": "https://chipsee.com/product/aio-cm5-156/",
+      "price": "223.00",
+      "platform": "Raspberry Pi CM5"
     }
   ],
   "specs": [

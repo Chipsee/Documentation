@@ -4,9 +4,6 @@
 
 .. |PN| replace:: PN: CS86-BOX-5500U
 
-.. _product_link: https://chipsee.com/product/cs86-box-5500u
-
-.. |product_link| replace:: |product|
                   
 .. _CS86-BOX-5500U:
 

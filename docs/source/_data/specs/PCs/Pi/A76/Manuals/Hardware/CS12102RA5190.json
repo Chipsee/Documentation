@@ -5,7 +5,9 @@
       "slug": "ppc-cm5-190",
       "title": "PPC-CM5-190",
       "pn": "CS12102RA5190",
-      "shop_url": "https://chipsee.com/product/ppc-cm5-190/"
+      "shop_url": "https://chipsee.com/product/ppc-cm5-190/",
+      "price": "430.00",
+      "platform": "Raspberry Pi CM5"
     }
   ],
   "specs": [

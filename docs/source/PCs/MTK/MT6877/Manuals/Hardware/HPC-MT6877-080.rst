@@ -6,10 +6,6 @@
 
 .. |PN| replace:: PN: |product|
 
-.. _product_link: https://chipsee.com/product/hpc-mt6877-080/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/MTK/MT6877/080/HPC-MT6877-080-Front.png
 
 .. |Front View| image:: /Media/MTK/MT6877/080/HPC-MT6877-080-Front.jpg
@@ -25,7 +21,6 @@
                   :class: product-img 
                   
 .. _HPC-MT6877-080:
-
 
 |product|
 #########
@@ -49,7 +44,6 @@ Standard Accessories
 * 1 x 5V/3A Charger.
 * 1 x Hand strap.
 * 1 x Screen Protector
-
 
 .. image:: /Media/MTK/MT6877/080/HPC-MT6877-080-Accessory.jpg
    :align: center
@@ -180,7 +174,6 @@ There is a Serial Chat app installed in the Android system, you can use a mini U
 .. image:: /Media/MTK/MT6877/080/HPC-MT6877-080-USBSerial.jpg
    :align: center
    :width: 800
-
 
 :pagebreak:`True`
 

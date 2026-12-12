@@ -5,7 +5,9 @@
       "slug": "ppc-a55-101",
       "title": "PPC-A55-101",
       "pn": "CS12800-RK3568-101P",
-      "shop_url": "https://chipsee.com/product/ppc-a55-101/"
+      "shop_url": "https://chipsee.com/product/ppc-a55-101/",
+      "price": "353.00",
+      "platform": "Rockchip RK3568"
     }
   ],
   "specs": [

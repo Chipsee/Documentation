@@ -5,14 +5,18 @@
       "slug": "epc-cm4-070",
       "title": "EPC-CM4-070",
       "pn": "CS10600RA4070E",
-      "shop_url": "https://chipsee.com/product/PPC-CM4-070/"
+      "shop_url": "https://chipsee.com/product/PPC-CM4-070/",
+      "price": "159.00",
+      "platform": "Raspberry Pi CM4"
     },
     {
       "id": 107,
       "slug": "ppc-cm4-070",
       "title": "PPC-CM4-070",
       "pn": "CS10600RA4070P",
-      "shop_url": "https://chipsee.com/product/PPC-CM4-070/"
+      "shop_url": "https://chipsee.com/product/PPC-CM4-070/",
+      "price": "179.00",
+      "platform": "Raspberry Pi CM4"
     }
   ],
   "specs": [

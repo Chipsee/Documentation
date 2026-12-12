@@ -10,10 +10,6 @@
 
 .. |PN| replace:: PN: CS-D185P
 
-.. _product_link: https://chipsee.com/product/pim-185-p/
-
-.. |product_link| replace:: PIM-185-P
-
 .. |Cover PNG| image:: /Media/Displays/PIM-185-P/pim-185p-front.png
 
 .. |Front View| image:: /Media/Displays/PIM-185-P/pim-185p-front.jpg

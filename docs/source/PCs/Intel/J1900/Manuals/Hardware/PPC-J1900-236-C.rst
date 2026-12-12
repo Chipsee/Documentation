@@ -8,10 +8,6 @@
 
 .. include:: Resources/J1900-V2/104/base_replaces
 
-.. _product_link: https://chipsee.com/product/ppc-j1900-236-c/
-
-.. |product_link| replace:: |product|
-
 .. |ver1.1_download| replace:: :download:`Download Archived Manual: PPC-J1900-236-C-ver1.1.pdf <PDF/PPC-J1900-236-C-ver1.1.pdf>`
 
 .. |Cover PNG| image:: /Media/Intel/J1900/236/PPC-J1900-236-C-Front.png
@@ -29,7 +25,6 @@
                   :class: product-img 
 
 .. _PPC-J1900-236-C:
-
 
 |product|
 #########

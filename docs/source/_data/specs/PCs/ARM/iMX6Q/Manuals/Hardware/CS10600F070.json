@@ -5,14 +5,18 @@
       "slug": "epc-a9-070-c",
       "title": "EPC-A9-070-C",
       "pn": "CS10600F070E",
-      "shop_url": "https://chipsee.com/product/ppca9070c/"
+      "shop_url": "https://chipsee.com/product/ppca9070c/",
+      "price": "316.00",
+      "platform": "NXP i.MX6Q"
     },
     {
       "id": 62,
       "slug": "ppc-a9-070-c",
       "title": "PPC-A9-070-C",
       "pn": "CS10600F070P",
-      "shop_url": "https://chipsee.com/product/ppca9070c/"
+      "shop_url": "https://chipsee.com/product/ppca9070c/",
+      "price": "346.00",
+      "platform": "NXP i.MX6Q"
     }
   ],
   "specs": [

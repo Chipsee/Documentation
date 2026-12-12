@@ -12,10 +12,6 @@
 
 .. |Product| replace:: The |product| industrial display
 
-.. _product_link: https://chipsee.com/product/pim190c/
-
-.. |product_link| replace:: PIM-190-C
-
 .. |Cover PNG| image:: /Media/Displays/PIM-190-C/pim-190-front.png
 
 .. |Front View| image:: /Media/Displays/PIM-190-C/pim-190-front.png

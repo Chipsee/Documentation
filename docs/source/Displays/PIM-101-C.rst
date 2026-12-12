@@ -12,10 +12,6 @@
 
 .. |Product| replace:: The |product| industrial display
 
-.. _product_link: https://chipsee.com/product/pim-101-c/
-
-.. |product_link| replace:: PIM-101-C
-
 .. |Cover PNG| image:: /Media/Displays/PIM-101-C/pim-101-front.png
 
 .. |Front View| image:: /Media/Displays/PIM-101-C/pim-101-front.png
@@ -26,7 +22,6 @@
 
 .. |Side View| image:: /Media/Displays/PIM-101-C/pim-101-bottom.jpg
                   :class: product-img
-
 
 .. _PIM-101-C:
 

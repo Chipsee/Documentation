@@ -4,8 +4,6 @@
 
 .. |PN| replace:: PN: BBB-EXP7H
 
-.. _product_link: https://chipsee.com/product/epca870hbc/
-
 .. _BBB-EXP7H:
 
 .. |Cover PNG| image:: /Media/ARM/A8/BBB-EXP7H/BBB-EXP7H-Front.png
@@ -68,7 +66,6 @@
                   :align: middle
                   :width: 640
 
-
 |product|
 #########
 
@@ -86,12 +83,10 @@ BeagleBone Black 7 Inch LCD Expansion board (Abbreviate as BBB-EXP7H) designed b
 Hardware Features
 =================
 
-
 .. spec-table::
    :align: center
    :width: 100%
    :widths: auto
-
 
 .. rst-class:: text-center
 
@@ -297,7 +292,6 @@ BBB-EXP7H have add RS232 ,RS485, CAN function to the connector **P10**, **P12** 
 Be Attention:
 
 a) COM0 signal have been connect out from Beaglebone Black for customer to debug. This product connect COM0 to P13 directly, it use 3.3V TTL logic. And it product also change the COM0 signal to RS232 level at the same time, then connect the RS232 signal to P10 and P11. **Be Attention**, The COM0 RXD signal connect to RS232 Level circuit by default, and not connect to P13. That means if you monitor COM0 debug signal from P13, you can receive message from the system, but you can’t input any message to the system. If you want to use P13 to input signal to system, please remove **R60**, and solder the **R81** with 0 Ohm 0603 package resistor,As Figure 10 shows:
-
 
 .. rst-class:: text-center
 

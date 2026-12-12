@@ -5,7 +5,9 @@
       "slug": "ppc-cm5-070-d",
       "title": "PPC-CM5-070-D",
       "pn": "CS10600RA5070P-D",
-      "shop_url": "https://chipsee.com/product/ppc-cm5-070-d"
+      "shop_url": "https://chipsee.com/product/ppc-cm5-070-d",
+      "price": "194.00",
+      "platform": "Raspberry Pi CM5"
     }
   ],
   "specs": [

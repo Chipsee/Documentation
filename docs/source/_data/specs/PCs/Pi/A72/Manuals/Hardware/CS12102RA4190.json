@@ -5,7 +5,9 @@
       "slug": "ppc-cm4-190",
       "title": "PPC-CM4-190",
       "pn": "CS12102RA4190",
-      "shop_url": "https://chipsee.com/product/PPC-CM4-190/"
+      "shop_url": "https://chipsee.com/product/PPC-CM4-190/",
+      "price": "430.00",
+      "platform": "Raspberry Pi CM4"
     }
   ],
   "specs": [

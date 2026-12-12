@@ -5,7 +5,9 @@
       "slug": "ppc-esp32p4-070",
       "title": "PPC-ESP32P4-070",
       "pn": "CS10600-ESP32P4-070P",
-      "shop_url": "https://chipsee.com/product/ppc-esp32p4-070"
+      "shop_url": null,
+      "price": "105.00",
+      "platform": "ESP32-P4"
     }
   ],
   "specs": [

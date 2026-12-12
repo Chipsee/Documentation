@@ -8,10 +8,6 @@
 
 .. |PN| replace:: PN: CS12800RA5101
 
-.. _product_link: https://chipsee.com/product/ppc-cm5-101/
-
-.. |product_link| replace:: PPC-CM5-101
-
 .. |wifi_img| image:: /Media/Pi/A76/CS12800RA5101/CS12800RA5101-Wifi.jpg
                   :align: middle
                   :width: 960

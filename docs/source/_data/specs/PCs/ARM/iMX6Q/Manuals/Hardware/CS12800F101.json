@@ -5,14 +5,18 @@
       "slug": "epc-a9-101-c",
       "title": "EPC-A9-101-C",
       "pn": "CS12800F101E",
-      "shop_url": "https://chipsee.com/product/ppca9101c/"
+      "shop_url": "https://chipsee.com/product/ppca9101c/",
+      "price": "379.00",
+      "platform": "NXP i.MX6Q"
     },
     {
       "id": 70,
       "slug": "ppc-a9-101-c",
       "title": "PPC-A9-101-C",
       "pn": "CS12800F101P",
-      "shop_url": "https://chipsee.com/product/ppca9101c/"
+      "shop_url": "https://chipsee.com/product/ppca9101c/",
+      "price": "409.00",
+      "platform": "NXP i.MX6Q"
     }
   ],
   "specs": [

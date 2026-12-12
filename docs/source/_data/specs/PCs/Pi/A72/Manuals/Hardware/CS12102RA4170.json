@@ -5,7 +5,9 @@
       "slug": "ppc-cm4-170",
       "title": "PPC-CM4-170",
       "pn": "CS12102RA4170",
-      "shop_url": "https://chipsee.com/product/PPC-CM4-170/"
+      "shop_url": "https://chipsee.com/product/PPC-CM4-170/",
+      "price": "430.00",
+      "platform": "Raspberry Pi CM4"
     }
   ],
   "specs": [

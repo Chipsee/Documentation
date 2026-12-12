@@ -10,10 +10,6 @@
 
 .. |PN| replace:: PN: CS-D133P
 
-.. _product_link: https://chipsee.com/product/pim-133-p/
-
-.. |product_link| replace:: PIM-133-P
-
 .. |Cover PNG| image:: /Media/Displays/PIM-133-P/pim-133p-front.png
 
 .. |Front View| image:: /Media/Displays/PIM-133-P/pim-133p-front.jpg

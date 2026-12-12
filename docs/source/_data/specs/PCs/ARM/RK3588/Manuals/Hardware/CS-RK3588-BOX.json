@@ -5,7 +5,9 @@
       "slug": "cs-a76-box",
       "title": "CS-A76-BOX",
       "pn": "CS-RK3588-BOX",
-      "shop_url": "https://chipsee.com/product/CS-A76-BOX/"
+      "shop_url": "https://chipsee.com/product/CS-A76-BOX/",
+      "price": "388.00",
+      "platform": "Rockchip RK3588"
     }
   ],
   "specs": [

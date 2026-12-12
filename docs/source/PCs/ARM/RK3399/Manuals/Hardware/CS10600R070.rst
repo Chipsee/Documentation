@@ -10,10 +10,6 @@
 
 .. |Product| replace:: The |product| Industrial Panel PC
 
-.. _product_link: https://chipsee.com/product/epc-a72-070-c/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A72/CS10600R070/PPC-A72-070-C-Front.png
 
 .. |Front View| image:: /Media/ARM/A72/CS10600R070/PPC-A72-070-C-Front.jpeg
@@ -122,7 +118,6 @@ You can mount |productP| with the Panel mounting methods, as shown on the figure
 .. attention::
 
     Please make sure the display is not exposed to high pressure when mounting into an enclosure.
-
 
 You can find detailed information about mounting in the |mguide|.
 

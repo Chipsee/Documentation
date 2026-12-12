@@ -62,10 +62,6 @@
                   :align: middle
                   :width: 192
 
-.. _product_link: https://chipsee.com/product/ppc-a55-133/
-
-.. |product_link| replace:: |product|
-
 .. |Cover PNG| image:: /Media/ARM/A55/CS19108-RK3568-133P/CS19108-RK3568-133P-Front.png
 
 .. |Front View| image:: /Media/ARM/A55/CS19108-RK3568-133P/CS19108-RK3568-133P-Front.jpg
@@ -81,7 +77,6 @@
                   :class: product-img                 
 
 .. _PPC-A55-133:
-
 
 |product|
 #########

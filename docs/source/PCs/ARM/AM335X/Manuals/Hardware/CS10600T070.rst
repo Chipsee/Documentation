@@ -10,10 +10,6 @@
 
 .. |Product| replace:: The |product| Industrial PC
 
-.. _product_link: https://chipsee.com/product/epca870hbc/
-
-.. |product_link| replace:: EPC/PPC-A8-070H-C
-
 .. |Cover PNG| image:: /Media/ARM/A8/CS10600T070/PPC-A8-070H-C-Front.png
 
 .. |Front View| image:: /Media/ARM/A8/CS10600T070/PPC-A8-070H-C-Front.jpeg
@@ -31,7 +27,6 @@
                   :alt: Rear View (Embedded Variant)
 
 .. _EPC/PPC-A8-070H-C:
-
 
 |product|
 #########

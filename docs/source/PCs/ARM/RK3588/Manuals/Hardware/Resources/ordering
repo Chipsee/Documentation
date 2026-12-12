@@ -3,10 +3,6 @@ Ordering Options
 
 Chipsee products can be customized during the ordering process. The product will be shipped with the pre-installed factory defaults if no extra requirements are specified. The table in the `Hardware Features`_ section provides information about the default options bundled with the product.
 
-.. note::
-  
-  You can order the |product_link|_ from the official |cstore|_ or from your nearest distributor.
-
 Operating System
 ----------------
 
@@ -18,6 +14,5 @@ This product comes with a pre-installed OS of your choice. Please see the list b
 .. warning::
 
   The :ref:`Software Documentation <RK3588_OS>` section provides a detailed instruction on how to install different OSes on your own. However, bear in mind that Chipsee can't take the responsibility of inadequate installation procedure. If you "brick" your device, please contact Chipsee Technical Support at |email|_ for further assistance
-
 
 :pagebreak:`True`

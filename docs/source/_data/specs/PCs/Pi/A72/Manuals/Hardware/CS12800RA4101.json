@@ -5,7 +5,9 @@
       "slug": "ppc-cm4-101",
       "title": "PPC-CM4-101",
       "pn": "CS12800RA4101P",
-      "shop_url": "https://chipsee.com/product/PPC-CM4-101/"
+      "shop_url": "https://chipsee.com/product/PPC-CM4-101/",
+      "price": "249.00",
+      "platform": "Raspberry Pi CM4"
     }
   ],
   "specs": [

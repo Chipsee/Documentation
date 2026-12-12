@@ -5,7 +5,9 @@
       "slug": "ppc-a35-133",
       "title": "PPC-A35-133",
       "pn": "CS19108-STMP25-133P",
-      "shop_url": "https://chipsee.com/product/ppc-a35-133/"
+      "shop_url": "https://chipsee.com/product/ppc-a35-133/",
+      "price": "433.00",
+      "platform": "STM32MP257F"
     }
   ],
   "specs": [

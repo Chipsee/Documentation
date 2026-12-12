@@ -5,7 +5,9 @@
       "slug": "ppc-cm4-133",
       "title": "PPC-CM4-133",
       "pn": "CS19108RA4133",
-      "shop_url": "https://chipsee.com/product/PPC-CM4-133/"
+      "shop_url": "https://chipsee.com/product/PPC-CM4-133/",
+      "price": "340.00",
+      "platform": "Raspberry Pi CM4"
     }
   ],
   "specs": [

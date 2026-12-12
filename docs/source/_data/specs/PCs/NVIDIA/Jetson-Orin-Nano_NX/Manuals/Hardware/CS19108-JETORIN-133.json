@@ -5,7 +5,9 @@
       "slug": "ppc-jetorin-133",
       "title": "PPC-JETORIN-133",
       "pn": "PPC-JETORIN-133",
-      "shop_url": "https://chipsee.com/product/ppc-jetorin-133/"
+      "shop_url": null,
+      "price": "818.00",
+      "platform": "NVIDIA Jetson Orin"
     }
   ],
   "specs": [

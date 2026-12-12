@@ -48,9 +48,6 @@
                   :align: middle
                   :width: 192
                   
-.. _product_link: https://chipsee.com/product/ppc-a72-156-p/
-
-.. |product_link| replace:: |product|
 
 .. |Cover PNG| image:: /Media/ARM/A72/CS19108R156P/CS19108R156P-Front.png
 

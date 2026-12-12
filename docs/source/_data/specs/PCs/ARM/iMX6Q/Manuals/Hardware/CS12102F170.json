@@ -5,7 +5,9 @@
       "slug": "ppc-a9-170-c",
       "title": "PPC-A9-170-C",
       "pn": "CS12102F170",
-      "shop_url": "https://chipsee.com/product/ppca9170c/"
+      "shop_url": "https://chipsee.com/product/ppca9170c/",
+      "price": "543.00",
+      "platform": "NXP i.MX6Q"
     }
   ],
   "specs": [

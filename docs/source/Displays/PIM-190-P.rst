@@ -10,10 +10,6 @@
 
 .. |PN| replace:: PN: CS-D190P
 
-.. _product_link: https://chipsee.com/product/pim-190-p/
-
-.. |product_link| replace:: PIM-190-P
-
 .. |Cover PNG| image:: /Media/Displays/PIM-190-P/pim-190p-front.png
 
 .. |Front View| image:: /Media/Displays/PIM-190-P/pim-190p-front.jpg

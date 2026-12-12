@@ -5,7 +5,9 @@
       "slug": "ppc-cm4-156",
       "title": "PPC-CM4-156",
       "pn": "CS19108RA4156",
-      "shop_url": "https://chipsee.com/product/PPC-CM4-156/"
+      "shop_url": "https://chipsee.com/product/PPC-CM4-156/",
+      "price": "478.00",
+      "platform": "Raspberry Pi CM4"
     }
   ],
   "specs": [

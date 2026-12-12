@@ -5,7 +5,9 @@
       "slug": "ppc-a53-133",
       "title": "PPC-A53-133",
       "pn": "CS19108-IMX8MP-133P",
-      "shop_url": "https://chipsee.com/product/ppc-a53-133/"
+      "shop_url": "https://chipsee.com/product/ppc-a53-133/",
+      "price": "483.00",
+      "platform": "NXP i.MX8MP"
     }
   ],
   "specs": [

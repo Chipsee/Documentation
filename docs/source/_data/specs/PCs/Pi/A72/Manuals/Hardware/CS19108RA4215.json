@@ -5,7 +5,9 @@
       "slug": "ppc-cm4-215",
       "title": "PPC-CM4-215",
       "pn": "CS19108RA4215",
-      "shop_url": "https://chipsee.com/product/PPC-CM4-215/"
+      "shop_url": "https://chipsee.com/product/PPC-CM4-215/",
+      "price": "448.00",
+      "platform": "Raspberry Pi CM4"
     }
   ],
   "specs": [

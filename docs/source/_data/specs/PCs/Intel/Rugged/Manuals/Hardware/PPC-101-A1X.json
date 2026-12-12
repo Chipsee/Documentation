@@ -5,7 +5,9 @@
       "slug": "ppc-101-a1x",
       "title": "PPC-101-A1X",
       "pn": "",
-      "shop_url": "https://chipsee.com/product/ppc-101-a1x/"
+      "shop_url": null,
+      "price": "3280.00",
+      "platform": "Intel"
     }
   ],
   "specs": [

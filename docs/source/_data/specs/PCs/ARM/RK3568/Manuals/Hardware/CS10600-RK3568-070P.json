@@ -5,7 +5,9 @@
       "slug": "ppc-a55-070",
       "title": "PPC-A55-070",
       "pn": "CS10600-RK3568-070P",
-      "shop_url": "https://chipsee.com/product/ppc-a55-070/"
+      "shop_url": "https://chipsee.com/product/ppc-a55-070/",
+      "price": "297.00",
+      "platform": "Rockchip RK3568"
     }
   ],
   "specs": [

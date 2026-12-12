@@ -5,7 +5,9 @@
       "slug": "ppc-cm5-121",
       "title": "PPC-CM5-121",
       "pn": "CS10768RA5121",
-      "shop_url": "https://chipsee.com/product/ppc-cm5-121"
+      "shop_url": "https://chipsee.com/product/ppc-cm5-121",
+      "price": "340.00",
+      "platform": "Raspberry Pi CM5"
     }
   ],
   "specs": [

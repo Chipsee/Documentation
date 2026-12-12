@@ -5,7 +5,9 @@
       "slug": "ppc-a55-156",
       "title": "PPC-A55-156",
       "pn": "CS19108-RK3568-156P",
-      "shop_url": "https://chipsee.com/product/ppc-a55-156/"
+      "shop_url": "https://chipsee.com/product/ppc-a55-156/",
+      "price": "518.00",
+      "platform": "Rockchip RK3568"
     }
   ],
   "specs": [

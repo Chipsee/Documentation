@@ -5,14 +5,18 @@
       "slug": "epc-a8-070hb-r",
       "title": "EPC-A8-070HB-R",
       "pn": "CS80480T070-R233E",
-      "shop_url": "https://chipsee.com/product/epca870hbr/"
+      "shop_url": "https://chipsee.com/product/epca870hbr/",
+      "price": "227.00",
+      "platform": "TI AM335x"
     },
     {
       "id": 22,
       "slug": "ppc-a8-070hb-r",
       "title": "PPC-A8-070HB-R",
       "pn": "CS80480T070-R233P",
-      "shop_url": "https://chipsee.com/product/epca870hbr/"
+      "shop_url": "https://chipsee.com/product/epca870hbr/",
+      "price": "255.00",
+      "platform": "TI AM335x"
     }
   ],
   "specs": [
