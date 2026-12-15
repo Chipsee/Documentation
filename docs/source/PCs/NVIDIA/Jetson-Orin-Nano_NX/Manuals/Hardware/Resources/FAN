@@ -3,20 +3,22 @@ Fan
 
 A 5V fan connector is located inside the enclosure.
 
-- **Jetson Orin Nano**: Uses passive cooling (fanless).
-- **Jetson Orin NX**: Because power consumption can reach up to 60W, it uses an external cooling fan.
+- **Jetson Orin Nano**: Supports passive cooling (fanless).
+- **Jetson Orin NX**: Because power consumption can reach up to 60W, it uses active cooling with an external fan.
 
-..
-   .. rst-class:: text-center
+On the fan-cooled configuration, the fan is physically isolated from the internal circuitry—airflow is directed across the heatsink housing rather than blowing directly onto the PCB, protecting the internal electronics from dust and contaminants.
 
-      |fanless_img|
 
-      *Without External Fan (Orin Nano)*
+.. rst-class:: text-center
 
-   .. rst-class:: text-center
+   |fanless_img|
 
-      |fan_img|
+   *Without External Fan (Orin Nano)*
 
-      *With External Fan (Orin NX)*
+.. rst-class:: text-center
+
+   |fan_img|
+
+   *With External Fan (Orin NX)*
 
 :pagebreak:`True`
