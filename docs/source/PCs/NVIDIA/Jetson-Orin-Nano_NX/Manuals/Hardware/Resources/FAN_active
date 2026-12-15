@@ -1,0 +1,8 @@
+Fan
+===
+
+|Product| uses active fan cooling for all Jetson module configurations (no fanless option). A 5V fan connector is located inside the enclosure.
+
+The fan is physically isolated from the internal circuitry—airflow is directed across the heatsink housing rather than blowing directly onto the PCB, protecting the internal electronics from dust and contaminants.
+
+:pagebreak:`True`

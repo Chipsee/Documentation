@@ -10,6 +10,8 @@
 
 .. |power_conn_desc| replace:: It is a **3 Pin, 3.81mm screw terminal** connector.
 
+.. |cooling_overview| replace:: A specially designed magnesium-aluminum alloy housing with fins enhances heat dissipation. **Jetson Orin Nano** configurations support passive (fanless) cooling, while **Jetson Orin NX** configurations use an active cooling fan for higher power loads up to 60W. On the fan-cooled version, the fan is isolated from the internal circuitry and blows across the heatsink housing rather than directly onto the PCB.
+
 ..
 
 .. |Cover PNG| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS19108-JETORIN-133/CS19108-JETORIN-133-Front.png

@@ -98,6 +98,8 @@
 
 .. include:: Resources/Recovery_btn
 
+.. include:: Resources/FAN_active
+
 .. include:: Resources/mounting
 
 .. include:: Resources/mechspecs
