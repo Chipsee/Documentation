@@ -17,7 +17,7 @@ This product has a bi-color status LED. It is green whenever the product is powe
 Buttons
 -------
 
-There are 3 buttons on the back side:  Power on/off, BOOT and RESET.
+There are 3 buttons on the back side:  BOOT mode, RESET and GPIO1.
 
 .. rst-class:: text-center
 
@@ -27,8 +27,8 @@ There are 3 buttons on the back side:  Power on/off, BOOT and RESET.
 
 What every button does:
 
-- GPIO1: connected to ESP32P4 GPIO1, press to set low. In the factory firmware, this button is programmed to wake/sleep the product.
-- BOOT: hold it while powering on to enter firmware download mode
+- BOOT Mode: hold it while powering on to enter firmware download mode
 - RESET: ESP32P4 reset signal
+- GPIO1: connected to ESP32P4 GPIO1, press to set low. In the factory firmware, this button is programmed to wake/sleep the product.
 
 :pagebreak:`True`
