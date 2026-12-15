@@ -10,6 +10,8 @@
 
 .. |power_conn_desc| replace:: It is a **3 Pin, 3.81mm screw terminal** connector.
 
+.. |cooling_overview| replace:: A specially designed magnesium-aluminum alloy housing with fins works together with an active cooling fan to provide reliable heat dissipation. The fan is isolated from the internal circuitry and blows across the heatsink housing rather than directly onto the PCB.
+
 .. |Cover PNG| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-Front.png
 
 .. |Front View| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-Front.jpg
@@ -24,53 +26,45 @@
 .. |Side View 2| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-Side2.jpg
                   :class: product-img
 
-.. |power_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-PWR_INPUT.png
+.. |power_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-PWR_INPUT.jpg
                   :align: middle
-                  :width: 300
+                  :width: 640
 
-.. |fakra_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-FAKRA-Z.png
+.. |fakra_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-FAKRA-Z.jpg
                    :align: middle
-                   :width: 200
+                   :width: 640
 
-.. |lan_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-LAN.png
+.. |lan_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-LAN.jpg
                 :align: middle
-                :width: 200
+                :width: 640
 
-.. |connectivity_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-RS232_RS485_I2C_CAN.png
+.. |connectivity_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-RS232_RS485_I2C_CAN.jpg
                          :align: middle
-                         :width: 300
+                         :width: 640
 
-.. |sim_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-SIM_CARD.png
+.. |sim_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-SIM_CARD.jpg
                 :align: middle
-                :width: 200
+                :width: 640
 
-.. |sim_ant_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-4G_ANT.png
+.. |sim_ant_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-4G_ANT.jpg
                     :align: middle
-                    :width: 200
+                    :width: 640
 
-.. |recovery_btn_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-RECOVERY.png
+.. |recovery_btn_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-RECOVERY.jpg
                         :align: middle
-                        :width: 200
+                        :width: 640
 
-.. |wifi_ant_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-WIFI_ANT.png
+.. |wifi_ant_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-WIFI_ANT.jpg
                  :align: middle
-                 :width: 200
+                 :width: 640
 
-.. |usb_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-USB.png
+.. |usb_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-USB.jpg
                  :align: middle
-                 :width: 200
+                 :width: 640
 
-.. |audio_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-AUDIO.png
+.. |audio_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-AUDIO.jpg
                  :align: middle
-                 :width: 200
-
-.. |fanless_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-NoFan.jpg
-                 :align: middle
-                 :width: 480
-
-.. |fan_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-Fan.jpg
-                 :align: middle
-                 :width: 480
+                 :width: 640
 
 .. _PPC-JETORIN-101:
 
@@ -114,7 +108,7 @@
 
 .. include:: Resources/Recovery_btn
 
-.. include:: Resources/FAN
+.. include:: Resources/FAN_active
 
 .. include:: Resources/mounting
 

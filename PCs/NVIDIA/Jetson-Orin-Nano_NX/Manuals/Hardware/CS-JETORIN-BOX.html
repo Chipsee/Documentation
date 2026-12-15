@@ -312,6 +312,8 @@
         </li>
         <li class="md-nav__item"><a href="#recovery-button" class="md-nav__link">Recovery Button</a>
         </li>
+        <li class="md-nav__item"><a href="#fan" class="md-nav__link">Fan</a>
+        </li>
         <li class="md-nav__item"><a href="#mounting-procedure" class="md-nav__link">Mounting Procedure</a>
         </li>
         <li class="md-nav__item"><a href="#mechanical-specifications" class="md-nav__link">Mechanical Specifications</a>
@@ -365,8 +367,7 @@
 <p>The CS-JETORIN-BOX Industrial Box PC supports four Jetson module variants: <strong>NVIDIA Jetson Orin Nano 4GB/8GB and NVIDIA Jetson Orin NX 8GB/16GB</strong>.
 Equipped with a broad range of connectivity options, it satisfies demanding application requirements
 in harsh industrial and outdoor environments.</p>
-<p>A specially designed magnesium-aluminum alloy housing with fins for increased heat dissipation serves as a passive cooler, eliminating the need for built-in fans.
-The fan-less design reduces noise, as well as the maintenance costs and efforts, increasing reliability at the same time.</p>
+<p>A specially designed magnesium-aluminum alloy housing with fins works together with an active cooling fan to provide reliable heat dissipation. The fan is isolated from the internal circuitry and blows across the heatsink housing rather than directly onto the PCB.</p>
 <div class="admonition caution">
 <p class="admonition-title">Caution</p>
 <p>Be careful when handling the product while it is operating: the back panel might become hot under heavy CPU load.</p>
@@ -799,6 +800,12 @@ can be configured by the software.</p>
 <p>There is no need to press the button during regular operation. However, if you need to flash the OS in <strong>Recovery</strong> mode, the button will be used. Please refer to the <a class="reference internal" href="../Software/index.html#nvidia-os"><span class="std std-ref">software documents</span></a> for more information.</p>
 <p class="text-center"><a class="reference internal" href="../../../../../_images/CS-JETORIN-BOX-RECOVERY.png"><img alt="recovery_btn_img" class="align-middle" src="../../../../../_images/CS-JETORIN-BOX-RECOVERY.png" width="200"/></a></p>
 <p class="text-center"><em>Recovery Button</em></p>
+<p><p class="page-break" style="margin: 0"></p></p>
+</section>
+<section id="fan">
+<h2 id="fan">Fan<a class="headerlink" href="#fan" title="Link to this heading">¶</a></h2>
+<p>The CS-JETORIN-BOX Industrial Box PC uses active fan cooling for all Jetson module configurations (no fanless option). A 5V fan connector is located inside the enclosure.</p>
+<p>The fan is physically isolated from the internal circuitry—airflow is directed across the heatsink housing rather than blowing directly onto the PCB, protecting the internal electronics from dust and contaminants.</p>
 <p><p class="page-break" style="margin: 0"></p></p>
 </section>
 <section id="mounting-procedure">

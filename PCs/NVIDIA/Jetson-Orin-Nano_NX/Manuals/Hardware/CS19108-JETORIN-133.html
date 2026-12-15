@@ -371,7 +371,7 @@
 <p>The PPC-JETORIN-133 Industrial Panel PC supports four Jetson module variants: <strong>NVIDIA Jetson Orin Nano 4GB/8GB and NVIDIA Jetson Orin NX 8GB/16GB</strong>.
 Equipped with a broad range of connectivity options, it satisfies demanding application requirements
 in harsh industrial and outdoor environments.</p>
-<p>A specially designed magnesium-aluminum alloy housing with fins enhances heat dissipation. For <strong>Jetson Orin Nano</strong> modules, the housing serves as a passive cooler for a quiet, low-maintenance fanless design. For <strong>Jetson Orin NX</strong> modules, an external cooling fan is added to support higher power loads up to 60W.</p>
+<p>A specially designed magnesium-aluminum alloy housing with fins enhances heat dissipation. <strong>Jetson Orin Nano</strong> configurations support passive (fanless) cooling, while <strong>Jetson Orin NX</strong> configurations use an active cooling fan for higher power loads up to 60W. On the fan-cooled version, the fan is isolated from the internal circuitry and blows across the heatsink housing rather than directly onto the PCB.</p>
 <div class="admonition caution">
 <p class="admonition-title">Caution</p>
 <p>Be careful when handling the product while it is operating: the back panel might become hot under heavy CPU load.</p>
@@ -846,9 +846,14 @@ It outputs four independent GMSL-2 single-ended serial signals, used to connect 
 <h2 id="fan">Fan<a class="headerlink" href="#fan" title="Link to this heading">¶</a></h2>
 <p>A 5V fan connector is located inside the enclosure.</p>
 <ul class="simple">
-<li><p><strong>Jetson Orin Nano</strong>: Uses passive cooling (fanless).</p></li>
-<li><p><strong>Jetson Orin NX</strong>: Because power consumption can reach up to 60W, it uses an external cooling fan.</p></li>
+<li><p><strong>Jetson Orin Nano</strong>: Supports passive cooling (fanless).</p></li>
+<li><p><strong>Jetson Orin NX</strong>: Because power consumption can reach up to 60W, it uses active cooling with an external fan.</p></li>
 </ul>
+<p>On the fan-cooled configuration, the fan is physically isolated from the internal circuitry—airflow is directed across the heatsink housing rather than blowing directly onto the PCB, protecting the internal electronics from dust and contaminants.</p>
+<p class="text-center"><a class="reference internal" href="../../../../../_images/CS19108-JETORIN-133-NoFan.jpg"><img alt="fanless_img" class="align-middle" src="../../../../../_images/CS19108-JETORIN-133-NoFan.jpg" width="800"/></a></p>
+<p class="text-center"><em>Without External Fan (Orin Nano)</em></p>
+<p class="text-center"><a class="reference internal" href="../../../../../_images/CS19108-JETORIN-133-Fan.jpg"><img alt="fan_img" class="align-middle" src="../../../../../_images/CS19108-JETORIN-133-Fan.jpg" width="800"/></a></p>
+<p class="text-center"><em>With External Fan (Orin NX)</em></p>
 <p><p class="page-break" style="margin: 0"></p></p>
 </section>
 <section id="mounting-procedure">
