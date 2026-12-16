@@ -116,7 +116,7 @@
 
 .. rst-class:: text-center
 
-    .. image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-TD.png
+    .. image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS12800-JETORIN-101/CS12800-JETORIN-101-TD.webp
       :align: center
       :width: 1024
 
