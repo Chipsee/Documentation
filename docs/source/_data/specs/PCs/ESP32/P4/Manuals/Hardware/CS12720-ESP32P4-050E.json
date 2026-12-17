@@ -13,7 +13,7 @@
   "specs": [
     {
       "name": "CPU",
-      "value": "Dual-core 32-bit RISC-V, up to 400 MHz; single-core 32-bit LP RISC-V, up to 40 MHz"
+      "value": "ESP32 P4, Dual-core 32-bit RISC-V, up to 400 MHz; single-core 32-bit LP RISC-V, up to 40 MHz"
     },
     {
       "name": "Storage",
@@ -42,6 +42,10 @@
     {
       "name": "Display Resolution",
       "value": "1280 x 720"
+    },
+    {
+      "name": "Display IC",
+      "value": "ST7703"
     },
     {
       "name": "Brightness",
@@ -154,6 +158,10 @@
     {
       "name": "Certification",
       "value": "CE, RoHS"
+    },
+    {
+      "name": "Degree of protection",
+      "value": "IP65 when properly mounted (front)"
     }
   ]
 }

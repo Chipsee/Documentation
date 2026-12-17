@@ -51,8 +51,8 @@ The relay is driven by GPIO20: high = energized (COM connected to NO), low = rel
 
     #) The RS232_2 can be set as the RS485 signal (1 x RS232 + 2 x RS485 + 1 x CAN). If you need it to work as RS485, please |contact|_ before shipping.
     #) The CAN can be set as the Relay (2 x RS232 + 1 x RS485 + 0 x CAN + 1 x Relay). If you need it to work as Relay, please |contact|_ before shipping.
-    #) RS485_3 automatically controls input/output direction. It does not need software control.
-    #) The 120 Ω termination resistor for the RS485/CAN is **not mounted** by default.
+    #) RS485_3 automatically controls input/output direction. It does not need software control. It is not galvanically isolated. If the site requires isolation, an external isolator or a custom isolated solution is needed.
+    #) The 120 Ω termination resistor for the RS485/CAN is **not mounted** by default. Specify at order or add externally.
     #) The relay's maximum switching voltage is 125 VAC or 60 VDC. The maximum switching current is 1 A. Rated load is 0.3A at 125VAC and 1A at 30VDC.
     #) The RS232, RS485, and CAN interfaces can optionally be configured as GPIOs, providing 0, 2, 4, 6, or 8 GPIOs depending on the configuration.
 

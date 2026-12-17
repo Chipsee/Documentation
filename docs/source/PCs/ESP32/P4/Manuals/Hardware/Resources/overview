@@ -5,7 +5,7 @@ Product Overview
 
 It features a |spec:Display Size| |spec:Display Type| with a maximum brightness of |spec:Brightness|. The touch screen is a responsive capacitive screen and supports multi-touch.
 
-The product is powered by an ESP32-P4 processor, making it suitable for applications such as:
+The product is powered by an ESP32-P4 processor (P4NRW32X, v3.2 or later), making it suitable for applications such as:
 
 • Smart Home
 • Industrial Automation

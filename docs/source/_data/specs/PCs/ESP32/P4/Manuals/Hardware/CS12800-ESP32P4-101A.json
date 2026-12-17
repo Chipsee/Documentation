@@ -13,7 +13,7 @@
   "specs": [
     {
       "name": "CPU",
-      "value": "Dual-core 32-bit RISC-V, up to 400 MHz; single-core 32-bit LP RISC-V, up to 40 MHz"
+      "value": "ESP32 P4, Dual-core 32-bit RISC-V, up to 400 MHz; single-core 32-bit LP RISC-V, up to 40 MHz"
     },
     {
       "name": "Storage",
@@ -44,6 +44,10 @@
       "value": "1280 x 800"
     },
     {
+      "name": "Display IC",
+      "value": "JD9365"
+    },
+    {
       "name": "Brightness",
       "value": "400 cd/m2"
     },
@@ -69,7 +73,7 @@
     },
     {
       "name": "4G/LTE",
-      "value": "Internal Cat 1 4G/LTE module, not mounted by default"
+      "value": "Internal Cat 1 4G/LTE module, internal antenna, not mounted by default"
     },
     {
       "name": "GPS/GNSS",

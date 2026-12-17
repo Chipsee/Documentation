@@ -1,7 +1,7 @@
 Wi-Fi and Bluetooth
 -------------------
 
-When the optional Wi-Fi/Bluetooth configuration is selected, an ESP32-C6 module provides Wi-Fi and Bluetooth connectivity to the ESP32-P4 through SDIO.
+When the optional Wi-Fi/Bluetooth configuration is selected, an ESP32-C6 module provides Wi-Fi and Bluetooth connectivity to the ESP32-P4 through **SDIO**, on SDMMC controller slot 1.
 
 The ESP32-C6 operates as a coprocessor.
 
