@@ -362,7 +362,7 @@
 <h2 id="product-overview">Product Overview<a class="headerlink" href="#product-overview" title="Link to this heading">¶</a></h2>
 <p>The EPC-ESP32P4-070 Embedded HMI Display (PN: CS10600-ESP32P4-070E) is an embedded programmable capacitive touch HMI display featuring an ESP32 P4 processor. The product features an embedded mounting design, making it suitable for integration into existing equipment.</p>
 <p>It features a 7.0” IPS LCD with a maximum brightness of 400 cd/m<sup>2</sup>. The touch screen is a responsive capacitive screen and supports multi-touch.</p>
-<p>The product is powered by an ESP32-P4 processor, making it suitable for applications such as:</p>
+<p>The product is powered by an ESP32-P4 processor (P4NRW32X, v3.2 or later), making it suitable for applications such as:</p>
 <ul class="simple">
 <li><p>Smart Home</p></li>
 <li><p>Industrial Automation</p></li>
@@ -386,7 +386,7 @@
 <p class="admonition-title">Note</p>
 <p><strong>We provide source code of the firmware to you when you place an order.</strong> Please contact <a class="reference external" href="mailto:support%40chipsee.com">support<span>@</span>chipsee<span>.</span>com</a>, provide your order number and username to obtain the source code. If you have other questions you can ask us too.</p>
 </div>
-<p>The source code includes:</p>
+<p>The source code (ESP IDF v6.1 or later) includes:</p>
 <ol class="arabic simple">
 <li><p>How to build and flash the firmware for development; how to merge-bin a single firmware file for mass production</p></li>
 <li><p>ESP-IDF driver components for each peripheral</p></li>
@@ -477,7 +477,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>CPU</strong></p></td>
-<td><p>Dual-core 32-bit RISC-V, up to 400 MHz; single-core 32-bit LP RISC-V, up to 40 MHz</p></td>
+<td><p>ESP32 P4, Dual-core 32-bit RISC-V, up to 400 MHz; single-core 32-bit LP RISC-V, up to 40 MHz</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Storage</strong></p></td>
 <td><p>32MB external SPI Flash</p></td>
@@ -500,83 +500,89 @@
 <tr class="row-odd"><td><p><strong>Display Resolution</strong></p></td>
 <td><p>1024 x 600</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Brightness</strong></p></td>
+<tr class="row-even"><td><p><strong>Display IC</strong></p></td>
+<td><p>EK79007 / JD9165</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Brightness</strong></p></td>
 <td><p>400 cd/m<sup>2</sup></p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Touch Technology</strong></p></td>
+<tr class="row-even"><td><p><strong>Touch Technology</strong></p></td>
 <td><p>Capacitive</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Touch Point</strong></p></td>
+<tr class="row-odd"><td><p><strong>Touch Point</strong></p></td>
 <td><p>5</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Glass</strong></p></td>
+<tr class="row-even"><td><p><strong>Glass</strong></p></td>
 <td><p>1.0mm Tempered Glass</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>LAN</strong></p></td>
+<tr class="row-odd"><td><p><strong>LAN</strong></p></td>
 <td><p>1 x 100Mbps LAN</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>PoE</strong></p></td>
+<tr class="row-even"><td><p><strong>PoE</strong></p></td>
 <td><p>Power over Ethernet 802.3af, optional, not mounted by default</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>WiFi/BT</strong></p></td>
+<tr class="row-odd"><td><p><strong>WiFi/BT</strong></p></td>
 <td><p>WiFi 6, Bluetooth LE 5 <strong>(optional, ESP32-C6 is not mounted by default)</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>4G/LTE</strong></p></td>
+<tr class="row-even"><td><p><strong>4G/LTE</strong></p></td>
 <td><p>Internal Cat 1 4G/LTE module, not mounted by default</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>GPS/GNSS</strong></p></td>
+<tr class="row-odd"><td><p><strong>GPS/GNSS</strong></p></td>
 <td><p>Optional, not mounted by default, through 4G/LTE module</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Audio</strong></p></td>
+<tr class="row-even"><td><p><strong>Audio</strong></p></td>
 <td><p>3.5mm audio in/out interface; 2W internal speaker</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Buzzer</strong></p></td>
+<tr class="row-odd"><td><p><strong>Buzzer</strong></p></td>
 <td><p>Onboard buzzer, driven by I2C expanded IO</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>GPIO</strong></p></td>
+<tr class="row-even"><td><p><strong>GPIO</strong></p></td>
 <td><p>8 channels isolated I/O, 4 x input and 4 x output. 4 x direct ESP32-P4 GPIO (non-isolated, 3.3V) <strong>(default)</strong>; up to 14 x 3.3V GPIO <strong>(optional, by configuring 2 x RS232, 2 x RS485 and 1 x CAN to 10 x 3.3V GPIO)</strong></p></td>
 </tr>
-<tr class="row-even"><td><p><strong>RS232</strong></p></td>
+<tr class="row-odd"><td><p><strong>RS232</strong></p></td>
 <td><p>2 x RS232 <strong>(default)</strong>; up to 4 x RS232 <strong>(optional, by configuring RS485 to RS232)</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>RS485</strong></p></td>
+<tr class="row-even"><td><p><strong>RS485</strong></p></td>
 <td><p>2 x RS485 <strong>(default)</strong>; 2 x RS485 can be configured to 2 x RS232 <strong>(optional)</strong>, 120Ohm terminal resistor is NOT mounted by default, if you need it, please note us</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>CAN</strong></p></td>
+<tr class="row-odd"><td><p><strong>CAN</strong></p></td>
 <td><p>1 x CAN <strong>(default)</strong>, bit rate up to 1Mbps, 120Ohm terminal resistor is NOT mounted by default, if you need it, please note us</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>USB</strong></p></td>
+<tr class="row-even"><td><p><strong>USB</strong></p></td>
 <td><p>2 x USB 2.0 Type-A high-speed host ports; 1 x USB 1.1 Type-C port for firmware flashing and debugging; the type-C port supports powering the device while programming</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Micro SD card socket</strong></p></td>
+<tr class="row-odd"><td><p><strong>Micro SD card socket</strong></p></td>
 <td><p>1 x TF (micro SD) card slot</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>RTC</strong></p></td>
+<tr class="row-even"><td><p><strong>RTC</strong></p></td>
 <td><p>High-accuracy RTC with supercapacitor, can work 1 week after power off <strong>(default)</strong>. High accuracy RTC with lithium coin battery, can work 3 years after power off <strong>(optional)</strong>.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Power Input</strong></p></td>
+<tr class="row-odd"><td><p><strong>Power Input</strong></p></td>
 <td><p>9V to 32V DC</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Current</strong></p></td>
+<tr class="row-even"><td><p><strong>Current</strong></p></td>
 <td><p>260mA max at 15V, 200mA typical at 15V</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Power Consumption</strong></p></td>
+<tr class="row-odd"><td><p><strong>Power Consumption</strong></p></td>
 <td><p>4W max, 3W typical</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Operating Temp.</strong></p></td>
+<tr class="row-even"><td><p><strong>Operating Temp.</strong></p></td>
 <td><p>From -10°C to +60°C</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Dimensions</strong></p></td>
+<tr class="row-odd"><td><p><strong>Dimensions</strong></p></td>
 <td><p>190 x 107.8 x 27.7mm</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Weight</strong></p></td>
+<tr class="row-even"><td><p><strong>Weight</strong></p></td>
 <td><p>400g</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Mounting</strong></p></td>
+<tr class="row-odd"><td><p><strong>Mounting</strong></p></td>
 <td><p>Embedded</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Certification</strong></p></td>
+<tr class="row-even"><td><p><strong>Certification</strong></p></td>
 <td><p>CE, RoHS</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Degree of protection</strong></p></td>
+<td><p>IP65 when properly mounted (front)</p></td>
 </tr>
 </tbody>
 </table>
@@ -754,8 +760,8 @@
 <ol class="arabic simple">
 <li><p>Pins 13 to 16 are direct ESP32-P4 GPIO signals. They are 3.3V logic and not 5V tolerant.</p></li>
 <li><p>Pin 1 is 5V by default, if you need 3.3V, you can <a class="reference external" href="https://chipsee.com/contact/"><strong>Contact us</strong></a> before shipping.</p></li>
-<li><p>RS485_3, RS485_4 automatically control input/output direction. They do not require software control.</p></li>
-<li><p>The 120 Ω termination resistor for the RS485 is <strong>not mounted</strong> by default.</p></li>
+<li><p>RS485_3, RS485_4 automatically control input/output direction. They do not require software control. They’re not galvanically isolated. If the site requires isolation, an external isolator or a custom isolated solution is needed.</p></li>
+<li><p>The 120 Ω termination resistor for the RS485 is <strong>not mounted</strong> by default. Specify at order or add externally.</p></li>
 <li><p>Each RS232, RS485, and CAN interface can be individually configured as 3.3V GPIOs (2 x 3.3V GPIOs per interface, up to 14 x 3.3V GPIOs in total including the 4 direct GPIOs).</p></li>
 <li><p>If you need a different configuration, you can <a class="reference external" href="https://chipsee.com/contact/"><strong>Contact us</strong></a> before shipping, we can make a customized version of these pins for you.</p></li>
 </ol>
@@ -858,7 +864,7 @@
 </section>
 <section id="wi-fi-and-bluetooth">
 <h3 id="wi-fi-and-bluetooth">Wi-Fi and Bluetooth<a class="headerlink" href="#wi-fi-and-bluetooth" title="Link to this heading">¶</a></h3>
-<p>When the optional Wi-Fi/Bluetooth configuration is selected, an ESP32-C6 module provides Wi-Fi and Bluetooth connectivity to the ESP32-P4 through SDIO.</p>
+<p>When the optional Wi-Fi/Bluetooth configuration is selected, an ESP32-C6 module provides Wi-Fi and Bluetooth connectivity to the ESP32-P4 through <strong>SDIO</strong>, on SDMMC controller slot 1.</p>
 <p>The ESP32-C6 operates as a coprocessor.</p>
 <p>Espressif’s official ESP-Hosted Wi-Fi and Bluetooth firmware will be flashed at the factory before shipping.</p>
 <table id="id7" style="width: 100%">
@@ -923,7 +929,10 @@
 </section>
 <section id="g-lte">
 <h3 id="g-lte">4G/LTE<a class="headerlink" href="#g-lte" title="Link to this heading">¶</a></h3>
-<p>4G/LTE Cat 1 module is <strong>optional</strong>. If you place an order with 4G module included, we will also add a SIM card holder and a 4G/LTE antenna to enable 4G/LTE connectivity.</p>
+<p>4G/LTE Cat 1 module (via USB Hub) is <strong>optional</strong>. If you place an order with 4G module included, we will also add a SIM card holder and a 4G/LTE antenna to enable 4G/LTE connectivity.</p>
+<p>Mini PCIe modules available are:</p>
+<p>SIMCom SIM7670G (LTE Cat-1 bis, Global): FDD B1/B2/B3/B4/B5/B7/B8/B12/B13/B18/B19/B20/B25/B26/B28/B66/B71; TDD B34/B38/B39/B40/B41.</p>
+<p>Quectel EC25-EUX (LTE Cat-4, EMEA): FDD B1/B3/B7/B8/B20/B28A; TDD B38/B40/B41.</p>
 <p>The SIM card slot does <strong>NOT</strong> support hot-swapping. <strong>Power off</strong> the device before inserting or removing the SIM card.</p>
 <p class="text-center"><a class="reference internal" href="../../../../../_images/CS10600-ESP32P4-070E-SIM.jpg"><img alt="sim_img" class="align-middle" src="../../../../../_images/CS10600-ESP32P4-070E-SIM.jpg" width="640"/></a></p>
 <p class="text-center"><em>SIM Card Direction</em></p>
@@ -941,7 +950,7 @@
 </section>
 <section id="microsd-card">
 <h3 id="microsd-card">MicroSD Card<a class="headerlink" href="#microsd-card" title="Link to this heading">¶</a></h3>
-<p>The EPC-ESP32P4-070 Embedded HMI Display features 1 x <strong>TF Card (micro SD) slot</strong> (note the direction of the micro SD card). The product does not come shipped with the micro SD card by default.</p>
+<p>The EPC-ESP32P4-070 Embedded HMI Display features 1 x <strong>TF Card (micro SD) slot</strong> (note the direction of the micro SD card). It connects to P4 on SDMMC controller slot 0. The product does not come shipped with the micro SD card by default.</p>
 <p class="text-center"><a class="reference internal" href="../../../../../_images/CS10600-ESP32P4-070E-TF.jpg"><img alt="tf_img" class="align-middle" src="../../../../../_images/CS10600-ESP32P4-070E-TF.jpg" width="640"/></a></p>
 <p class="text-center"><em>Micro SD Card Slot</em></p>
 <p><p class="page-break" style="margin: 0"></p></p>
@@ -1062,7 +1071,7 @@
               
           </div>
             Last updated on
-              Dec 16, 2026.
+              Dec 17, 2026.
             <br/>
         </div>
       </div>
