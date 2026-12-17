@@ -1,7 +1,7 @@
 MicroSD Card
 ------------
 
-|Product| features 1 x **TF Card (micro SD) slot** (note the direction of the micro SD card). The product does not come shipped with the micro SD card by default.
+|Product| features 1 x **TF Card (micro SD) slot** (note the direction of the micro SD card). It connects to P4 on SDMMC controller slot 0. The product does not come shipped with the micro SD card by default.
 
 .. rst-class:: text-center
 
