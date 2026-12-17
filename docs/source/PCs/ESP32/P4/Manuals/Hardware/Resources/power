@@ -3,6 +3,8 @@ Power Input
 
 |Product| can be powered by an input voltage of |spec:Power Input|.
 
+The total power consumption is about |spec:Power Consumption|, depending on the load and brightness. 
+
 |power_conn_desc|
 
 The DC input and the 5V USB-C port can be connected simultaneously.

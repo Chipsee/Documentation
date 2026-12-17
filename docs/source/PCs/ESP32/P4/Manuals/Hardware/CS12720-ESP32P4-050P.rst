@@ -13,6 +13,8 @@
 
 .. |power_conn_desc| replace:: The power input is **3-pin 3.81mm screw terminal**, you can also use the USB-C port to power the product while programming.
 
+.. |vesa_screws| replace:: 2 x **M4** (6mm)
+
 .. |overview_desc| replace:: |Product| (|PN|) is a programmable capacitive touch HMI display featuring an ESP32 P4 processor. The product features an enclosed design with panel and VESA mounting options.
 
 ..
@@ -101,11 +103,11 @@
 
 .. include:: Resources/HW_features
 
-.. include:: Resources/EPC_PPC_050_Shared/table
+.. include:: Resources/table
 
-.. include:: Resources/PPC-ESP32P4-050/opt_features
+.. include:: Resources/opt_features_ppc
 
-.. include:: Resources/EPC_PPC_050_Shared/power
+.. include:: Resources/power
 
 .. include:: Resources/connectivity
 
@@ -115,7 +117,7 @@
 
 .. include:: Resources/lan
 
-.. include:: Resources/PPC-ESP32P4-050/wifi
+.. include:: Resources/wifi_ppc
 
 .. include:: Resources/4G_lte
 
@@ -123,11 +125,11 @@
 
 .. include:: Resources/tf
 
-.. include:: Resources/EPC_PPC_050_Shared/audio
+.. include:: Resources/audio
 
 .. include:: Resources/EPC_PPC_050_Shared/boot_btn
 
-.. include:: Resources/PPC-ESP32P4-050/mounting
+.. include:: Resources/mounting_ppc
 
 .. include:: Resources/EPC_PPC_050_Shared/mechanical
 

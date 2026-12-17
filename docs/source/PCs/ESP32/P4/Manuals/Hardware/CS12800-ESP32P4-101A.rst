@@ -104,7 +104,7 @@
 
 .. include:: Resources/HW_features
 
-.. include:: Resources/AIO-ESP32P4-101/table
+.. include:: Resources/table
 
 .. include:: Resources/opt_features
 

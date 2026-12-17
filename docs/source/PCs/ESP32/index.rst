@@ -75,6 +75,21 @@ Industrial HMI Displays Powered by Espressif
       <div class="index-item">
 
 10.1 Inch
+|PPC-ESP32P4-101|
+
+:ref:`PPC-ESP32P4-101<PPC-ESP32P4-101>`
+
+.. raw:: html
+
+     </div>
+   </div>
+
+.. raw:: html
+
+   <div class="col">
+      <div class="index-item">
+
+10.1 Inch
 |AIO-ESP32P4-101|
 
 :ref:`AIO-ESP32P4-101<AIO-ESP32P4-101>`
@@ -104,6 +119,10 @@ Industrial HMI Displays Powered by Espressif
    :class: index-item-img
    :target: /PCs/ESP32/P4/Manuals/Hardware/CS10600-ESP32P4-070P.html
 
+.. |PPC-ESP32P4-101| image:: /Media/ESP32/CS12800-ESP32P4-101P/CS12800-ESP32P4-101P-Front-Low.jpg
+   :class: index-item-img
+   :target: /PCs/ESP32/P4/Manuals/Hardware/PPC-ESP32P4-101.html
+
 .. |AIO-ESP32P4-101| image:: /Media/ESP32/CS12800-ESP32P4-101A/CS12800-ESP32P4-101A-Front-Low.jpg
    :class: index-item-img
    :target: /PCs/ESP32/P4/Manuals/Hardware/CS12800-ESP32P4-101A.html
@@ -117,4 +136,5 @@ Industrial HMI Displays Powered by Espressif
    PPC-ESP32P4-050 </PCs/ESP32/P4/Manuals/Hardware/CS12720-ESP32P4-050P>
    EPC-ESP32P4-070 </PCs/ESP32/P4/Manuals/Hardware/CS10600-ESP32P4-070E>
    PPC-ESP32P4-070 </PCs/ESP32/P4/Manuals/Hardware/CS10600-ESP32P4-070P>
+   PPC-ESP32P4-101 </PCs/ESP32/P4/Manuals/Hardware/PPC-ESP32P4-101>
    AIO-ESP32P4-101 </PCs/ESP32/P4/Manuals/Hardware/CS12800-ESP32P4-101A>
