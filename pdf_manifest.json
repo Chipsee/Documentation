@@ -1659,7 +1659,12 @@
   "subtitle": "PN: CS10600-ESP32P4-070P",
   "type": "hmi display",
   "revision": "",
-  "shop_urls": []
+  "shop_urls": [
+   {
+    "label": "Order / Configure",
+    "url": "https://chipsee.com/product/ppc-esp32p4-070/"
+   }
+  ]
  },
  "PCs/ESP32/P4/Manuals/Hardware/CS12720-ESP32P4-050E": {
   "html": "PCs/ESP32/P4/Manuals/Hardware/CS12720-ESP32P4-050E.html",
@@ -1682,7 +1687,12 @@
   "subtitle": "PN: CS12720-ESP32P4-050P",
   "type": "hmi display",
   "revision": "",
-  "shop_urls": []
+  "shop_urls": [
+   {
+    "label": "Order / Configure",
+    "url": "https://chipsee.com/product/ppc-esp32p4-050/"
+   }
+  ]
  },
  "PCs/ESP32/P4/Manuals/Hardware/CS12800-ESP32P4-101A": {
   "html": "PCs/ESP32/P4/Manuals/Hardware/CS12800-ESP32P4-101A.html",
