@@ -121,7 +121,7 @@
     },
     {
       "name": "Power Input",
-      "value": "9V to 32V DC. High brightness LCD(1000nit) requires 15V to 32V DC"
+      "value": "9V to 32V DC (high brightness/1000 NIT LCD requires 15V to 32V DC)"
     },
     {
       "name": "Current",
