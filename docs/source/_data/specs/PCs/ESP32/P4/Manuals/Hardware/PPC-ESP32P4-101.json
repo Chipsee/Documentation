@@ -121,7 +121,7 @@
     },
     {
       "name": "Power Input",
-      "value": "9V to 32V DC"
+      "value": "9V to 32V DC. High brightness LCD(1000nit) requires 15V to 32V DC"
     },
     {
       "name": "Current",
@@ -133,7 +133,7 @@
     },
     {
       "name": "Operating Temp.",
-      "value": "From -10°C to +60°C"
+      "value": "From -20°C to +70°C"
     },
     {
       "name": "Enclosure material",
