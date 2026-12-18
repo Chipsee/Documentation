@@ -15,11 +15,11 @@
 
 .. |overview_desc| replace:: |Product| (|PN|) is an embedded programmable capacitive touch HMI display featuring an ESP32 P4 processor. The product features an embedded mounting design, making it suitable for integration into existing equipment.
 
-.. |power_conn_img| image:: /Media/ESP32/CS10600-ESP32P4-070E/CS10600-ESP32P4-070E-Power-Conn.jpg
+.. |power_usb_img| image:: /Media/ESP32/CS10600-ESP32P4-070E/CS10600-ESP32P4-070E-Power-Conn.jpg
                            :align: middle
                            :width: 480
 
-.. |power_adapter_img| image:: /Media/ESP32/CS10600-ESP32P4-070E/CS10600-ESP32P4-070E-Power-Adapter.jpg
+.. |power_3pin_img| image:: /Media/ESP32/CS10600-ESP32P4-070E/CS10600-ESP32P4-070E-Power-Adapter.jpg
                            :align: middle
                            :width: 480
 
@@ -103,11 +103,11 @@
 
 .. include:: Resources/HW_features
 
-.. include:: Resources/EPC_PPC_070_Shared/table
+.. include:: Resources/table
 
 .. include:: Resources/opt_features
 
-.. include:: Resources/EPC_PPC_070_Shared/power
+.. include:: Resources/power
 
 .. include:: Resources/connectivity
 
@@ -127,11 +127,11 @@
 
 .. include:: Resources/tf
 
-.. include:: Resources/EPC_PPC_070_Shared/audio
+.. include:: Resources/audio
 
 .. include:: Resources/EPC_PPC_070_Shared/boot_btn
 
-.. include:: Resources/EPC-ESP32P4-070/mounting
+.. include:: Resources/mounting_epc
 
 .. include:: Resources/mechanical
 

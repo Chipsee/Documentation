@@ -13,13 +13,15 @@
 
 .. |power_conn_desc| replace:: The power input is **3-pin 3.81mm screw terminal**, you can also use the USB-C port to power the product while programming.
 
+.. |vesa_screws| replace:: 4 x **M4** (6mm)
+
 .. |overview_desc| replace:: |Product| (|PN|) is a programmable capacitive touch HMI display featuring an ESP32 P4 processor. The product features an ABS plastic enclosure with panel and VESA mounting options.
 
-.. |power_conn_img| image:: /Media/ESP32/CS10600-ESP32P4-070P/CS10600-ESP32P4-070P-Power-Conn.jpg
+.. |power_usb_img| image:: /Media/ESP32/CS10600-ESP32P4-070P/CS10600-ESP32P4-070P-Power-Conn.jpg
                            :align: middle
                            :width: 640
 
-.. |power_adapter_img| image:: /Media/ESP32/CS10600-ESP32P4-070P/CS10600-ESP32P4-070P-Power-Adapter.jpg
+.. |power_3pin_img| image:: /Media/ESP32/CS10600-ESP32P4-070P/CS10600-ESP32P4-070P-Power-Adapter.jpg
                            :align: middle
                            :width: 640
 
@@ -43,6 +45,10 @@
                            :align: middle
                            :width: 800
 
+.. |wifi_img| image:: /Media/ESP32/CS10600-ESP32P4-070P/CS10600-ESP32P4-070P-Wifi.jpg
+                           :align: middle
+                           :width: 800
+                           
 .. |rs232_485_img| image:: /Media/ESP32/CS10600-ESP32P4-070P/CS10600-ESP32P4-070P-Conn.jpg
                            :align: middle
                            :width: 960
@@ -99,11 +105,11 @@
 
 .. include:: Resources/HW_features
 
-.. include:: Resources/EPC_PPC_070_Shared/table
+.. include:: Resources/table
 
-.. include:: Resources/PPC-ESP32P4-070/opt_features
+.. include:: Resources/opt_features_ppc
 
-.. include:: Resources/EPC_PPC_070_Shared/power
+.. include:: Resources/power
 
 .. include:: Resources/connectivity
 
@@ -115,7 +121,7 @@
 
 .. include:: Resources/lan
 
-.. include:: Resources/PPC-ESP32P4-070/wifi
+.. include:: Resources/wifi_ppc
 
 .. include:: Resources/4G_lte
 
@@ -123,11 +129,11 @@
 
 .. include:: Resources/tf
 
-.. include:: Resources/EPC_PPC_070_Shared/audio
+.. include:: Resources/audio
 
 .. include:: Resources/EPC_PPC_070_Shared/boot_btn
 
-.. include:: Resources/PPC-ESP32P4-070/mounting
+.. include:: Resources/mounting_ppc
 
 .. include:: Resources/mechanical
 
