@@ -107,11 +107,11 @@
 
 .. include:: Resources/HW_features
 
-.. include:: Resources/EPC_PPC_050_Shared/table
+.. include:: Resources/table
 
 .. include:: Resources/opt_features
 
-.. include:: Resources/EPC_PPC_050_Shared/power
+.. include:: Resources/power
 
 .. include:: Resources/connectivity
 
@@ -133,11 +133,11 @@
 
 .. include:: Resources/tf
 
-.. include:: Resources/EPC_PPC_050_Shared/audio
+.. include:: Resources/audio
 
 .. include:: Resources/EPC_PPC_050_Shared/boot_btn
 
-.. include:: Resources/EPC-ESP32P4-050/mounting
+.. include:: Resources/mounting_epc
 
 .. include:: Resources/EPC_PPC_050_Shared/mechanical
 

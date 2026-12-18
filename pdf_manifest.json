@@ -1698,6 +1698,15 @@
    }
   ]
  },
+ "PCs/ESP32/P4/Manuals/Hardware/PPC-ESP32P4-101": {
+  "html": "PCs/ESP32/P4/Manuals/Hardware/PPC-ESP32P4-101.html",
+  "pdf": "PCs/ESP32/P4/Manuals/Hardware/PPC-ESP32P4-101.pdf",
+  "title": "PPC-ESP32P4-101",
+  "subtitle": "PN: CS12800-ESP32P4-101P",
+  "type": "hmi display",
+  "revision": "",
+  "shop_urls": []
+ },
  "PCs/Intel/J1900/Manuals/Hardware/CS86-BOX-J1900": {
   "html": "PCs/Intel/J1900/Manuals/Hardware/CS86-BOX-J1900.html",
   "pdf": "PCs/Intel/J1900/Manuals/Hardware/CS86-BOX-J1900.pdf",
