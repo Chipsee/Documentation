@@ -21,11 +21,11 @@
   size: A4;
   margin: 20mm 16mm 18mm;
 
-  @top-left { content: string(title); font: 8pt "Open Sans"; color: var(--muted); }
-  @top-right { content: string(chapter, start); font: 8pt "Open Sans"; color: var(--muted); }
-  @bottom-left { content: "Chipsee"; font: 8pt "Open Sans"; color: var(--muted); }
-  @bottom-center { content: string(label); font: 700 8pt "Open Sans"; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
-  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "Open Sans"; color: var(--muted); }
+  @top-left { content: string(title); font: 8pt "Open Sans", "Noto Sans CJK SC", "Hiragino Sans GB", "PingFang SC", "Microsoft YaHei", "DejaVu Sans", sans-serif; color: var(--muted); }
+  @top-right { content: string(chapter, start); font: 8pt "Open Sans", "Noto Sans CJK SC", "Hiragino Sans GB", "PingFang SC", "Microsoft YaHei", "DejaVu Sans", sans-serif; color: var(--muted); }
+  @bottom-left { content: "Chipsee"; font: 8pt "Open Sans", "Noto Sans CJK SC", "Hiragino Sans GB", "PingFang SC", "Microsoft YaHei", "DejaVu Sans", sans-serif; color: var(--muted); }
+  @bottom-center { content: string(label); font: 700 8pt "Open Sans", "Noto Sans CJK SC", "Hiragino Sans GB", "PingFang SC", "Microsoft YaHei", "DejaVu Sans", sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "Open Sans", "Noto Sans CJK SC", "Hiragino Sans GB", "PingFang SC", "Microsoft YaHei", "DejaVu Sans", sans-serif; color: var(--muted); }
 }
 
 @page cover {
@@ -42,7 +42,7 @@
 }
 
 html {
-  font-family: "Open Sans", sans-serif;
+  font-family: "Open Sans", "Noto Sans CJK SC", "Hiragino Sans GB", "PingFang SC", "Microsoft YaHei", "DejaVu Sans", sans-serif;
   font-size: 9.5pt;
   line-height: 1.55;
   color: var(--ink);
@@ -87,7 +87,7 @@ a { color: var(--accent); text-decoration: none; }
   left: 17mm;
   right: 72mm;
   margin: 0;
-  font: 700 34pt/1.15 "Open Sans";
+  font: 700 34pt/1.15 "Open Sans", "Noto Sans CJK SC", "Hiragino Sans GB", "PingFang SC", "Microsoft YaHei", "DejaVu Sans", sans-serif;
   color: var(--accent);
 }
 
@@ -149,7 +149,7 @@ a { color: var(--accent); text-decoration: none; }
 /* Headings */
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Montserrat", "Noto Sans CJK SC", "Hiragino Sans GB", "PingFang SC", "Microsoft YaHei", "DejaVu Sans", sans-serif;
   font-weight: 700;
   color: var(--heading);
   line-height: 1.25;
@@ -288,12 +288,12 @@ pre {
   padding: 2.5mm 3mm;
   background: #2d445e1c;
   border-radius: 1.2mm;
-  font: 8pt/1.45 "DejaVu Sans Mono", Menlo, monospace;
+  font: 8pt/1.45 "DejaVu Sans Mono", Menlo, "Noto Sans CJK SC", "Hiragino Sans GB", "PingFang SC", "Microsoft YaHei", monospace;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-code, kbd, .literal { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: .9em; }
+code, kbd, .literal { font-family: "DejaVu Sans Mono", Menlo, "Noto Sans CJK SC", "Hiragino Sans GB", "PingFang SC", "Microsoft YaHei", monospace; font-size: .9em; }
 :not(pre) > code, :not(pre) > .literal { background: var(--shade); padding: 0 .8mm; }
 
 /* Footnotes */
