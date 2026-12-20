@@ -218,7 +218,7 @@ def fingerprint(page: Path, html: str, files: list[Path]) -> str:
 
 
 def page_lang(info: dict) -> str:
-    if info["html"].endswith("_CN.html") or re.search(r"[\u4e00-\u9fff]", info["title"]):
+    if info["html"].endswith(("_CN.html", "-CN.html")) or re.search(r"[\u4e00-\u9fff]", info["title"]):
         return "zh-CN"
     return "en"
 

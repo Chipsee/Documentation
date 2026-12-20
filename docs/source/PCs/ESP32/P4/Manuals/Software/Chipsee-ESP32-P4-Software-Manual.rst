@@ -1,20 +1,20 @@
-:pdf-title: ESP-IDF on ESP32-P4 Software Manual
-:pdf-subtitle: For ESP32-P4 Products
-:pdf-filename: ESP-IDF_on_ESP32-P4_Software_Manual
+:pdf-title: Chipsee ESP32-P4 Software Manual
+:pdf-subtitle: ESP-IDF Development Guide for Chipsee ESP32-P4 Series
+:pdf-filename: Chipsee-ESP32-P4-Software-Manual
 :pdf-type: hmi display
 
-.. _esp32p4_software_espidf:
+.. _chipsee_esp32p4_software_manual:
 
-ESP-IDF on ESP32-P4
-###################
+Chipsee ESP32-P4 Software Manual
+################################
 
 .. rst-class:: fs-3 fw-bold text-center
 
-   ESP-IDF Software Manual for Chipsee ESP32-P4 HMI Displays
+   ESP-IDF Development Guide for Chipsee ESP32-P4 Series HMI Displays
 
 .. rst-class:: text-center
 
-   English | :ref:`中文 <esp32p4_software_espidf_cn>`
+   English | :ref:`中文 <chipsee_esp32p4_software_manual_cn>`
 
 .. image:: /Media/Chipsee_Logo_Full.png
    :align: center

@@ -144,9 +144,9 @@ ESP32-P4
 .. image:: /_static/images/home_page/esp32.webp
    :width: 100px
    :class: img-fluid text-center
-   :target: /PCs/ESP32/P4/Manuals/Software/ESP-IDF.html
+   :target: /PCs/ESP32/P4/Manuals/Software/Chipsee-ESP32-P4-Software-Manual.html
 
-:ref:`ESP-IDF on ESP32-P4 <esp32p4_software_espidf>`
+:ref:`Chipsee ESP32-P4 Software Manual <chipsee_esp32p4_software_manual>`
 
 .. raw:: html
 
@@ -163,9 +163,9 @@ ESP32-P4（中文）
 .. image:: /_static/images/home_page/esp32.webp
    :width: 100px
    :class: img-fluid text-center
-   :target: /PCs/ESP32/P4/Manuals/Software/ESP-IDF_CN.html
+   :target: /PCs/ESP32/P4/Manuals/Software/Chipsee-ESP32-P4-Software-Manual-CN.html
 
-:ref:`ESP-IDF on ESP32-P4（中文） <esp32p4_software_espidf_cn>`
+:ref:`Chipsee ESP32-P4 软件手册 <chipsee_esp32p4_software_manual_cn>`
 
 .. raw:: html
 
@@ -187,5 +187,5 @@ ESP32-P4（中文）
    PPC-ESP32P4-070 </PCs/ESP32/P4/Manuals/Hardware/CS10600-ESP32P4-070P>
    PPC-ESP32P4-101 </PCs/ESP32/P4/Manuals/Hardware/PPC-ESP32P4-101>
    AIO-ESP32P4-101 </PCs/ESP32/P4/Manuals/Hardware/CS12800-ESP32P4-101A>
-   ESP-IDF on ESP32-P4 </PCs/ESP32/P4/Manuals/Software/ESP-IDF>
-   ESP-IDF on ESP32-P4（中文） </PCs/ESP32/P4/Manuals/Software/ESP-IDF_CN>
+   Chipsee ESP32-P4 Software Manual </PCs/ESP32/P4/Manuals/Software/Chipsee-ESP32-P4-Software-Manual>
+   Chipsee ESP32-P4 软件手册 </PCs/ESP32/P4/Manuals/Software/Chipsee-ESP32-P4-Software-Manual-CN>

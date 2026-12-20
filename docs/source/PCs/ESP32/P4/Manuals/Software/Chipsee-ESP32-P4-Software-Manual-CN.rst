@@ -1,20 +1,20 @@
-:pdf-title: ESP-IDF on ESP32-P4 软件手册
-:pdf-subtitle: 适用于 ESP32-P4 产品
-:pdf-filename: ESP-IDF_on_ESP32-P4_Software_Manual_CN
+:pdf-title: Chipsee ESP32-P4 软件手册
+:pdf-subtitle: 适用于 Chipsee ESP32-P4 系列产品（ESP-IDF）
+:pdf-filename: Chipsee-ESP32-P4-Software-Manual-CN
 :pdf-type: hmi display
 
-.. _esp32p4_software_espidf_cn:
+.. _chipsee_esp32p4_software_manual_cn:
 
-ESP-IDF on ESP32-P4（中文）
-###########################
+Chipsee ESP32-P4 软件手册
+#########################
 
 .. rst-class:: fs-3 fw-bold text-center
 
-   Chipsee ESP32-P4 人机交互屏 ESP-IDF 软件手册
+   适用于 Chipsee ESP32-P4 系列人机交互屏的 ESP-IDF 开发手册
 
 .. rst-class:: text-center
 
-   :ref:`English <esp32p4_software_espidf>` | 中文
+   :ref:`English <chipsee_esp32p4_software_manual>` | 中文
 
 .. image:: /Media/Chipsee_Logo_Full.png
    :align: center
