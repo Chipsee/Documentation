@@ -127,6 +127,55 @@ Industrial HMI Displays Powered by Espressif
    :class: index-item-img
    :target: /PCs/ESP32/P4/Manuals/Hardware/CS12800-ESP32P4-101A.html
 
+Software
+--------
+
+.. raw:: html
+
+   <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 text-center fw-bold fs-6 gy-3 gx-1 mb-5">
+
+.. raw:: html
+
+   <div class="col">
+      <div class="index-item">
+
+ESP32-P4
+
+.. image:: /_static/images/home_page/esp32.webp
+   :width: 100px
+   :class: img-fluid text-center
+   :target: /PCs/ESP32/P4/Manuals/Software/ESP-IDF.html
+
+:ref:`ESP-IDF on ESP32-P4 <esp32p4_software_espidf>`
+
+.. raw:: html
+
+     </div>
+   </div>
+
+.. raw:: html
+
+   <div class="col">
+      <div class="index-item">
+
+ESP32-P4（中文）
+
+.. image:: /_static/images/home_page/esp32.webp
+   :width: 100px
+   :class: img-fluid text-center
+   :target: /PCs/ESP32/P4/Manuals/Software/ESP-IDF_CN.html
+
+:ref:`ESP-IDF on ESP32-P4（中文） <esp32p4_software_espidf_cn>`
+
+.. raw:: html
+
+     </div>
+   </div>
+
+.. raw:: html
+
+   </div>
+
 .. toctree::
    :maxdepth: 1
    :titlesonly:
@@ -138,3 +187,5 @@ Industrial HMI Displays Powered by Espressif
    PPC-ESP32P4-070 </PCs/ESP32/P4/Manuals/Hardware/CS10600-ESP32P4-070P>
    PPC-ESP32P4-101 </PCs/ESP32/P4/Manuals/Hardware/PPC-ESP32P4-101>
    AIO-ESP32P4-101 </PCs/ESP32/P4/Manuals/Hardware/CS12800-ESP32P4-101A>
+   ESP-IDF on ESP32-P4 </PCs/ESP32/P4/Manuals/Software/ESP-IDF>
+   ESP-IDF on ESP32-P4（中文） </PCs/ESP32/P4/Manuals/Software/ESP-IDF_CN>

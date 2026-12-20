@@ -1,0 +1,83 @@
+.. _esp32p4_sw_gyro:
+
+6-Axis IMU (``p4_gyro``)
+------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1") — optional hardware
+
+Reads the 6-axis ST LSM6DS3TR-C IMU (accelerometer, gyroscope, and temperature) on shared I2C0. The older LSM6DS3 is also supported (the temperature scale is chosen from ``WHO_AM_I``). The Showcase app uses it for automatic upside-down screen rotation.
+
+**All boards:** I2C0 (SDA GPIO7, SCL GPIO8), address ``0x6A`` (``P4_GYRO_I2C_ADDRESS``); if ``0x6A`` does not respond, the driver probes ``0x6B`` and logs a warning. Axes below are viewed from the front in default landscape orientation.
+
+.. list-table:: IMU Interrupt Pin and Axes by Board
+   :align: center
+   :width: 100%
+   :widths: 22 30 48
+   :header-rows: 1
+
+   * - Board
+     - INT1 Pin
+     - Axis Orientation (Front View, Landscape)
+   * - EPC-ESP32P4-050 (5")
+     - GPIO20 (``P4_GYRO_INT_GPIO``)
+     - ``+Y`` top, ``X`` along width, ``Z`` through board (upright: ``Y ≈ +1 g``)
+   * - EPC-ESP32P4-070 (7")
+     - PCA9535 P14 (``P4_EXIO_GYRO_INT``)
+     - ``+X`` bottom, ``+Y`` left, ``+Z`` out back (upright: ``X ≈ −1 g``)
+   * - AIO-ESP32P4-101 (10.1")
+     - GPIO48 (``P4_GYRO_INT_GPIO``)
+     - ``+X`` bottom, ``+Y`` left, ``+Z`` out back (upright: ``X ≈ −1 g``)
+
+On the 7" board, call ``p4_io_expander_init()`` before ``p4_gyro_new()``. ``P4_GYRO_INT_GPIO`` is ``GPIO_NUM_NC`` because INT1 is read through the PCA9535 via ``p4_gyro_get_interrupt_level()``.
+
+.. list-table:: ``p4_gyro`` API
+   :align: center
+   :width: 100%
+   :widths: 46 54
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_gyro_new(bus, &config, &gyro)``
+     - Probe, reset, set 104 Hz / ±2 g / ±245 dps, data-ready on INT1
+   * - ``p4_gyro_read_sample(gyro, &sample)``
+     - Read temperature, angular rate, and acceleration (raw + converted)
+   * - ``p4_gyro_get_data_ready(gyro, &ready)``
+     - Check which new sensor readings are available
+   * - ``p4_gyro_get_interrupt_level(gyro, &level)``
+     - Read INT1 logic level without using an interrupt
+   * - ``p4_gyro_classify_orientation(&sample)``
+     - Report which sensor axis points up (or flat if ``Z`` dominates & > 0.75 g)
+   * - ``p4_gyro_get_model_name(gyro)``
+     - Return ``"LSM6DS3TR-C"`` or ``"LSM6DS3"``
+   * - ``p4_gyro_del(gyro)``
+     - Power down the sensor and release the handle
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_gyro``):
+
+.. code-block:: c
+
+   #include "p4_gyro.h"
+
+   // bus: shared I2C0 master bus handle created once in app_main
+   p4_gyro_config_t config = P4_GYRO_DEFAULT_CONFIG();
+   p4_gyro_handle_t gyro;
+   ESP_ERROR_CHECK(p4_gyro_new(bus, &config, &gyro));
+
+   while (true) {
+       p4_gyro_sample_t s;
+       ESP_ERROR_CHECK(p4_gyro_read_sample(gyro, &s));
+       printf("acc %.2f %.2f %.2f g, rate %.1f %.1f %.1f dps, %.1f C\n",
+              s.acceleration_g[0], s.acceleration_g[1], s.acceleration_g[2],
+              s.angular_rate_dps[0], s.angular_rate_dps[1], s.angular_rate_dps[2],
+              s.temperature_c);
+       vTaskDelay(pdMS_TO_TICKS(100));  // sensor updates at 104 Hz
+   }
+
+**Notes:**
+
+- ``p4_gyro_classify_orientation()`` operates in sensor axes; map them to screen edges using the table above.
+- Because the IMU may be optional, check errors so the app continues without it. Logged init errors identify the cause: ``No ACK`` / ``ESP_ERR_NOT_FOUND`` (chip not populated), ``I2C bus did not respond`` / ``ESP_ERR_TIMEOUT`` (SDA/SCL issue), or ``Unsupported WHO_AM_I`` / ``ESP_ERR_INVALID_RESPONSE`` (unexpected chip at that address).
+- All calls are mutex-protected. Stop any tasks using the handle before calling ``p4_gyro_del()``.
+
+:pagebreak:`True`

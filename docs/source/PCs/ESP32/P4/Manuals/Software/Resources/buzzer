@@ -1,0 +1,69 @@
+.. _esp32p4_sw_buzzer:
+
+Buzzer (``p4_buzzer``)
+----------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1")
+
+Controls the onboard 5 V active buzzer via an N-MOSFET (high = on, low = off). Because the buzzer has an internal oscillator, only on/off switching is used (no PWM or pitch control).
+
+.. list-table:: Buzzer Control Pin by Board
+   :align: center
+   :width: 100%
+   :widths: 30 38 32
+   :header-rows: 1
+
+   * - Board
+     - Control Line
+     - Macro
+   * - EPC-ESP32P4-050 (5")
+     - GPIO46
+     - ``P4_BOARD_BUZZER_GPIO``
+   * - EPC-ESP32P4-070 (7")
+     - PCA9535 I/O expander, P15
+     - ``P4_EXIO_BUZZER``
+   * - AIO-ESP32P4-101 (10.1")
+     - GPIO46
+     - ``P4_BOARD_BUZZER_GPIO``
+
+On the 7" board, call ``p4_io_expander_init()`` before ``p4_buzzer_init()``.
+
+.. list-table:: ``p4_buzzer`` API
+   :align: center
+   :width: 100%
+   :widths: 38 62
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_buzzer_init()``
+     - Configure the control line with buzzer off (safe to call again)
+   * - ``p4_buzzer_set(on)``
+     - Turn buzzer steady on or off until the next call
+   * - ``p4_buzzer_beep(ms)``
+     - Sound for ``ms`` (blocking via ``vTaskDelay``), then turn off
+   * - ``p4_buzzer_click(ms)``
+     - Non-blocking short click: returns immediately; ``esp_timer`` stops it
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_buzzer``):
+
+.. code-block:: c
+
+   #include "p4_buzzer.h"
+
+   ESP_ERROR_CHECK(p4_buzzer_init());
+
+   p4_buzzer_beep(150);   // blocking 150 ms beep
+   p4_buzzer_click(40);   // non-blocking 40 ms key click
+
+   p4_buzzer_set(true);
+   vTaskDelay(pdMS_TO_TICKS(500));
+   p4_buzzer_set(false);
+
+**Notes:**
+
+- The output is the logical OR of ``p4_buzzer_set()`` and any active click timer: finishing a click will not silence a steady ``p4_buzzer_set(true)``, and calling ``p4_buzzer_set(false)`` during a click takes effect when the click ends. Calling ``p4_buzzer_click()`` again restarts the timer.
+- **Not ISR-safe:** functions take a mutex (and perform I2C writes on the 7" board).
+- Calls made before ``p4_buzzer_init()`` return ``ESP_ERR_INVALID_STATE``.
+
+:pagebreak:`True`

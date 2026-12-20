@@ -1,0 +1,86 @@
+.. _esp32p4_sw_ble_throughput:
+
+BLE Throughput Test (``p4_ble_throughput``)
+-------------------------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1") — requires :ref:`p4_ble <esp32p4_sw_ble>`
+
+Measures BLE notification throughput and link stability between two boards (service ``6c1e0100-5c7a-4f3e-9b1d-2a6b8c4d0e70``, notify characteristic ``6c1e0101-…``). The peripheral streams numbered packets while the central counts bytes, packets, and missing sequence numbers.
+
+.. list-table:: ``p4_ble_throughput`` API
+   :align: center
+   :width: 100%
+   :widths: 46 54
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_ble_tp_services()``
+     - Service table for ``p4_ble_config_t.gatt_services``
+   * - ``p4_ble_tp_peripheral_start(name)``
+     - Board A: advertise and stream notifications
+   * - ``p4_ble_tp_central_start(phy)``
+     - Board B: connect using 1M, 2M, or Coded PHY and receive
+   * - ``p4_ble_tp_set_phy(phy)``
+     - Central: switch PHY dynamically while connected
+   * - ``p4_ble_tp_get_stats(&stats)``
+     - Read bytes, packets, lost count, PHY, MTU, interval, disconnects
+   * - ``p4_ble_tp_stop()``
+     - Stop either role
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_ble_throughput``):
+
+.. code-block:: c
+
+   #include "p4_ble.h"
+   #include "p4_ble_throughput.h"
+   #include "p4_board.h"
+
+   const p4_ble_config_t config = {
+       .device_name = P4_BOARD_BLE_NAME,
+       .gatt_services = {p4_ble_tp_services()},
+   };
+   ESP_ERROR_CHECK(p4_ble_init(&config));
+
+   // On the peer board call p4_ble_tp_peripheral_start()
+   ESP_ERROR_CHECK(p4_ble_tp_central_start(P4_BLE_TP_PHY_2M));
+   vTaskDelay(pdMS_TO_TICKS(10000));
+
+   p4_ble_tp_stats_t st;
+   p4_ble_tp_get_stats(&st);
+   printf("%llu bytes, %lu packets, %lu lost\n", st.bytes, (unsigned long)st.packets,
+          (unsigned long)st.lost);
+   p4_ble_tp_stop();
+
+.. list-table:: Key NimBLE Throughput Settings
+   :align: center
+   :width: 100%
+   :widths: 22 36 42
+   :header-rows: 1
+
+   * - Setting
+     - Value Used
+     - Effect
+   * - PHY
+     - 1M, 2M, or Coded S=8 (``ble_gap_set_prefered_le_phy()``)
+     - 2M doubles air rate; Coded reaches 2–4× further at 125 kbit/s
+   * - Data length
+     - 251 bytes (``ble_gap_set_data_len()``)
+     - Link-layer payload per packet (default 27)
+   * - ATT MTU
+     - 256 (``CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU``)
+     - 244-byte notification fits one 251-byte packet
+   * - Conn interval
+     - 15–30 ms (``ble_gap_connect()``)
+     - Sends multiple packets per connection event
+   * - Notification pacing
+     - Wait on ``BLE_GAP_EVENT_NOTIFY_TX`` after ``BLE_HS_ENOMEM``
+     - Keeps controller queue full without busy-waiting
+
+**Notes:**
+
+- ``last_reason`` codes: ``0x08`` supervision timeout, ``0x13`` remote terminated, ``0x3E`` failed to establish.
+- Throughput drops when Wi-Fi is active on the shared C6 radio.
+- 2M and Coded PHY require ``CONFIG_BT_NIMBLE_50_FEATURE_SUPPORT=y`` (included in ``p4_ble/sdkconfig.defaults.fragment``).
+
+:pagebreak:`True`

@@ -1,0 +1,90 @@
+.. _esp32p4_sw_display:
+
+Display (``p4_display``)
+------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1")
+
+Drives the MIPI-DSI LCD panel and its backlight, returning an ``esp_lcd`` panel handle. For building a UI, use :ref:`p4_lvgl <esp32p4_sw_lvgl>`, which builds on this component and handles screen rotation.
+
+**All boards:** MIPI-DSI 2 lanes, RGB565 frame buffer in PSRAM, backlight PWM on GPIO26 (20 kHz).
+
+.. list-table:: Panel Hardware by Board
+   :align: center
+   :width: 100%
+   :widths: 24 38 22 16
+   :header-rows: 1
+
+   * - Board
+     - Panel Controller (``P4_DISPLAY_PANEL_NAME``)
+     - Native Resolution
+     - LCD Reset
+   * - EPC-ESP32P4-050 (5")
+     - ST7703
+     - 720 x 1280 (portrait)
+     - None (RC reset)
+   * - EPC-ESP32P4-070 (7")
+     - EK79007 or JD9165 (selected in ``menuconfig``)
+     - 1024 x 600 (landscape)
+     - None (RC reset)
+   * - AIO-ESP32P4-101 (10.1")
+     - JD9365
+     - 800 x 1280 (portrait)
+     - GPIO27 (``P4_BOARD_LCD_RESET_GPIO``)
+
+On the 7" board, call ``p4_io_expander_init()`` before ``p4_display_new()``.
+
+.. list-table:: ``p4_display`` API
+   :align: center
+   :width: 100%
+   :widths: 45 55
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_display_new(&display)``
+     - Start the panel with backlight off
+   * - ``p4_display_get_panel(display)``
+     - Return ``esp_lcd_panel_handle_t`` for drawing
+   * - ``p4_display_set_backlight(display, percent)``
+     - Set backlight brightness (0–100%)
+   * - ``p4_display_get_backlight(display)``
+     - Return last brightness value set
+   * - ``p4_display_restart(display)``
+     - Restart the DSI link (e.g. after light sleep)
+   * - ``p4_display_del(display)``
+     - Release resources
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_display``):
+
+.. code-block:: c
+
+   #include "esp_heap_caps.h"
+   #include "esp_lcd_panel_ops.h"
+   #include "p4_display.h"
+
+   p4_display_handle_t display;
+   ESP_ERROR_CHECK(p4_display_new(&display));
+   esp_lcd_panel_handle_t panel = p4_display_get_panel(display);
+
+   // Fill the screen blue, 40 rows at a time.
+   const int w = P4_DISPLAY_NATIVE_H_RES, rows = 40;
+   uint16_t *buf = heap_caps_malloc(w * rows * 2, MALLOC_CAP_SPIRAM | MALLOC_CAP_DMA);
+   for (int i = 0; i < w * rows; i++) {
+       buf[i] = 0x001F;  // RGB565 blue
+   }
+   for (int y = 0; y < P4_DISPLAY_NATIVE_V_RES; y += rows) {
+       esp_lcd_panel_draw_bitmap(panel, 0, y, w, y + rows, buf);
+   }
+
+   ESP_ERROR_CHECK(p4_display_set_backlight(display, 80));  // turn on once content is drawn
+
+**Notes:**
+
+- Requires PSRAM (``CONFIG_SPIRAM=y``): the frame buffer takes 1.2–2 MB.
+- The backlight starts off after ``p4_display_new()`` and the panel may show noise until the first frame is drawn; draw a frame before calling ``p4_display_set_backlight()``.
+- Coordinates are in native orientation (5" and 10.1" are portrait); ``p4_lvgl`` rotates the UI to landscape using the PPA.
+- Light sleep stops DSI clocks mid-frame; call ``p4_display_restart()`` afterwards (it reallocates the frame buffer, so re-fetch the handle and callbacks).
+- Enable ``CONFIG_P4_DISPLAY_DIAGNOSTICS`` in ``menuconfig`` to log DSI settings and display the DSI host's color bars for 3 s as a quick link check.
+
+:pagebreak:`True`

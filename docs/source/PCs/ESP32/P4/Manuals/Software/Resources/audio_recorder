@@ -1,0 +1,78 @@
+.. _esp32p4_sw_audio_recorder:
+
+Audio Recorder (``p4_audio_recorder``)
+--------------------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1")
+
+Records microphone input into PSRAM (48 kHz, 16-bit, stereo; 3 s ≈ 576 KB), computes per-channel level statistics, and plays back a chosen channel with digital gain. Depends on :ref:`p4_audio <esp32p4_sw_audio>` and PSRAM.
+
+.. list-table:: Recording Channels by Board
+   :align: center
+   :width: 100%
+   :widths: 34 36 15 15
+   :header-rows: 1
+
+   * - Channel
+     - Input
+     - 5" and 7"
+     - 10.1"
+   * - ``0`` (left), ``P4_AUDIO_RECORDER_MIC1``
+     - Onboard microphone
+     - Silence
+     - Yes
+   * - ``1`` (right), ``P4_AUDIO_RECORDER_MIC2``
+     - Headset mic (3.5 mm jack)
+     - Yes
+     - Yes
+
+On the 5" and 7" boards, plug in a 4-pole headset to record; the plug mutes the speaker in hardware, so playback is heard in the headset.
+
+.. list-table:: ``p4_audio_recorder`` API
+   :align: center
+   :width: 100%
+   :widths: 52 48
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_audio_recorder_record(audio, s, mic1_dB, mic2_dB, &rec)``
+     - Record ``s`` seconds with the given analog mic gains
+   * - ``p4_audio_recorder_get_stats(rec, ch, &stats)``
+     - Min, max, mean, and clipped sample count of a channel
+   * - ``p4_audio_recorder_get_samples(rec, &frames)``
+     - Return pointer to interleaved stereo samples
+   * - ``p4_audio_recorder_playback(audio, rec, input, gain, &clipped)``
+     - Play one mic channel on both outputs at digital gain ×\ ``gain``
+   * - ``p4_audio_recorder_delete(rec)``
+     - Free the PSRAM recording buffer
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_audio_recorder``):
+
+.. code-block:: c
+
+   #include "p4_audio_recorder.h"
+
+   // audio: from p4_audio_new()
+   p4_audio_recording_handle_t rec;
+   ESP_ERROR_CHECK(p4_audio_recorder_record(audio, 3, 12.5f, 12.5f, &rec));
+
+   p4_audio_channel_stats_t stats;
+   p4_audio_recorder_get_stats(rec, P4_AUDIO_RECORDER_MIC2, &stats);
+   printf("peak %d..%d, %u clipped\n", stats.minimum, stats.maximum,
+          (unsigned)stats.clipped_samples);
+
+   ESP_ERROR_CHECK(p4_audio_set_speaker_enabled(audio, true));
+   size_t clipped = 0;
+   p4_audio_recorder_playback(audio, rec, P4_AUDIO_RECORDER_MIC2, 4, &clipped);
+   ESP_ERROR_CHECK(p4_audio_set_speaker_enabled(audio, false));
+   p4_audio_recorder_delete(rec);
+
+**Notes:**
+
+- ``mic1_dB`` and ``mic2_dB`` are analog gains (0–36.5 dB) applied before the ADC.
+- Playback leaves the stored recording unchanged, limiting samples that exceed 16-bit range and counting them in ``clipped``.
+- If ``stats.clipped_samples > 0``, the recording gain was too high.
+- Always free recordings with ``p4_audio_recorder_delete()``.
+
+:pagebreak:`True`

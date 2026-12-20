@@ -1,0 +1,90 @@
+.. _esp32p4_sw_cn_display:
+
+显示屏（``p4_display``）
+------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）
+
+驱动 MIPI-DSI 液晶屏及背光，并返回 ``esp_lcd`` 面板句柄。如需构建界面，建议使用 :ref:`p4_lvgl <esp32p4_sw_cn_lvgl>`\ （基于本组件并自动处理屏幕旋转）。
+
+**所有板卡共用：** MIPI-DSI 2 通道，PSRAM 中的 RGB565 帧缓冲，背光 PWM 位于 GPIO26（20 kHz）。
+
+.. list-table:: 各板型屏幕硬件
+   :align: center
+   :width: 100%
+   :widths: 24 38 22 16
+   :header-rows: 1
+
+   * - 板型
+     - 驱动 IC（``P4_DISPLAY_PANEL_NAME``）
+     - 物理分辨率
+     - LCD 复位
+   * - EPC-ESP32P4-050（5 寸）
+     - ST7703
+     - 720 x 1280（竖屏）
+     - 无（RC 复位）
+   * - EPC-ESP32P4-070（7 寸）
+     - EK79007 或 JD9165（在 ``menuconfig`` 选择）
+     - 1024 x 600（横屏）
+     - 无（RC 复位）
+   * - AIO-ESP32P4-101（10.1 寸）
+     - JD9365
+     - 800 x 1280（竖屏）
+     - GPIO27（``P4_BOARD_LCD_RESET_GPIO``）
+
+在 7 寸板上，请先调用 ``p4_io_expander_init()`` 再调用 ``p4_display_new()``。
+
+.. list-table:: ``p4_display`` API
+   :align: center
+   :width: 100%
+   :widths: 45 55
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_display_new(&display)``
+     - 启动屏幕（初始背光关闭）
+   * - ``p4_display_get_panel(display)``
+     - 获取用于绘图的 ``esp_lcd_panel_handle_t``
+   * - ``p4_display_set_backlight(display, percent)``
+     - 设置背光亮度（0–100%）
+   * - ``p4_display_get_backlight(display)``
+     - 返回上次设置的亮度值
+   * - ``p4_display_restart(display)``
+     - 重启 DSI 链路（如浅睡眠唤醒后）
+   * - ``p4_display_del(display)``
+     - 释放资源
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_display``）：
+
+.. code-block:: c
+
+   #include "esp_heap_caps.h"
+   #include "esp_lcd_panel_ops.h"
+   #include "p4_display.h"
+
+   p4_display_handle_t display;
+   ESP_ERROR_CHECK(p4_display_new(&display));
+   esp_lcd_panel_handle_t panel = p4_display_get_panel(display);
+
+   // 每次 40 行，将全屏刷为蓝色。
+   const int w = P4_DISPLAY_NATIVE_H_RES, rows = 40;
+   uint16_t *buf = heap_caps_malloc(w * rows * 2, MALLOC_CAP_SPIRAM | MALLOC_CAP_DMA);
+   for (int i = 0; i < w * rows; i++) {
+       buf[i] = 0x001F;  // RGB565 蓝色
+   }
+   for (int y = 0; y < P4_DISPLAY_NATIVE_V_RES; y += rows) {
+       esp_lcd_panel_draw_bitmap(panel, 0, y, w, y + rows, buf);
+   }
+
+   ESP_ERROR_CHECK(p4_display_set_backlight(display, 80));  // 首帧画完后再点亮背光
+
+**注意事项：**
+
+- 需要 PSRAM（``CONFIG_SPIRAM=y``）：帧缓冲占用约 1.2–2 MB。
+- ``p4_display_new()`` 后背光默认关闭，首帧绘制前屏幕可能出现花屏；请先绘完一帧再调用 ``p4_display_set_backlight()``。
+- 坐标为屏幕原生方向（5 寸和 10.1 寸为竖屏）；``p4_lvgl`` 会使用 PPA 将界面旋转为横屏。
+- 浅睡眠会在帧传输中途停止 DSI 时钟；唤醒后请调用 ``p4_display_restart()``\ （会重新分配帧缓冲，需重新获取句柄与回调）。
+- 在 ``menuconfig`` 开启 ``CONFIG_P4_DISPLAY_DIAGNOSTICS`` 可打印 DSI 参数并显示 3 秒彩条以快速检查链路。
+
+:pagebreak:`True`

@@ -1,0 +1,78 @@
+.. _esp32p4_sw_cn_audio_recorder:
+
+麦克风录音（``p4_audio_recorder``）
+-----------------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）
+
+将麦克风音频录制到 PSRAM（48 kHz、16 位、立体声，3 秒约 576 KB），统计各声道电平并支持指定数字增益回放。依赖 :ref:`p4_audio <esp32p4_sw_cn_audio>` 和 PSRAM。
+
+.. list-table:: 各板型录音通道
+   :align: center
+   :width: 100%
+   :widths: 34 36 15 15
+   :header-rows: 1
+
+   * - 声道
+     - 输入
+     - 5 寸与 7 寸
+     - 10.1 寸
+   * - ``0``\ （左），``P4_AUDIO_RECORDER_MIC1``
+     - 板载麦克风
+     - 静音
+     - 支持
+   * - ``1``\ （右），``P4_AUDIO_RECORDER_MIC2``
+     - 耳麦麦克风（3.5 mm 接口）
+     - 支持
+     - 支持
+
+在 5 寸和 7 寸板上需插入 4 段式耳麦才能录音；插入后硬件会自动静音喇叭，回放声音从耳机输出。
+
+.. list-table:: ``p4_audio_recorder`` API
+   :align: center
+   :width: 100%
+   :widths: 52 48
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_audio_recorder_record(audio, s, mic1_dB, mic2_dB, &rec)``
+     - 按指定模拟增益录制 ``s`` 秒
+   * - ``p4_audio_recorder_get_stats(rec, ch, &stats)``
+     - 获取某声道最小/最大/均值及削波采样数
+   * - ``p4_audio_recorder_get_samples(rec, &frames)``
+     - 获取交错立体声采样指针
+   * - ``p4_audio_recorder_playback(audio, rec, input, gain, &clipped)``
+     - 以数字增益 ×\ ``gain`` 将指定声道回放至双声道输出
+   * - ``p4_audio_recorder_delete(rec)``
+     - 释放 PSRAM 录音缓冲
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_audio_recorder``）：
+
+.. code-block:: c
+
+   #include "p4_audio_recorder.h"
+
+   // audio：来自 p4_audio_new()
+   p4_audio_recording_handle_t rec;
+   ESP_ERROR_CHECK(p4_audio_recorder_record(audio, 3, 12.5f, 12.5f, &rec));
+
+   p4_audio_channel_stats_t stats;
+   p4_audio_recorder_get_stats(rec, P4_AUDIO_RECORDER_MIC2, &stats);
+   printf("peak %d..%d, %u clipped\n", stats.minimum, stats.maximum,
+          (unsigned)stats.clipped_samples);
+
+   ESP_ERROR_CHECK(p4_audio_set_speaker_enabled(audio, true));
+   size_t clipped = 0;
+   p4_audio_recorder_playback(audio, rec, P4_AUDIO_RECORDER_MIC2, 4, &clipped);
+   ESP_ERROR_CHECK(p4_audio_set_speaker_enabled(audio, false));
+   p4_audio_recorder_delete(rec);
+
+**注意事项：**
+
+- ``mic1_dB`` 与 ``mic2_dB`` 为 ADC 之前的模拟增益（0–36.5 dB）。
+- 回放不会修改原始录音数据；超出 16 位范围的采样会被限幅并计入 ``clipped``。
+- 若统计中的 ``stats.clipped_samples > 0``，说明录音增益过高。
+- 使用完毕务必调用 ``p4_audio_recorder_delete()`` 释放内存。
+
+:pagebreak:`True`

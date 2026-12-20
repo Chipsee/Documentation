@@ -1,0 +1,80 @@
+.. _esp32p4_sw_cn_usb_host:
+
+USB 主机与 Hub（``p4_usb_host``）
+---------------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）
+
+通过板载 Microchip USB2514B 4 口 Hub 初始化 ESP32-P4 USB 2.0 高速主机协议栈（Type-A 口 5 V 常供，Hub 无复位引脚）并跟踪已连接设备。
+
+.. list-table:: 各板型 USB Hub 端口映射
+   :align: center
+   :width: 100%
+   :widths: 16 42 42
+   :header-rows: 1
+
+   * - Hub 端口
+     - EPC-ESP32P4-050（5 寸）
+     - EPC-ESP32P4-070（7 寸）与 AIO-ESP32P4-101（10.1 寸）
+   * - 1
+     - 内部排针（未焊）
+     - Type-A 1
+   * - 2
+     - 4G 模块插座
+     - Type-A 2
+   * - 3
+     - Type-A 1
+     - 4G 模块插座
+   * - 4
+     - Type-A 2
+     - 内部排针（未焊）
+
+.. list-table:: ``p4_usb_host`` API
+   :align: center
+   :width: 100%
+   :widths: 48 52
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_usb_host_start()``
+     - 安装 USB Host Library 并给 Hub 上电（仅调用一次）
+   * - ``p4_usb_host_start_with_config(&config)``
+     - 同上，并支持通过 ``pre_enum_cb`` 在枚举前注册类驱动
+   * - ``p4_usb_host_get_status(&status)``
+     - 列出已连接设备（端口、速率、VID/PID、类别与字符串）
+   * - ``p4_usb_host_reenumerate()``
+     - 将根端口断电 100 ms 再上电以重新枚举设备
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_usb_host``）：
+
+在 ``sdkconfig.defaults`` 中添加：
+
+.. code-block:: ini
+
+   CONFIG_USB_HOST_HUBS_SUPPORTED=y
+   CONFIG_USB_HOST_CONTROL_TRANSFER_MAX_SIZE=1024
+
+.. code-block:: c
+
+   #include "p4_usb_host.h"
+
+   ESP_ERROR_CHECK(p4_usb_host_start());
+   vTaskDelay(pdMS_TO_TICKS(3000));  // 等待 Hub 完成枚举
+
+   static p4_usb_host_status_t st;   // 结构体较大，勿放在栈上
+   ESP_ERROR_CHECK(p4_usb_host_get_status(&st));
+   for (size_t i = 0; i < st.device_count; i++) {
+       const p4_usb_host_device_status_t *d = &st.devices[i];
+       printf("hub port %u: %04x:%04x %s\n", d->parent_hub_port, d->vid, d->pid, d->product);
+   }
+
+**注意事项：**
+
+- **Hub 后方仅支持高速（High-Speed）设备：** 当前 ``espressif/usb`` 1.5 尚不支持 Hub 事务翻译器（TT），因此接在 Hub 后的全速/低速设备（绝大多数键盘鼠标）会被拒绝；USB 3.x U 盘按 USB 2.0 高速模式工作，可正常使用。
+- 必须在枚举前介入的类驱动（例如 4G 驱动）请在 ``pre_enum_cb`` 中注册，或在之后调用 ``p4_usb_host_reenumerate()``。
+- 请勿重复安装 USB Host Library，其他类驱动直接作为客户端挂载即可。
+- 启动日志中的 ``E (...) USBH: Dev 1 EP 0 STALL`` 属正常无害现象（设备 1 是无字符串描述符的 Hub）。
+- ``p4_usb_host_start()`` 只需在任务中调用一次，之后持续运行至重启。
+
+:pagebreak:`True`

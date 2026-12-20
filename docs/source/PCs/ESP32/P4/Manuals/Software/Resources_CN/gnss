@@ -1,0 +1,67 @@
+.. _esp32p4_sw_cn_gnss:
+
+GNSS 定位（``p4_gnss``）
+------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）— 需选配 4G 模块与 GNSS 天线（无需 SIM 卡）
+
+通过 :ref:`p4_4g <esp32p4_sw_cn_4g>` 的 AT 通道控制选配 mini PCIe 4G 模块内置的 GNSS 接收机（GPS、北斗、GLONASS、Galileo），读取经纬度、速度、航向、卫星数及 UTC 时间。
+
+.. list-table:: 各模块 GNSS AT 指令
+   :align: center
+   :width: 100%
+   :widths: 28 38 34
+   :header-rows: 1
+
+   * - 模块
+     - 开关接收机
+     - 查询定位
+   * - SIMCom SIM7670G
+     - ``AT+CGNSSPWR=1`` / ``=0``
+     - ``AT+CGPSINFO``
+   * - Quectel EC20
+     - ``AT+QGPS=1`` / ``AT+QGPSEND``
+     - ``AT+QGPSLOC=2``
+
+.. list-table:: ``p4_gnss`` API
+   :align: center
+   :width: 100%
+   :widths: 44 56
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_gnss_start()``
+     - 按需启动 ``p4_4g``、打开接收机并按 1 Hz 轮询
+   * - ``p4_gnss_get_status(&status)``
+     - 读取状态、经纬度、海拔、速度、航向、卫星数与 UTC
+   * - ``p4_gnss_stop()``
+     - 关闭接收机（4G 移动数据继续保持）
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_gnss``）：
+
+.. code-block:: c
+
+   #include "p4_gnss.h"
+
+   ESP_ERROR_CHECK(p4_gnss_start());
+
+   while (true) {
+       p4_gnss_status_t g;
+       p4_gnss_get_status(&g);
+       if (g.state == P4_GNSS_STATE_FIX) {
+           printf("%.6f, %.6f, %.0f m, %d satellites\n",
+                  g.latitude, g.longitude, g.altitude_m, g.satellites);
+       }
+       vTaskDelay(pdMS_TO_TICKS(1000));
+   }
+
+**注意事项：**
+
+- 未安装 4G 模块时，``status.state`` 会保持 ``P4_GNSS_STATE_WAITING_MODEM`` 且不报错。
+- **冷启动：** 开阔天空下首次定位通常需 30 秒至数分钟（见 ``time_to_first_fix_s``），室内通常无法定位。模块重启后接收机会自动重新开启。
+- **诊断信息：** ``last_reply`` 保存最近一次 AT 返回（如 EC20 定位前返回 ``+CME ERROR: 516``）。
+- **卫星可见性：** EC20 支持解析 NMEA GSV 语句（``in_view[]``、``tracked``、``best_snr_db``）；无卫星通常说明未接天线或处于室内。SIM7670G 的 AT 口不输出 GSV（``in_view_known`` 为 ``false``）。
+- GNSS 开启时 4G 移动数据照常工作，两者互斥共用同一 AT 口。
+
+:pagebreak:`True`

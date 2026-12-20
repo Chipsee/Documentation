@@ -1,0 +1,50 @@
+.. _esp32p4_sw_audio_player:
+
+WAV Audio Player (``p4_audio_player``)
+--------------------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1")
+
+Plays the WAV file embedded in the firmware (``components/p4_audio_player/short_music_48k_stereo_16bit.wav``) through :ref:`p4_audio <esp32p4_sw_audio>`. It checks the header (48 kHz, 16-bit, stereo PCM) and copies the data in 4 KB blocks to ``p4_audio_write()``; any other format returns ``ESP_ERR_NOT_SUPPORTED``.
+
+On the 5" and 7" boards (single speaker), the speaker plays the **left** channel; on the 10.1" board and on headphones (all boards), both channels play.
+
+.. list-table:: ``p4_audio_player`` API
+   :align: center
+   :width: 100%
+   :widths: 45 55
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_audio_player_play_stored(audio)``
+     - Play the embedded WAV; returns when finished
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_audio_player``):
+
+.. code-block:: c
+
+   #include "p4_audio_player.h"
+
+   // audio: from p4_audio_new()
+   ESP_ERROR_CHECK(p4_audio_set_speaker_enabled(audio, true));
+   vTaskDelay(pdMS_TO_TICKS(20));  // let the amplifier settle
+   ESP_ERROR_CHECK(p4_audio_player_play_stored(audio));
+   ESP_ERROR_CHECK(p4_audio_set_speaker_enabled(audio, false));
+
+**Replacing the embedded sound:**
+
+Convert your audio file to 48 kHz, 16-bit, stereo PCM with ``ffmpeg``, keep the file name ``short_music_48k_stereo_16bit.wav``, and rebuild. The WAV consumes **192 KB per second** inside the ``factory`` partition, so keep the clip short.
+
+.. code-block:: bash
+
+   # Full conversion
+   ffmpeg -i input.mp3 -ar 48000 -ac 2 -sample_fmt s16 -c:a pcm_s16le \
+          -map_metadata -1 short_music_48k_stereo_16bit.wav
+
+   # Trim 25 s starting at 0:10 with a 2 s fade-out
+   ffmpeg -ss 10 -i input.flac -t 25 -af "afade=t=out:st=23:d=2" \
+          -ar 48000 -ac 2 -sample_fmt s16 -c:a pcm_s16le \
+          -map_metadata -1 short_music_48k_stereo_16bit.wav
+
+:pagebreak:`True`

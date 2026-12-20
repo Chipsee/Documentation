@@ -1,0 +1,66 @@
+.. _esp32p4_sw_cn_relay_101:
+
+继电器（``p4_relay_101``）
+--------------------------
+
+**支持设备：** **仅限** AIO-ESP32P4-101（10.1 寸）
+
+控制板载 Omron G6K-2F-Y-TR DC5 继电器，引出一组无源转换触点（``Relay_COM``、``Relay_NO``、``Relay_NC``），可作为外部电路的受控开关。
+
+.. list-table:: 继电器硬件（AIO-ESP32P4-101）
+   :align: center
+   :width: 100%
+   :widths: 30 70
+   :header-rows: 1
+
+   * - 项目
+     - 参数
+   * - 继电器
+     - Omron G6K-2F-Y-TR DC5
+   * - 线圈驱动
+     - GPIO20 → MOSFET（板载续流二极管，高电平吸合）
+   * - 端子
+     - ``Relay_COM``、``Relay_NO``、``Relay_NC``\ （无源触点）
+   * - ``P4_RELAY_COM_TO_NC``
+     - 线圈断电（默认/释放）：COM 接 NC
+   * - ``P4_RELAY_COM_TO_NO``
+     - 线圈通电（吸合）：COM 接 NO
+
+.. list-table:: ``p4_relay_101`` API
+   :align: center
+   :width: 100%
+   :widths: 42 58
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_relay_init()``
+     - 配置 GPIO20（使能下拉），首次初始化处于释放态
+   * - ``p4_relay_set_position(pos)``
+     - 将 COM 切换至 ``NC`` 或 ``NO``
+   * - ``p4_relay_get_position(&pos)``
+     - 返回上次设置的触点位置（软件记录）
+   * - ``p4_relay_deinit()``
+     - 释放继电器（COM–NC）并释放 GPIO20
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_relay_101``）：
+
+.. code-block:: c
+
+   #include "p4_relay_101.h"
+
+   ESP_ERROR_CHECK(p4_relay_init());
+   ESP_ERROR_CHECK(p4_relay_set_position(P4_RELAY_COM_TO_NO));  // 吸合
+   vTaskDelay(pdMS_TO_TICKS(1000));
+   ESP_ERROR_CHECK(p4_relay_set_position(P4_RELAY_COM_TO_NC));  // 释放
+
+**通断测试：**
+
+触点不接任何电压，用万用表通断档测量：释放时 ``COM``–``NC`` 导通，吸合时 ``COM``–``NO`` 导通。
+
+**注意事项：**
+
+- MOSFET 栅极接有 10 kΩ 下拉电阻，复位期间及 ``p4_relay_init()`` 前线圈保持断电。
+- 板载续流二极管仅保护继电器线圈；若触点连接电机、电磁阀等感性负载，请在外部负载两端加装吸收电路（二极管或 RC 吸收）。
+
+:pagebreak:`True`

@@ -1,0 +1,146 @@
+.. _esp32p4_sw_camera:
+
+Camera (``p4_camera``)
+----------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1") *(optional MIPI-CSI connector; not fitted by default and not externally exposed on enclosed PPC variants)*
+
+Streams live video from a MIPI-CSI camera through the ESP32-P4 ISP as RGB565 frames to your callback (for display via ``p4_lvgl`` or vision tasks such as ``p4_face_detect``):
+
+.. code-block:: text
+
+   SC2336 / OV5647 (RAW8) -> MIPI-CSI 2 lanes -> ISP -> RGB565 -> your callback
+
+Supported sensors:
+
+- **SmartSens SC2336** (I2C ``0x30``): 2 MP module from the ESP32-P4 Function EV Board. Preferred mode: 1024 x 600 at 30 fps (fallback 1280 x 720).
+- **OmniVision OV5647** (I2C ``0x36``): e.g. Raspberry Pi Camera V1.3. Runs 800 x 640 at 50 fps.
+
+.. list-table:: 15-pin MIPI-CSI FPC Pinout (1.0 mm, Raspberry Pi Pinout)
+   :align: center
+   :width: 100%
+   :widths: 10 24 10 24 10 22
+   :header-rows: 1
+
+   * - Pin
+     - Signal
+     - Pin
+     - Signal
+     - Pin
+     - Signal
+   * - 1
+     - GND
+     - 6
+     - CAM1_DP1
+     - 11
+     - CAM GPIO (enable, pulled up)
+   * - 2
+     - CAM1_DN0
+     - 7
+     - GND
+     - 12
+     - NC
+   * - 3
+     - CAM1_DP0
+     - 8
+     - CAM1_CN (clock −)
+     - 13
+     - SCL0 (GPIO8)
+   * - 4
+     - GND
+     - 9
+     - CAM1_CP (clock +)
+     - 14
+     - SDA0 (GPIO7)
+   * - 5
+     - CAM1_DN1
+     - 10
+     - GND
+     - 15
+     - +3.3 V (max 500 mA)
+
+.. warning::
+
+   - **Raspberry Pi Camera V2 / V2.1 (IMX219) is NOT compatible** with the board as shipped: its fixed I2C address ``0x10`` conflicts with the always-powered ES8389 audio codec on the shared I2C0 bus (and stock ``esp_cam_sensor`` lacks an IMX219 driver). Using IMX219 requires hardware rework (moving the codec's AD0 strap to ``0x11`` or rewiring the camera to another I2C bus).
+   - Verify ribbon cable orientation (Pin 1 / Pin 15) and always connect or disconnect the camera with power off.
+
+.. list-table:: ``p4_camera`` API
+   :align: center
+   :width: 100%
+   :widths: 44 56
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_camera_new(bus, &camera)``
+     - Probe supported sensor; returns ``ESP_ERR_NOT_FOUND`` if none answers
+   * - ``p4_camera_set_flip(camera, vflip, hmirror)``
+     - Flip / mirror image (only while stopped)
+   * - ``p4_camera_start(camera, on_frame, ctx)``
+     - Allocate CSI/ISP/buffers and begin streaming frames to ``on_frame``
+   * - ``p4_camera_stop(camera)``
+     - Stop streaming and free buffers (do not call from ``on_frame``)
+   * - ``p4_camera_get_info(camera, &info)`` / ``p4_camera_get_stats(camera, &stats)``
+     - Read format info; frame counts, drops, and FPS
+   * - ``p4_camera_del(camera)``
+     - Release the sensor
+
+**Configuration** (``CMakeLists.txt``: ``REQUIRES p4_camera p4_lvgl``; sensor driver ``espressif/esp_cam_sensor``):
+
+.. code-block:: ini
+
+   CONFIG_SPIRAM=y
+   CONFIG_CAMERA_SC2336=y
+   CONFIG_CAMERA_SC2336_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y
+   CONFIG_CAMERA_SC2336_MIPI_RAW8_1024X600_30FPS=y
+   CONFIG_CAMERA_SC2336_MIPI_RAW8_1280X720_30FPS=y
+   CONFIG_CAMERA_SC2336_MIPI_DEFAULT_FMT_RAW8_1024X600_30FPS=y
+
+   CONFIG_CAMERA_OV5647=y
+   CONFIG_CAMERA_OV5647_MIPI_RAW8_800X640_50FPS=y
+   CONFIG_CAMERA_OV5647_MIPI_DEFAULT_FMT_RAW8_800X640_50FPS=y
+
+**Example** (centered live preview using ``p4_lvgl`` direct mode):
+
+.. code-block:: c
+
+   #include "p4_camera.h"
+   #include "p4_lvgl.h"
+
+   static p4_lvgl_handle_t gui;
+   static uint32_t ui_w, ui_h;
+
+   static esp_err_t on_frame(uint16_t *rgb565, uint32_t w, uint32_t h, void *ctx)
+   {
+       uint32_t rows = h < ui_h ? h : ui_h;  // 7": crop 640 to 600 rows
+       const uint16_t *top = rgb565 + (h - rows) / 2 * w;
+       int32_t x = (int32_t)((ui_w - w) / 2 / 64 * 64);
+       int32_t y = (int32_t)((ui_h - rows) / 2 / 32 * 32);
+       return p4_lvgl_direct_draw(gui, x, y, (int32_t)w, (int32_t)rows, top);
+   }
+
+   void start_preview(i2c_master_bus_handle_t bus)
+   {
+       lv_display_t *disp = p4_lvgl_get_display(gui);
+       ui_w = (uint32_t)lv_display_get_horizontal_resolution(disp);
+       ui_h = (uint32_t)lv_display_get_vertical_resolution(disp);
+
+       p4_camera_handle_t camera;
+       if (p4_camera_new(bus, &camera) != ESP_OK) {
+           return;  // no supported camera fitted
+       }
+       p4_lvgl_direct_begin(gui);
+       p4_camera_start(camera, on_frame, NULL);
+       vTaskDelay(pdMS_TO_TICKS(10000));
+       p4_camera_stop(camera);
+       p4_lvgl_direct_end(gui);
+   }
+
+**Notes:**
+
+- Safe to probe at every boot: without a camera fitted, ``p4_camera_new()`` quietly returns ``ESP_ERR_NOT_FOUND``.
+- The callback runs on the camera task (CPU 0, leaving CPU 1 free for processing). Each frame is ~1 MB; three frame buffers are allocated on start and freed on stop. Slow callbacks drop intermediate frames (tracked in ``stats.dropped``) so latency stays low.
+- If your callback draws overlays into ``rgb565`` (such as face boxes), flush the CPU cache with ``esp_cache_msync(..., ESP_CACHE_MSYNC_FLAG_DIR_C2M)`` before returning so the PPA sees the edits.
+- Exposure uses the sensor's AEC; white balance uses a simple grey-world loop. For tuned IQ, consider Espressif's ``esp_video`` component.
+
+:pagebreak:`True`

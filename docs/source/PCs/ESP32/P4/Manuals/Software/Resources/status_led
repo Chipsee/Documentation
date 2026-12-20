@@ -1,0 +1,61 @@
+.. _esp32p4_sw_status_led:
+
+Status LED (``p4_status_led``)
+------------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1")
+
+Controls the red element of the red/green status LED. Green is hard-wired to power and stays lit whenever the board is powered. Red is active low and outshines green, so the LED appears **red** when turned on and **green** when off—useful as a heartbeat indicator.
+
+.. list-table:: Status LED Control Pin by Board
+   :align: center
+   :width: 100%
+   :widths: 38 34 28
+   :header-rows: 1
+
+   * - Board
+     - Red LED Pin (low = on)
+     - Macro
+   * - EPC-ESP32P4-050 (5") / AIO-ESP32P4-101 (10.1")
+     - GPIO32
+     - ``P4_BOARD_STATUS_LED_GPIO``
+   * - EPC-ESP32P4-070 (7")
+     - PCA9535 I/O expander, P16
+     - ``P4_EXIO_LED_ACTIVITY``
+
+On the 7" board, call ``p4_io_expander_init()`` before ``p4_status_led_init()``.
+
+.. list-table:: ``p4_status_led`` API
+   :align: center
+   :width: 100%
+   :widths: 42 58
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_status_led_init()``
+     - Configure pin with red off (level preset to prevent flash)
+   * - ``p4_status_led_set(on)``
+     - Set red steady on or off (stops any active blink)
+   * - ``p4_status_led_blink(on_ms, off_ms)``
+     - Repeat red on for ``on_ms``, off for ``off_ms`` (starts on)
+   * - ``p4_status_led_is_on()``
+     - Return whether red is currently lit (follows blinking)
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_status_led``):
+
+.. code-block:: c
+
+   #include "p4_status_led.h"
+
+   ESP_ERROR_CHECK(p4_status_led_init());
+   p4_status_led_blink(100, 900);  // heartbeat: red 100 ms, green 900 ms
+   // ... application loop ...
+   p4_status_led_set(true);        // steady red for an error state
+
+**Notes:**
+
+- Blinking uses an ``esp_timer`` that re-arms itself on each edge—no dedicated task or polling loop is needed.
+- Passing ``0`` for ``on_ms`` or ``off_ms`` returns ``ESP_ERR_INVALID_ARG``.
+
+:pagebreak:`True`

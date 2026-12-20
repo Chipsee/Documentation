@@ -1,0 +1,71 @@
+.. _esp32p4_sw_cn_fram:
+
+FRAM 存储（``p4_fram``）
+------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）— 选配硬件
+
+提供对共享 I2C0 上 32 KB 非易失性铁电存储器（FRAM）的字节级读写。不同于 Flash 或 EEPROM，FRAM 无需擦除、无页写等待，且写入寿命约 10\ :sup:`14` 次，适合高频保存计数器、运行时长或最后设备状态。
+
+.. list-table:: FRAM 硬件
+   :align: center
+   :width: 100%
+   :widths: 30 44 26
+   :header-rows: 1
+
+   * - 项目
+     - 参数
+     - 宏
+   * - 芯片
+     - Infineon FM24W256
+     - —
+   * - I2C 总线
+     - I2C0（SDA GPIO7，SCL GPIO8），400 kHz
+     - —
+   * - I2C 地址
+     - ``0x50``\ （A0–A2 接地，WP 接地可写）
+     - ``P4_FRAM_I2C_ADDRESS``
+   * - 容量
+     - 32768 字节（``0x0000``–``0x7FFF``）
+     - ``P4_FRAM_SIZE``
+
+.. list-table:: ``p4_fram`` API
+   :align: center
+   :width: 100%
+   :widths: 45 55
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_fram_new(bus, &fram)``
+     - 探测 ``0x50``\ （不存在返回 ``ESP_ERR_NOT_FOUND``）并连接
+   * - ``p4_fram_read(fram, addr, buf, len)``
+     - 从 ``addr`` 读取 ``len`` 字节
+   * - ``p4_fram_write(fram, addr, data, len)``
+     - 从 ``addr`` 写入 ``len`` 字节（返回时已掉电保存）
+   * - ``p4_fram_del(fram)``
+     - 从 I2C 总线卸载
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_fram``）：
+
+.. code-block:: c
+
+   #include "p4_fram.h"
+
+   // bus：在 app_main 中创建一次的共享 I2C0 总线句柄
+   p4_fram_handle_t fram;
+   ESP_ERROR_CHECK(p4_fram_new(bus, &fram));
+
+   // 启动计数器：读取、加一、立即回写。
+   uint32_t boots;
+   ESP_ERROR_CHECK(p4_fram_read(fram, 0x0000, &boots, sizeof(boots)));
+   boots++;
+   ESP_ERROR_CHECK(p4_fram_write(fram, 0x0000, &boots, sizeof(boots)));
+
+**注意事项：**
+
+- 无页边界限制；越过 ``0x0000``–``0x7FFF`` 范围返回 ``ESP_ERR_INVALID_ARG``。400 kHz 下吞吐率约 40 KB/s。
+- 全新芯片内为随机数据，建议在数据结构中加入魔数（magic）和 CRC 以判断有效性。
+- 所有调用均有互斥锁保护，可多任务共享。
+
+:pagebreak:`True`

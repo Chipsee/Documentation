@@ -1,0 +1,72 @@
+.. _esp32p4_sw_cn_sdcard:
+
+microSD 卡（``p4_sdcard``）
+---------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）
+
+以 4 位 SDMMC 模式将 microSD 卡挂载到 ``/sdcard``，之后可直接使用标准 C 文件接口（``fopen``、``fread``、``fwrite``）。Showcase 会从此卡读取 :ref:`p4_video_player <esp32p4_sw_cn_video_player>` 所需的 ``.avi`` 视频及 :ref:`C6 固件升级 <esp32p4_sw_cn_c6_ota>` 所需的 ``c6_firmware.bin``。
+
+.. list-table:: microSD 硬件（所有板卡共用）
+   :align: center
+   :width: 100%
+   :widths: 30 70
+   :header-rows: 1
+
+   * - 信号 / 项目
+     - 参数
+   * - CLK / CMD
+     - GPIO43 / GPIO44
+   * - DAT0–DAT3
+     - GPIO39、GPIO40、GPIO41、GPIO42
+   * - IO 电源
+     - 片内 LDO 通道 4（挂载时自动开启）
+   * - 控制器
+     - SDMMC 槽 0（槽 1 用于 ESP32-C6 Wi-Fi）
+   * - 挂载点
+     - ``/sdcard``\ （``P4_SDCARD_MOUNT_POINT``）
+
+.. list-table:: ``p4_sdcard`` API
+   :align: center
+   :width: 100%
+   :widths: 40 60
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_sdcard_mount(&sd)``
+     - 开启 LDO、初始化卡（20 MHz）、挂载 FAT（从不格式化）
+   * - ``p4_sdcard_get_card(sd)``
+     - 返回 ``sdmmc_card_t`` 以打印卡信息或做底层访问
+   * - ``p4_sdcard_is_present(sd)``
+     - 查询卡状态（拔卡或换卡后返回 false）
+   * - ``p4_sdcard_unmount(sd)``
+     - 卸载、释放槽位与 LDO 并复位 6 个引脚
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_sdcard``）：
+
+.. code-block:: c
+
+   #include <stdio.h>
+   #include "p4_sdcard.h"
+
+   p4_sdcard_handle_t sd;
+   ESP_ERROR_CHECK(p4_sdcard_mount(&sd));
+   sdmmc_card_print_info(stdout, p4_sdcard_get_card(sd));
+
+   FILE *f = fopen(P4_SDCARD_MOUNT_POINT "/hello.txt", "w");
+   if (f != NULL) {
+       fprintf(f, "Hello from the ESP32-P4\n");
+       fclose(f);
+   }
+
+   ESP_ERROR_CHECK(p4_sdcard_unmount(sd));
+
+**注意事项：**
+
+- 请使用 **FAT32** 格式（ESP-IDF 默认未启用 exFAT）。
+- 最多同时打开 ``5`` 个文件（``max_files``）。
+- 卡槽\ **无插拔检测开关**，拔卡前请先卸载。如需热插拔检测，可定时调用 ``p4_sdcard_is_present()``，并在状态变化时卸载/重新挂载。
+- 同时启用 Wi-Fi 时日志会出现 ``SDMMC host controller already created``，属正常提示（SD 卡用槽 0、C6 用槽 1，共用同一控制器）。
+
+:pagebreak:`True`

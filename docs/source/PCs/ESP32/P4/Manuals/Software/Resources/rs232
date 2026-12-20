@@ -1,0 +1,97 @@
+.. _esp32p4_sw_rs232:
+
+RS232 (``p4_rs232``)
+--------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1")
+
+Provides two RS232 ports through an onboard MAX3232 level shifter.
+
+.. warning::
+
+   The RS232 connector carries **±5 V or higher** RS232 levels. Never connect it directly to a 3.3 V GPIO or a USB-to-TTL adapter—use a USB-to-RS232 adapter for PC connections.
+
+.. list-table:: RS232 Ports (All Boards)
+   :align: center
+   :width: 100%
+   :widths: 12 24 12 10 10 32
+   :header-rows: 1
+
+   * - Port
+     - Connector
+     - Default UART
+     - TX
+     - RX
+     - Config Macro
+   * - RS232-0
+     - ``RS232_0_TXD``, ``RS232_0_RXD``, ``GND``
+     - UART1
+     - GPIO37
+     - GPIO38
+     - ``P4_RS232_CHANNEL_0_UART1_DEFAULT_CONFIG()``
+   * - RS232-2
+     - ``RS232_2_TXD``, ``RS232_2_RXD``, ``GND``
+     - UART2
+     - GPIO3
+     - GPIO2
+     - ``P4_RS232_CHANNEL_2_DEFAULT_CONFIG()``
+
+.. list-table:: ``p4_rs232`` API
+   :align: center
+   :width: 100%
+   :widths: 48 52
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_rs232_new(&config, &rs232)``
+     - Open a port (default 115200 8N1)
+   * - ``p4_rs232_write(rs232, data, len, &written)``
+     - Queue bytes into the TX buffer (non-blocking)
+   * - ``p4_rs232_read(rs232, buf, len, timeout_ms, &read)``
+     - Wait up to ``timeout_ms`` and return up to ``len`` received bytes
+   * - ``p4_rs232_del(rs232)``
+     - Close the port
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_rs232``):
+
+.. code-block:: c
+
+   #include "p4_rs232.h"
+
+   p4_rs232_config_t config = P4_RS232_CHANNEL_2_DEFAULT_CONFIG();
+   config.baud_rate = 9600;  // optional: baud rate, parity, stop bits
+   p4_rs232_handle_t rs232;
+   ESP_ERROR_CHECK(p4_rs232_new(&config, &rs232));
+
+   const char hello[] = "hello\r\n";
+   ESP_ERROR_CHECK(p4_rs232_write(rs232, hello, sizeof(hello) - 1, NULL));
+
+   uint8_t buf[64];
+   size_t n = 0;
+   ESP_ERROR_CHECK(p4_rs232_read(rs232, buf, sizeof(buf), 1000, &n));
+   printf("received %u bytes\n", (unsigned)n);
+
+**Using RS232-0 as the log console:**
+
+By default, logs go over USB (USB Serial/JTAG), leaving RS232-0 free for your application. To route boot and application logs to RS232-0 as well, enable these options under ``idf.py menuconfig`` → *Component config* → *ESP-STDIO*:
+
+.. code-block:: text
+
+   CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+   CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=y   # keep USB logs enabled too
+
+When RS232-0 is claimed by the console, ``p4_rs232_new()`` refuses it with ``ESP_ERR_INVALID_STATE``.
+
+**Loopback test:**
+
+- **RS232-2:** Power off, jumper ``RS232_2_TXD`` to ``RS232_2_RXD``, power on, and run the Showcase RS232-2 loopback test (256 bytes should return).
+- **RS232-0:** Because GPIO37/GPIO38 are boot strapping pins, attach the jumper only **after** the application is running and remove it before resetting.
+
+**Notes:**
+
+- The ROM prints to GPIO37/GPIO38 during reset; devices connected to RS232-0 should not drive the line at reset and should ignore startup bytes until your app begins.
+- Each port and UART number can only be opened once. GPIOs are fixed by the board; UART numbering (avoid UART3/UART4 used by RS485) and framing can be changed in ``config``.
+- ``p4_rs232_write()`` returns as soon as bytes are copied into the TX buffer without waiting for transmission to finish.
+
+:pagebreak:`True`

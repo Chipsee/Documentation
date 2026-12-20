@@ -1,0 +1,87 @@
+.. _esp32p4_sw_cn_touch:
+
+电容触摸（``p4_touch``）
+------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）
+
+驱动共享 I2C0 总线（SDA GPIO7，SCL GPIO8）上的汇顶 **GT911** 电容触摸芯片，返回面板原生坐标系下的 ``esp_lcd_touch`` 句柄。使用界面时，:ref:`p4_lvgl <esp32p4_sw_cn_lvgl>` 会自动创建并旋转触摸输入。
+
+GT911 在 RESET 上升沿依据 INT 电平确定 I2C 地址：``p4_touch`` 先拉低 INT（选定 ``0x5D``），再依次探测 ``0x5D`` 和 ``0x14`` 并采用响应的地址。触摸采用轮询读取；复位结束后 INT 交还给 GT911（有触摸时拉低，可用于浅睡眠唤醒）。
+
+.. list-table:: 各板型触摸硬件
+   :align: center
+   :width: 100%
+   :widths: 26 28 16 18 12
+   :header-rows: 1
+
+   * - 板型
+     - 复位（低有效）
+     - INT
+     - 原生分辨率
+     - 点数
+   * - EPC-ESP32P4-050（5 寸）
+     - GPIO23（``P4_BOARD_TOUCH_RESET_GPIO``）
+     - GPIO33
+     - 720 x 1280
+     - 5
+   * - EPC-ESP32P4-070（7 寸）
+     - PCA9535 P11（``P4_EXIO_TP_RST``）
+     - GPIO33
+     - 1024 x 600
+     - 5
+   * - AIO-ESP32P4-101（10.1 寸）
+     - GPIO23（``P4_BOARD_TOUCH_RESET_GPIO``）
+     - GPIO33
+     - 800 x 1280
+     - 10
+
+在 7 寸板上，请先调用 ``p4_io_expander_init()`` 再调用 ``p4_touch_new()``。
+
+.. list-table:: ``p4_touch`` API
+   :align: center
+   :width: 100%
+   :widths: 42 58
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_touch_new(bus, &touch)``
+     - 复位 GT911、探测地址并启动；未检测到返回 ``ESP_ERR_NOT_FOUND``
+   * - ``p4_touch_get_handle(touch)``
+     - 获取用于 ``esp_lcd_touch_*`` 的 ``esp_lcd_touch_handle_t``
+   * - ``p4_touch_get_address(touch)``
+     - 返回探测到的 I2C 地址（``0x5D`` 或 ``0x14``）
+   * - ``p4_touch_del(touch)``
+     - 释放控制器
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_touch``）：
+
+.. code-block:: c
+
+   #include "driver/i2c_master.h"
+   #include "p4_touch.h"
+
+   // bus：在应用中创建一次的共享 I2C0 总线句柄（SDA GPIO7，SCL GPIO8）
+   p4_touch_handle_t touch;
+   ESP_ERROR_CHECK(p4_touch_new(bus, &touch));
+   esp_lcd_touch_handle_t tp = p4_touch_get_handle(touch);
+
+   while (true) {
+       esp_lcd_touch_point_data_t points[P4_TOUCH_MAX_POINTS];
+       uint8_t count = 0;
+       esp_lcd_touch_read_data(tp);
+       esp_lcd_touch_get_data(tp, points, &count, P4_TOUCH_MAX_POINTS);
+       for (int i = 0; i < count; i++) {
+           printf("point %d: x=%u y=%u\n", i, points[i].x, points[i].y);
+       }
+       vTaskDelay(pdMS_TO_TICKS(20));
+   }
+
+**注意事项：**
+
+- 请将 ``CONFIG_ESP_LCD_TOUCH_MAX_POINTS`` 设为至少 ``P4_TOUCH_MAX_POINTS``\ （``cs-esp32p4`` 默认设为 ``10``），否则 10.1 寸板上的多余触点会被丢弃。
+- 本组件重写了上游读取函数，通过单次 I2C 传输同时读取状态与最多 10 个触点（上游仅支持 5 个），并过滤无效/重复 ID 及越界坐标。
+- 启动时会打印 GT911 配置的分辨率，并自动将横竖颠倒的坐标转换回面板原生坐标系。
+
+:pagebreak:`True`

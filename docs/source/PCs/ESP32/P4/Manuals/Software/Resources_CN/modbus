@@ -1,0 +1,164 @@
+.. _esp32p4_sw_cn_modbus:
+
+Modbus RTU（``p4_modbus``）
+---------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸，RS485_3 与 RS485_4）、EPC-ESP32P4-070（7 寸，RS485_3 与 RS485_4）、AIO-ESP32P4-101（10.1 寸，仅 RS485_3）
+
+基于乐鑫 ``esp-modbus`` 协议栈实现同步 Modbus RTU 主站与从站（内部处理 CRC、帧定时与异常）。每个 RS485 端口只能由 :ref:`p4_rs485 <esp32p4_sw_cn_rs485>` 或 ``p4_modbus`` 之一占用。
+
+.. list-table:: 各板型 Modbus 端口
+   :align: center
+   :width: 100%
+   :widths: 30 12 18 22 18
+   :header-rows: 1
+
+   * - 端口宏
+     - UART
+     - TX / RX
+     - 端子
+     - 适用板型
+   * - ``P4_MODBUS_PORT_RS485_3``\ （默认）
+     - UART3
+     - GPIO5 / GPIO4
+     - ``RS485_3+``\ （A）、``RS485_3-``\ （B）
+     - 全部板型
+   * - ``P4_MODBUS_PORT_RS485_4``
+     - UART4
+     - GPIO48 / GPIO47
+     - ``RS485_4+``\ （A）、``RS485_4-``\ （B）
+     - 仅 050 与 070
+
+在 **AIO-ESP32P4-101** 上，``P4_MODBUS_PORT_RS485_4`` 会返回 ``ESP_ERR_NOT_SUPPORTED``。
+
+.. list-table:: ``p4_modbus`` 主站与从站 API
+   :align: center
+   :width: 100%
+   :widths: 58 42
+   :header-rows: 1
+
+   * - 函数
+     - 作用 / 功能码
+   * - ``p4_modbus_master_new(&config, &master)``
+     - 启动主站（默认 9600 8E1，超时 1000 ms）
+   * - ``p4_modbus_master_read_coils(...)``
+     - FC01（``0x01``）
+   * - ``p4_modbus_master_read_discrete_inputs(...)``
+     - FC02（``0x02``）
+   * - ``p4_modbus_master_read_holding_registers(...)``
+     - FC03（``0x03``）
+   * - ``p4_modbus_master_read_input_registers(...)``
+     - FC04（``0x04``）
+   * - ``p4_modbus_master_write_single_coil(...)``
+     - FC05（``0x05``）
+   * - ``p4_modbus_master_write_single_register(...)``
+     - FC06（``0x06``）
+   * - ``p4_modbus_master_write_multiple_coils(...)``
+     - FC15（``0x0F``）
+   * - ``p4_modbus_master_write_multiple_registers(...)``
+     - FC16（``0x10``）
+   * - ``p4_modbus_master_del(master)``
+     - 停止主站并保持 TX 为高
+   * - ``p4_modbus_slave_new(&config, &areas, cb, ctx, &slave)``
+     - 启动从站（默认 9600 8N1，地址 ``1``）
+   * - ``p4_modbus_slave_lock(slave)`` / ``p4_modbus_slave_unlock(slave)``
+     - 其他任务修改寄存器数组时加锁保护
+   * - ``p4_modbus_slave_del(slave)``
+     - 停止从站并保持 TX 为高
+
+**主站示例**\ （``CMakeLists.txt``：``REQUIRES p4_modbus``）：
+
+.. code-block:: c
+
+   #include "p4_modbus.h"
+
+   p4_modbus_master_config_t config = P4_MODBUS_MASTER_DEFAULT_CONFIG();
+   config.baud_rate = 19200;  // 与从站保持一致
+   p4_modbus_master_handle_t master;
+   ESP_ERROR_CHECK(p4_modbus_master_new(&config, &master));
+
+   // 从站 1：从协议地址 0（常见手册中的“40001”）读取 4 个保持寄存器。
+   uint16_t regs[4];
+   ESP_ERROR_CHECK(p4_modbus_master_read_holding_registers(master, 1, 0, 4, regs, 4));
+   ESP_ERROR_CHECK(p4_modbus_master_write_single_coil(master, 1, 0, true));
+
+**从站示例：**
+
+.. code-block:: c
+
+   #include "p4_modbus.h"
+
+   static uint16_t holding[2];   // FC03 / FC06 / FC16
+   static uint16_t input[4];     // FC04
+   static uint8_t coils[1];      // FC01 / FC05 / FC15：bit 0 = 线圈 0
+   static uint8_t discrete[1];   // FC02
+
+   static void on_access(p4_modbus_area_t area, bool write, uint16_t address,
+                         uint16_t count, void *ctx)
+   {
+       if (write && area == P4_MODBUS_AREA_COILS) {
+           // 将更新后的 coils[0] 应用到输出（数值已写入数组）。
+       }
+   }
+
+   void start_slave(void)
+   {
+       p4_modbus_slave_config_t config = P4_MODBUS_SLAVE_DEFAULT_CONFIG();
+       const p4_modbus_slave_areas_t areas = {
+           .holding_registers = holding, .holding_count = 2,
+           .input_registers = input, .input_count = 4,
+           .coils = coils, .coil_count = 4,
+           .discrete_inputs = discrete, .discrete_count = 4,
+       };
+       p4_modbus_slave_handle_t slave;
+       ESP_ERROR_CHECK(p4_modbus_slave_new(&config, &areas, on_access, NULL, &slave));
+
+       p4_modbus_slave_lock(slave);
+       input[0] = 42;
+       p4_modbus_slave_unlock(slave);
+   }
+
+**两块板之间的 Showcase 演示寄存器表：**
+
+将两块板的 ``RS485_3`` 互联（A–A、B–B、GND），一块作从站、另一块作主站：
+
+.. list-table:: Showcase Modbus 演示寄存器表
+   :align: center
+   :width: 100%
+   :widths: 32 16 52
+   :header-rows: 1
+
+   * - 区域
+     - 地址
+     - 含义
+   * - 输入寄存器（FC04）
+     - ``0``
+     - 板号：``50``、``70`` 或 ``101``
+   * - 输入寄存器（FC04）
+     - ``1``–``2``
+     - 运行时间（秒），高字在前
+   * - 输入寄存器（FC04）
+     - ``3``
+     - 从站 Modbus 页上的触摸次数
+   * - 保持寄存器（FC03/06/16）
+     - ``0``
+     - 在从站上大字显示的数字
+   * - 保持寄存器（FC03/06/16）
+     - ``1``
+     - 写入 ``N``：蜂鸣器响 ``N`` ms（最多 ``2000``）
+   * - 线圈（FC01/05/15）
+     - ``0``–``3``
+     - 线圈 0 = 蜂鸣器；线圈 1–3 显示在从站页面
+   * - 离散输入（FC02）
+     - ``0``–``3``
+     - 从站页面上的 4 个开关
+
+**注意事项：**
+
+- **从 0 开始编址：** 传入 PDU 协议地址（例如“40001”应传 ``0``）。寄存器按主机字节序返回；多寄存器拼接顺序依对端设备手册而定。
+- 线圈与离散输入按 LSB 在前打包（字节 0 的 bit 0 = 起始地址）。
+- 主站从站地址范围为 ``1``–``247``\ （不支持广播）。响应超时须 ``> 0`` 且 ``< CONFIG_FMB_MASTER_MAX_API_BLOCKING_TIME_MS``\ （6000 ms）。
+- 从站回调在访问完成后于从站任务内运行，务必简短。同时最多允许一个主站和一个从站实例。
+- 板上未焊 120 Ω 终端电阻，请在总线两端自行添加。
+
+:pagebreak:`True`

@@ -1,0 +1,101 @@
+.. _esp32p4_sw_cn_4g:
+
+4G 移动数据与 eSIM（``p4_4g``）
+-------------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）— 选配 mini PCIe 4G 模块（**eSIM 仅限 070P**）
+
+自动检测 USB Hub（:ref:`p4_usb_host <esp32p4_sw_cn_usb_host>`：070/101 在端口 3，050 在端口 2）上的选配 mini PCIe 4G 模块，等待 SIM 卡与网络注册并建立 ``esp_netif`` 网络接口，之后 socket、HTTP、MQTT 均可直接使用。**插拔模块与 SIM 卡前请务必断电。**
+
+.. list-table:: 支持的 4G 模块
+   :align: center
+   :width: 100%
+   :widths: 26 20 54
+   :header-rows: 1
+
+   * - 模块
+     - USB VID:PID
+     - 数据通道
+   * - SIMCom SIM7670G
+     - ``05C6:9330``
+     - USB RNDIS 网卡 + DHCP
+   * - Quectel EC20
+     - ``2C7C:0125``
+     - 调制解调器口 PPP 拨号（``ATD*99#``）
+
+.. list-table:: ``p4_4g`` API
+   :align: center
+   :width: 100%
+   :widths: 48 52
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_4g_start()``
+     - 启动 USB 主机与 4G 服务（无模块不报错）
+   * - ``p4_4g_get_status(&status)``
+     - 读取模块、SIM、注册、信号、IP 与测速状态
+   * - ``p4_4g_get_netif()``
+     - 获取 4G 的 ``esp_netif``\ （创建前为 ``NULL``）
+   * - ``p4_4g_set_apn(apn)``
+     - 设置 APN（CID 1）；不调用则不改动
+   * - ``p4_4g_refresh_status()``
+     - 重新读取 SIM、信号、运营商与卡身份信息
+   * - ``p4_4g_read_identities()``
+     - 通过 ``AT+CSIM`` 读取 ICCID、IMSI、IMEI 与 eUICC EID
+   * - ``p4_4g_test_internet()``
+     - 强制经由 4G 接口测试 TCP 与 DNS 连通性
+   * - ``p4_4g_at_command(cmd, resp, size, timeout_ms)``
+     - 发送自定义 AT 指令（与 ``p4_gnss`` 互斥排队）
+   * - ``p4_4g_configure_rndis_mode()``
+     - 仅限 SIM7670G：一次性 RNDIS 模式配置（需断电重启）
+
+**配置与示例**\ （``CMakeLists.txt``：``REQUIRES p4_4g``）：
+
+在 ``sdkconfig.defaults`` 中添加（EC20 需要 PPP）：
+
+.. code-block:: ini
+
+   CONFIG_LWIP_PPP_SUPPORT=y
+   CONFIG_LWIP_ENABLE_LCP_ECHO=y
+   CONFIG_USB_HOST_HUBS_SUPPORTED=y
+   CONFIG_USB_HOST_CONTROL_TRANSFER_MAX_SIZE=1024
+
+.. code-block:: c
+
+   #include "esp_netif.h"
+   #include "p4_4g.h"
+
+   ESP_ERROR_CHECK(p4_4g_start());
+
+   static p4_4g_status_t st;
+   do {
+       vTaskDelay(pdMS_TO_TICKS(1000));
+       p4_4g_get_status(&st);
+   } while (!st.dhcp_has_address);  // RNDIS 租约或 PPP 地址
+
+   esp_ip4_addr_t ip = {.addr = st.ip_address};
+   printf("%s on %s, RSSI %d, IP " IPSTR "\n", p4_4g_module_label(st.module),
+          st.operator_name, st.rssi, IP2STR(&ip));
+
+   char resp[128];
+   if (p4_4g_at_command("AT+CSQ", resp, sizeof(resp), 1000) == ESP_OK) {
+       printf("%s\n", resp);
+   }
+
+**eSIM（仅限 070P）：**
+
+在 **PPC-ESP32P4-070**\ （070P）上，U8 为 ST ST4SIM（MFF2/DFN8，GSMA M2M SGP.02，默认不焊），与 MicroSIM 卡座并联于同一 UIM 总线。**切勿同时使用两者**，否则模块会报 ``+CME ERROR: SIM failure``。
+
+- ``p4_4g_read_identities()`` 通过 ``AT+CSIM`` 发送 APDU 读取 32 位 EID（标签 ``5A``）。读到后 ``status.uicc == P4_4G_UICC_ESIM``\ （即使未下发运营商 Profile 也能读取）；否则若 ``AT+CPIN?`` 检测到卡，报告 ``P4_4G_UICC_SIM_OR_ESIM``\ （原因见 ``identity_error``，例如 ``+CME ERROR: 100``）。
+- 固件本身无法激活套餐：ST4SIM-2xx 采用 SGP.02 远程 SM-SR 灌装（非消费级 SGP.22 二维码），请将 EID 提供给运营商或物联网 eSIM 平台完成配置。
+
+**注意事项：**
+
+- **路由优先级 30：** 以太网和 Wi-Fi 连接时优先使用，否则以 4G 作为默认路由。如需强制走 4G，请绑定到 ``p4_4g_get_netif()``。
+- **EC20 自动重拨：** PPP 异常或 LCP 超时后每 5 秒重试；首次 ``NO CARRIER`` 后执行 ``AT+CFUN=0`` / ``AT+CFUN=1``，连续 4 次失败则重启模块（``AT+CFUN=1,1``）。
+- **连通性测试：** 依次探测 TCP ``1.1.1.1:443``、``223.5.5.5:53``、``8.8.8.8:53``，再解析 ``example.com``\ （EC20 的 PPP 网关 ``10.64.64.64`` 不响应 ping 属正常现象）。
+- **SIM7670G 一次性设置：** 若 ``status.rndis_mode_ready`` 为 false 且无法上网，请调用一次 ``p4_4g_configure_rndis_mode()`` 并断电重启（EC20 调用返回 ``ESP_ERR_NOT_SUPPORTED``）。
+- AT 指令按互斥锁排队，并与 :ref:`p4_gnss <esp32p4_sw_cn_gnss>` 共用同一 AT 口。
+
+:pagebreak:`True`

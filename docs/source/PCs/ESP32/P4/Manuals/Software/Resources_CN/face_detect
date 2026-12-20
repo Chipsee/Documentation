@@ -1,0 +1,76 @@
+.. _esp32p4_sw_cn_face_detect:
+
+人脸检测（``p4_face_detect``）
+------------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）*（配合摄像头帧或任意 RGB565 缓冲使用）*
+
+基于乐鑫 `ESP-DL <https://github.com/espressif/esp-dl>`_ 与 ``human_face_detect`` 模型（MIT 许可）在 RGB565 图像中检测人脸。在 Showcase 示例中，预览帧率约 35–45 fps，叠加检测框时约 30–35 fps。
+
+**依赖：** ESP-DL、PSRAM。默认模型为 **MSR + MNP**\ （在 ``menuconfig`` 的 *models: human_face_detect* 中选择）。
+
+.. list-table:: 可用 ESP-DL 人脸检测模型
+   :align: center
+   :width: 100%
+   :widths: 32 22 28 18
+   :header-rows: 1
+
+   * - 模型
+     - 输入尺寸
+     - ESP32-P4 耗时
+     - mAP50-95
+   * - **MSR + MNP**\ （默认，MIT）
+     - 160 x 120
+     - 约 14 ms
+     - 0.37
+   * - ESPDet-Pico 224
+     - 224 x 224
+     - 约 50–80 ms
+     - 0.50
+   * - ESPDet-Pico 416
+     - 416 x 416
+     - 约 180 ms
+     - 0.60
+
+.. list-table:: ``p4_face_detect`` API
+   :align: center
+   :width: 100%
+   :widths: 48 52
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_face_detect_new(&detect)``
+     - 加载模型（耗时数百毫秒）
+   * - ``p4_face_detect_run(detect, rgb565, w, h, faces, max, &count)``
+     - 最多检测 ``max`` 张人脸，按置信度从高到低排序
+   * - ``p4_face_detect_model_name()``
+     - 返回模型名称，例如 ``"MSR + MNP"``
+   * - ``p4_face_detect_del(detect)``
+     - 释放模型资源
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_face_detect``）：
+
+.. code-block:: c
+
+   #include "p4_face_detect.h"
+
+   p4_face_detect_handle_t detect;
+   ESP_ERROR_CHECK(p4_face_detect_new(&detect));
+
+   // rgb565：例如缩放后的 400 x 320 摄像头帧
+   p4_face_t faces[P4_FACE_DETECT_MAX_FACES];
+   size_t count = 0;
+   p4_face_detect_run(detect, rgb565, 400, 320, faces, P4_FACE_DETECT_MAX_FACES, &count);
+   for (size_t i = 0; i < count; i++) {
+       printf("face %.2f: %d,%d - %d,%d\n", faces[i].score,
+              faces[i].x1, faces[i].y1, faces[i].x2, faces[i].y2);
+   }
+
+**注意事项：**
+
+- 支持任意输入尺寸（内部自动缩放），返回坐标与传入图像尺寸一致；输入越小缩放越快。
+- ``p4_face_detect_run()`` 耗时数十毫秒，请放在独立任务（Showcase 放在 CPU 1）中运行，切勿在摄像头回调或 LVGL 任务中调用。
+- 商用前请确认 **ESPDet-Pico** 许可条款：其基于 `esp-detection <https://github.com/espressif/esp-detection>`_\ （Ultralytics YOLO，AGPL-3.0）训练；自定义模型可使用 `esp-ppq <https://github.com/espressif/esp-ppq>`_\ （Apache-2.0）量化。
+
+:pagebreak:`True`

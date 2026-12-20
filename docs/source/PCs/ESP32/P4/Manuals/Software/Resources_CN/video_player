@@ -1,0 +1,125 @@
+.. _esp32p4_sw_cn_video_player:
+
+视频播放器（``p4_video_player``）
+---------------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）
+
+使用 ESP32-P4 硬件 JPEG 解码器播放 **MJPEG AVI** 文件（例如来自 ``/sdcard/``）。解码后的 RGB565 视频帧和 16 位 PCM 音频通过回调按文件帧率同步输出；滞后帧会自动跳过以保持音画同步。
+
+**依赖：** 硬件 JPEG 解码器、PSRAM（从 microSD 播放另需 ``p4_lvgl``、``p4_audio``、``p4_sdcard``）。
+
+.. list-table:: 各板型视频参数建议
+   :align: center
+   :width: 100%
+   :widths: 28 24 48
+   :header-rows: 1
+
+   * - 板型
+     - 最大帧尺寸（UI 尺寸）
+     - ``no_decode_while_drawing``
+   * - EPC-ESP32P4-050（5 寸）
+     - 1280 x 720
+     - ``true``\ （推荐）
+   * - EPC-ESP32P4-070（7 寸）
+     - 1024 x 600
+     - ``false``
+   * - AIO-ESP32P4-101（10.1 寸）
+     - 1280 x 800
+     - ``true``\ （避免 PPA 旋转时偶发蓝闪）
+
+**使用 ffmpeg 转换视频：**
+
+硬件解码器仅支持 JPEG（不支持 H.264）。转换后的 ``.avi`` 文件放到 SD 卡根目录：
+
+.. code-block:: bash
+
+   ffmpeg -i in.mp4 -vf scale=1280:720 -r 25 -c:v mjpeg -q:v 5 \
+          -c:a pcm_s16le -ar 48000 -ac 2 out.avi
+
+如需保持宽高比并补黑边：
+
+.. code-block:: bash
+
+   -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2"
+
+- 视频宽度请保持 16 的倍数（JPEG 按 16 x 16 块解码），帧率 25 或 30 fps，``-q:v 5``\ （1280 x 720 每帧约 40–80 KB；单帧上限 ``max_frame_bytes`` 为 512 KB）。
+- 音频必须为 **48 kHz 16 位 PCM**；其他编码（MP3、AAC）会静音播放。
+
+.. list-table:: ``p4_video_player`` API
+   :align: center
+   :width: 100%
+   :widths: 46 54
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_video_probe(path, &info)``
+     - 读取分辨率、帧率、时长及音频格式
+   * - ``p4_video_player_new(&config, &player)``
+     - 创建播放器并注册视频/音频/结束回调
+   * - ``p4_video_player_play(player, path, loop)``
+     - 开始播放（立即返回）
+   * - ``p4_video_player_pause(player, paused)`` / ``p4_video_player_stop(player)``
+     - 从任意任务（含回调内）暂停或停止
+   * - ``p4_video_player_get_stats(player, &stats)``
+     - 查询已显示/跳过帧数、帧率及读取/解码/绘制耗时
+   * - ``p4_video_player_del(player)``
+     - 删除已停止的播放器
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_video_player p4_lvgl p4_audio p4_sdcard``）：
+
+.. code-block:: c
+
+   #include "freertos/FreeRTOS.h"
+   #include "freertos/semphr.h"
+   #include "p4_audio.h"
+   #include "p4_lvgl.h"
+   #include "p4_video_player.h"
+
+   static p4_lvgl_handle_t gui;
+   static p4_audio_handle_t audio;
+
+   static esp_err_t on_frame(const uint16_t *px, uint32_t w, uint32_t h, void *ctx)
+   {
+       return p4_lvgl_direct_draw(gui, 0, 0, (int32_t)w, (int32_t)h, px);
+   }
+
+   static esp_err_t on_audio(const int16_t *pcm, size_t bytes, void *ctx)
+   {
+       return p4_audio_write(audio, (void *)pcm, bytes);  // 阻塞以控制播放节奏
+   }
+
+   static void on_end(esp_err_t result, void *ctx)
+   {
+       xSemaphoreGive((SemaphoreHandle_t)ctx);
+   }
+
+   void play(void)
+   {
+       SemaphoreHandle_t ended = xSemaphoreCreateBinary();
+       const p4_video_player_config_t config = {
+           .on_frame = on_frame, .on_audio = on_audio, .on_end = on_end, .ctx = ended,
+           .no_decode_while_drawing = true,  // 按上方板型表设置
+       };
+       p4_video_player_handle_t player;
+       ESP_ERROR_CHECK(p4_video_player_new(&config, &player));
+
+       p4_audio_set_speaker_enabled(audio, true);
+       p4_lvgl_direct_begin(gui);
+       ESP_ERROR_CHECK(p4_video_player_play(player, "/sdcard/out.avi", false));
+
+       xSemaphoreTake(ended, portMAX_DELAY);
+       p4_lvgl_direct_end(gui);
+       p4_audio_set_speaker_enabled(audio, false);
+       p4_video_player_del(player);
+       vSemaphoreDelete(ended);
+   }
+
+**注意事项：**
+
+- 内部并行 3 个任务：读取与 JPEG 解码（3 个轮转帧缓冲 + 0.5 s 音频队列）、显示任务（``on_frame``）和音频任务（``on_audio``）。
+- 存在音轨时以音频作为主时钟（因此 ``on_audio`` 应像 I2S 写入一样阻塞）。滞后超过 1 帧或音频队列余量不足 30 ms 时，会跳过解码直接丢帧以避免音频断续。
+- 在 10.1 寸板上设置 ``no_decode_while_drawing = true`` 时，1280 x 800 @ 25 fps 可流畅播放（30 fps 约 27–28 fps）。
+
+:pagebreak:`True`

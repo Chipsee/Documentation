@@ -1,0 +1,164 @@
+.. _esp32p4_sw_modbus:
+
+Modbus RTU (``p4_modbus``)
+--------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5", RS485_3 & RS485_4), EPC-ESP32P4-070 (7", RS485_3 & RS485_4), AIO-ESP32P4-101 (10.1", RS485_3 only)
+
+Implements a synchronous Modbus RTU master and slave over RS485 using Espressif's ``esp-modbus`` stack (CRC, framing timers, and exceptions handled internally). Each RS485 port can be owned by either :ref:`p4_rs485 <esp32p4_sw_rs485>` or ``p4_modbus``, never both.
+
+.. list-table:: Modbus Ports by Board
+   :align: center
+   :width: 100%
+   :widths: 30 12 18 22 18
+   :header-rows: 1
+
+   * - Port Macro
+     - UART
+     - TX / RX
+     - Connector
+     - Boards
+   * - ``P4_MODBUS_PORT_RS485_3`` (default)
+     - UART3
+     - GPIO5 / GPIO4
+     - ``RS485_3+`` (A), ``RS485_3-`` (B)
+     - All boards
+   * - ``P4_MODBUS_PORT_RS485_4``
+     - UART4
+     - GPIO48 / GPIO47
+     - ``RS485_4+`` (A), ``RS485_4-`` (B)
+     - 050 & 070 only
+
+On the **AIO-ESP32P4-101**, ``P4_MODBUS_PORT_RS485_4`` returns ``ESP_ERR_NOT_SUPPORTED``.
+
+.. list-table:: ``p4_modbus`` Master & Slave API
+   :align: center
+   :width: 100%
+   :widths: 58 42
+   :header-rows: 1
+
+   * - Function
+     - Purpose / Function Code
+   * - ``p4_modbus_master_new(&config, &master)``
+     - Start master (default 9600 8E1, timeout 1000 ms)
+   * - ``p4_modbus_master_read_coils(...)``
+     - FC01 (``0x01``)
+   * - ``p4_modbus_master_read_discrete_inputs(...)``
+     - FC02 (``0x02``)
+   * - ``p4_modbus_master_read_holding_registers(...)``
+     - FC03 (``0x03``)
+   * - ``p4_modbus_master_read_input_registers(...)``
+     - FC04 (``0x04``)
+   * - ``p4_modbus_master_write_single_coil(...)``
+     - FC05 (``0x05``)
+   * - ``p4_modbus_master_write_single_register(...)``
+     - FC06 (``0x06``)
+   * - ``p4_modbus_master_write_multiple_coils(...)``
+     - FC15 (``0x0F``)
+   * - ``p4_modbus_master_write_multiple_registers(...)``
+     - FC16 (``0x10``)
+   * - ``p4_modbus_master_del(master)``
+     - Stop master and hold TX high
+   * - ``p4_modbus_slave_new(&config, &areas, cb, ctx, &slave)``
+     - Start slave (default 9600 8N1, address ``1``)
+   * - ``p4_modbus_slave_lock(slave)`` / ``p4_modbus_slave_unlock(slave)``
+     - Guard register array updates from other tasks
+   * - ``p4_modbus_slave_del(slave)``
+     - Stop slave and hold TX high
+
+**Master example** (``CMakeLists.txt``: ``REQUIRES p4_modbus``):
+
+.. code-block:: c
+
+   #include "p4_modbus.h"
+
+   p4_modbus_master_config_t config = P4_MODBUS_MASTER_DEFAULT_CONFIG();
+   config.baud_rate = 19200;  // match the slave
+   p4_modbus_master_handle_t master;
+   ESP_ERROR_CHECK(p4_modbus_master_new(&config, &master));
+
+   // Slave 1: read 4 holding registers starting at protocol address 0 ("40001").
+   uint16_t regs[4];
+   ESP_ERROR_CHECK(p4_modbus_master_read_holding_registers(master, 1, 0, 4, regs, 4));
+   ESP_ERROR_CHECK(p4_modbus_master_write_single_coil(master, 1, 0, true));
+
+**Slave example:**
+
+.. code-block:: c
+
+   #include "p4_modbus.h"
+
+   static uint16_t holding[2];   // FC03 / FC06 / FC16
+   static uint16_t input[4];     // FC04
+   static uint8_t coils[1];      // FC01 / FC05 / FC15: bit 0 = coil 0
+   static uint8_t discrete[1];   // FC02
+
+   static void on_access(p4_modbus_area_t area, bool write, uint16_t address,
+                         uint16_t count, void *ctx)
+   {
+       if (write && area == P4_MODBUS_AREA_COILS) {
+           // Apply updated coils[0] to outputs (values are already stored).
+       }
+   }
+
+   void start_slave(void)
+   {
+       p4_modbus_slave_config_t config = P4_MODBUS_SLAVE_DEFAULT_CONFIG();
+       const p4_modbus_slave_areas_t areas = {
+           .holding_registers = holding, .holding_count = 2,
+           .input_registers = input, .input_count = 4,
+           .coils = coils, .coil_count = 4,
+           .discrete_inputs = discrete, .discrete_count = 4,
+       };
+       p4_modbus_slave_handle_t slave;
+       ESP_ERROR_CHECK(p4_modbus_slave_new(&config, &areas, on_access, NULL, &slave));
+
+       p4_modbus_slave_lock(slave);
+       input[0] = 42;
+       p4_modbus_slave_unlock(slave);
+   }
+
+**Two-board Showcase demo register map:**
+
+Connect ``RS485_3`` to ``RS485_3`` (A–A, B–B, GND), run one board as slave and the other as master:
+
+.. list-table:: Showcase Modbus Demo Register Map
+   :align: center
+   :width: 100%
+   :widths: 32 16 52
+   :header-rows: 1
+
+   * - Area
+     - Address
+     - Meaning
+   * - Input registers (FC04)
+     - ``0``
+     - Board ID: ``50``, ``70``, or ``101``
+   * - Input registers (FC04)
+     - ``1``–``2``
+     - Uptime in seconds (high word first)
+   * - Input registers (FC04)
+     - ``3``
+     - Touch presses on the slave's Modbus page
+   * - Holding registers (FC03/06/16)
+     - ``0``
+     - Large number displayed on the slave
+   * - Holding registers (FC03/06/16)
+     - ``1``
+     - Write ``N``: sound buzzer for ``N`` ms (max ``2000``)
+   * - Coils (FC01/05/15)
+     - ``0``–``3``
+     - Coil 0 = buzzer; coils 1–3 shown on slave page
+   * - Discrete inputs (FC02)
+     - ``0``–``3``
+     - Four switches on the slave page
+
+**Notes:**
+
+- **0-based addressing:** pass the PDU protocol address (e.g., ``0`` for register "40001"). Registers use host byte order; multi-register word order depends on the peer device.
+- Coils and discrete inputs are packed LSB-first (bit 0 of byte 0 = first address).
+- Master slave addresses must be ``1``–``247`` (no broadcast). Response timeout must be ``> 0`` and ``< CONFIG_FMB_MASTER_MAX_API_BLOCKING_TIME_MS`` (6000 ms).
+- The slave callback runs in the slave task after each access—keep it short. Only one master and one slave instance may exist at a time.
+- No 120 Ω termination is fitted onboard; add it at both ends of the bus.
+
+:pagebreak:`True`

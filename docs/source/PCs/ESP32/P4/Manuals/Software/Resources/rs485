@@ -1,0 +1,93 @@
+.. _esp32p4_sw_rs485:
+
+RS485 (``p4_rs485``)
+--------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5", **2 channels**), EPC-ESP32P4-070 (7", **2 channels**), AIO-ESP32P4-101 (10.1", **1 channel**)
+
+Drives the half-duplex RS485 ports through onboard MAX3485 transceivers with **automatic hardware direction switching** (while TX is low, a MOSFET enables the driver; when idle high, 2.4 kΩ fail-safe bias resistors hold the bus in receive). No RTS direction GPIO is used. No 120 Ω termination resistor is fitted onboard—add termination at both ends of the bus.
+
+For Modbus RTU protocol support, see :ref:`p4_modbus <esp32p4_sw_modbus>`.
+
+.. list-table:: RS485 Channels by Board (``P4_BOARD_RS485_CHANNELS``)
+   :align: center
+   :width: 100%
+   :widths: 15 24 10 11 11 29
+   :header-rows: 1
+
+   * - Channel
+     - Connector
+     - UART
+     - TX
+     - RX
+     - Config Macro / Boards
+   * - RS485_3
+     - ``RS485_3+`` (A), ``RS485_3-`` (B)
+     - UART3
+     - GPIO5
+     - GPIO4
+     - ``P4_RS485_3_DEFAULT_CONFIG()`` (all boards)
+   * - RS485_4
+     - ``RS485_4+`` (A), ``RS485_4-`` (B)
+     - UART4
+     - GPIO48
+     - GPIO47
+     - ``P4_RS485_4_DEFAULT_CONFIG()`` (050 & 070 only)
+
+On the **AIO-ESP32P4-101**, RS485_4 does not exist and ``p4_rs485_new()`` returns ``ESP_ERR_NOT_SUPPORTED``. On the 5" and 7" boards, both channels can be open simultaneously.
+
+.. list-table:: ``p4_rs485`` API
+   :align: center
+   :width: 100%
+   :widths: 52 48
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_rs485_new(&config, &rs485)``
+     - Open a channel (default 115200 8N1)
+   * - ``p4_rs485_write(rs485, data, len, timeout_ms, &written)``
+     - Transmit and wait until the last bit leaves the transceiver
+   * - ``p4_rs485_read(rs485, buf, len, timeout_ms, &read)``
+     - Wait up to ``timeout_ms`` and return up to ``len`` bytes
+   * - ``p4_rs485_transceive(rs485, req, req_len, resp, resp_len, timeout_ms, &result)``
+     - Flush RX, send ``req``, wait for exactly ``resp_len`` bytes (``ESP_ERR_TIMEOUT`` if short)
+   * - ``p4_rs485_del(rs485)``
+     - Close channel and hold TX high (receive mode)
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_rs485``):
+
+.. code-block:: c
+
+   #include "p4_rs485.h"
+
+   p4_rs485_config_t config = P4_RS485_3_DEFAULT_CONFIG();
+   config.baud_rate = 9600;  // optional: baud rate, parity, stop bits
+   p4_rs485_handle_t rs485;
+   ESP_ERROR_CHECK(p4_rs485_new(&config, &rs485));
+
+   const uint8_t request[] = {0x01, 0x02, 0x03};
+   uint8_t reply[8];
+   p4_rs485_transaction_result_t result;
+   esp_err_t err = p4_rs485_transceive(rs485, request, sizeof(request),
+                                       reply, sizeof(reply), 500, &result);
+   if (err == ESP_ERR_TIMEOUT) {
+       printf("only %u of %u bytes received\n",
+              (unsigned)result.received, (unsigned)sizeof(reply));
+   }
+
+   ESP_ERROR_CHECK(p4_rs485_del(rs485));
+
+**Echo test:**
+
+Wire ``RS485_3+`` (A), ``RS485_3-`` (B), and ``GND`` to a peer device configured for ``115200 8N1`` that echoes every byte received. The Showcase test sends 256 one-byte requests. If it times out, swap A and B. Switch off the peer to confirm the test fails as expected.
+
+**Notes:**
+
+- Keep the UART in ``UART_MODE_UART`` (as ``p4_rs485`` does); ``UART_MODE_RS485_HALF_DUPLEX`` expects an RTS pin that this hardware does not have.
+- Always connect signal ``GND`` between devices. A/B polarity labels vary by vendor; swap A and B if no data is received.
+- ``p4_rs485_transceive()`` discards stale RX bytes before transmitting and locks the handle across the full timeout (lock + TX + RX).
+- While closed (before open, after delete, or in light sleep), TX is held high as a GPIO so the transceiver remains in receive mode—do not reconfigure that pin after closing.
+- During board reset before your app opens the channel, the transceiver may briefly assert the bus.
+
+:pagebreak:`True`

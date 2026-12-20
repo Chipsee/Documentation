@@ -1,0 +1,61 @@
+.. _esp32p4_sw_cn_status_led:
+
+状态指示灯（``p4_status_led``）
+-------------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）
+
+控制红绿双色状态灯中的红色灯珠。绿灯直连电源，上电常亮；红灯低电平点亮且亮度盖过绿灯，因此打开时呈\ **红色**、关闭时呈\ **绿色**，适合作为心跳指示。
+
+.. list-table:: 各板型状态灯控制引脚
+   :align: center
+   :width: 100%
+   :widths: 38 34 28
+   :header-rows: 1
+
+   * - 板型
+     - 红灯引脚（低有效）
+     - 宏
+   * - EPC-ESP32P4-050（5 寸）/ AIO-ESP32P4-101（10.1 寸）
+     - GPIO32
+     - ``P4_BOARD_STATUS_LED_GPIO``
+   * - EPC-ESP32P4-070（7 寸）
+     - PCA9535 IO 扩展芯片，P16
+     - ``P4_EXIO_LED_ACTIVITY``
+
+在 7 寸板上，请先调用 ``p4_io_expander_init()`` 再调用 ``p4_status_led_init()``。
+
+.. list-table:: ``p4_status_led`` API
+   :align: center
+   :width: 100%
+   :widths: 42 58
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_status_led_init()``
+     - 配置引脚并关闭红灯（先写电平防止上电闪烁）
+   * - ``p4_status_led_set(on)``
+     - 红灯常亮或熄灭（先停止闪烁）
+   * - ``p4_status_led_blink(on_ms, off_ms)``
+     - 周期性亮 ``on_ms``、灭 ``off_ms``\ （调用后立即亮起）
+   * - ``p4_status_led_is_on()``
+     - 查询红灯当前是否点亮（跟随闪烁状态）
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_status_led``）：
+
+.. code-block:: c
+
+   #include "p4_status_led.h"
+
+   ESP_ERROR_CHECK(p4_status_led_init());
+   p4_status_led_blink(100, 900);  // 心跳：红 100 ms，绿 900 ms
+   // ... 主业务循环 ...
+   p4_status_led_set(true);        // 故障时常亮红灯
+
+**注意事项：**
+
+- 闪烁由 ``esp_timer`` 在每次翻转时重新定时，无需独立任务或轮询。
+- ``on_ms`` 或 ``off_ms`` 传入 ``0`` 会返回 ``ESP_ERR_INVALID_ARG``。
+
+:pagebreak:`True`

@@ -1,0 +1,246 @@
+.. _esp32p4_sw_cn_board:
+
+板型选择与引脚映射（``p4_board``）
+==================================
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）
+
+``p4_board`` 用于选择目标板型，并为每个引脚和硬件特性提供宏定义，使同一份应用代码可面向全部三块板卡编译。其余所有组件均包含 ``p4_board.h``。
+
+在 ``menuconfig``\ （**Chipsee ESP32-P4 board → Board**）或 ``sdkconfig.defaults.p4_050`` / ``_070`` / ``_101`` 中选择板型：
+
+.. list-table:: 板型 Kconfig 选项
+   :align: center
+   :width: 100%
+   :widths: 34 33 33
+   :header-rows: 1
+
+   * - 板型
+     - 屏幕
+     - Kconfig 选项
+   * - EPC-ESP32P4-050
+     - 5 寸，UI 1280 x 720
+     - ``CONFIG_P4_BOARD_050``
+   * - EPC-ESP32P4-070
+     - 7 寸，UI 1024 x 600
+     - ``CONFIG_P4_BOARD_070``
+   * - AIO-ESP32P4-101
+     - 10.1 寸，UI 1280 x 800
+     - ``CONFIG_P4_BOARD_101``
+
+常用宏
+------
+
+.. code-block:: c
+
+   #include "p4_board.h"
+
+   #if P4_BOARD_HAS_RELAY
+       p4_relay_init();
+   #endif
+   printf("%s, buzzer on GPIO%d\n", P4_BOARD_MODEL, P4_BOARD_BUZZER_GPIO);
+
+.. list-table:: ``p4_board.h`` 宏定义
+   :align: center
+   :width: 100%
+   :widths: 45 55
+   :header-rows: 1
+
+   * - 宏
+     - 含义
+   * - ``P4_BOARD_IS_050``、``_IS_070``、``_IS_101``
+     - 选中对应板型时为 ``1``
+   * - ``P4_BOARD_MODEL``、``P4_BOARD_TITLE``、``P4_BOARD_SIZE_INCH``
+     - 板型标识，例如 ``"EPC-ESP32P4-050"``
+   * - ``P4_BOARD_*_GPIO``
+     - 功能对应引脚；位于 7 寸 IO 扩展芯片上或不存在时为 ``-1``
+   * - ``P4_BOARD_HAS_*``
+     - 具备对应特性时为 ``1``\ （CAN、继电器、摄像头、隔离 IO 等）
+   * - ``P4_BOARD_RS485_CHANNELS``、``P4_BOARD_EXT_GPIO_COUNT``、``P4_BOARD_SPEAKERS``、``P4_BOARD_TOUCH_MAX_POINTS``
+     - 硬件数量
+   * - ``P4_BOARD_ID``
+     - ``50``、``70`` 或 ``101``\ （用于 Modbus / RS485 示例）
+
+三块板卡共用的引脚与 I2C 地址
+-----------------------------
+
+.. list-table:: 共用引脚分配
+   :align: center
+   :width: 100%
+   :widths: 30 48 22
+   :header-rows: 1
+
+   * - 功能
+     - 引脚
+     - 组件
+   * - I2C0（共享总线）
+     - SDA GPIO7，SCL GPIO8
+     - 见下表
+   * - 屏幕背光 PWM
+     - GPIO26
+     - ``p4_display``
+   * - RTC ``/INT``
+     - GPIO0
+     - ``p4_rtc``
+   * - 音频 I2S
+     - MCLK 13、SCLK 12、LRCK 10、DSDIN 9、ASDOUT 11
+     - ``p4_audio``
+   * - CAN
+     - TX GPIO22，RX GPIO21
+     - ``p4_can``
+   * - RS232-0 / RS232-2
+     - TX 37 / RX 38，TX 3 / RX 2
+     - ``p4_rs232``
+   * - RS485_3
+     - TX GPIO5，RX GPIO4
+     - ``p4_rs485``、``p4_modbus``
+   * - microSD（SDMMC 槽 0）
+     - CLK 43、CMD 44、D0–D3 39–42
+     - ``p4_sdcard``
+   * - ESP32-C6（SDIO 槽 1）
+     - CLK 18、CMD 19、D0–D3 14–17、复位 GPIO54
+     - ``p4_wifi``、``p4_ble``
+   * - 以太网 RMII
+     - MDC 31、MDIO 52、复位 51、REF_CLK 50、TX_EN 49、TXD0/1 34/35、CRS_DV 28、RXD0/1 29/30
+     - ``p4_ethernet``
+   * - USB 2.0 HS 主机
+     - 专用引脚 → USB2514B Hub
+     - ``p4_usb_host``、``p4_4g``
+   * - MIPI-DSI 屏、MIPI-CSI 摄像头
+     - 专用引脚
+     - ``p4_display``、``p4_camera``
+
+.. list-table:: 共享 I2C0 设备地址
+   :align: center
+   :width: 100%
+   :widths: 45 25 30
+   :header-rows: 1
+
+   * - I2C 设备
+     - 地址
+     - 组件
+   * - 音频编解码器 ES8389
+     - ``0x10``
+     - ``p4_audio``
+   * - 触摸芯片 GT911
+     - ``0x5D``\ （或 ``0x14``）
+     - ``p4_touch``
+   * - RTC RX-8025T
+     - ``0x32``
+     - ``p4_rtc``
+   * - 摄像头 OV5647（选配，不随机附带）
+     - ``0x36``
+     - ``p4_camera``
+   * - 摄像头 SC2336（选配，不随机附带）
+     - ``0x30``
+     - ``p4_camera``
+   * - FRAM FM24W256（选配）
+     - ``0x50``
+     - ``p4_fram``
+   * - IMU LSM6DS3TR-C（选配）
+     - ``0x6A``
+     - ``p4_gyro``
+   * - IO 扩展芯片 PCA9535（仅 7 寸）
+     - ``0x21``
+     - ``p4_io_expander_070``
+
+各板型差异引脚
+--------------
+
+.. list-table:: EPC-ESP32P4-050（5 寸）
+   :align: center
+   :width: 100%
+   :widths: 35 28 37
+   :header-rows: 1
+
+   * - 功能
+     - 引脚
+     - 宏
+   * - 触摸复位 / INT
+     - GPIO23 / GPIO33
+     - ``P4_BOARD_TOUCH_RESET_GPIO``、``P4_BOARD_TOUCH_INT_GPIO``
+   * - 蜂鸣器
+     - GPIO46
+     - ``P4_BOARD_BUZZER_GPIO``
+   * - 喇叭功放使能
+     - GPIO53
+     - ``P4_BOARD_SPEAKER_GPIO``
+   * - IMU INT1
+     - GPIO20
+     - ``P4_BOARD_GYRO_INT_GPIO``
+   * - 状态灯（红灯，低有效）
+     - GPIO32
+     - ``P4_BOARD_STATUS_LED_GPIO``
+   * - RS485_4
+     - TX GPIO48，RX GPIO47
+     - --
+   * - I2C 排针（仅 EPC）
+     - 共享 I2C0 总线
+     - ``P4_BOARD_HAS_I2C_HEADER``
+
+.. list-table:: EPC-ESP32P4-070（7 寸）
+   :align: center
+   :width: 100%
+   :widths: 35 35 30
+   :header-rows: 1
+
+   * - 功能
+     - 引脚
+     - 宏 / 组件
+   * - 触摸 INT
+     - GPIO33
+     - ``P4_BOARD_TOUCH_INT_GPIO``
+   * - IO 扩展芯片 ``/INT``
+     - GPIO20
+     - ``P4_EXIO_INT_GPIO``
+   * - RS485_4
+     - TX GPIO48，RX GPIO47
+     - --
+   * - 主接口直连 GPIO
+     - GPIO23 (13)、GPIO27 (14)、GPIO32 (15)、GPIO1 (16)
+     - ``p4_ext_gpio``
+   * - 触摸复位、蜂鸣器、喇叭使能、IMU INT、状态灯、隔离 IO
+     - PCA9535 引脚
+     - 见 :ref:`p4_io_expander_070 <esp32p4_sw_cn_io_expander_070>`
+
+.. list-table:: AIO-ESP32P4-101（10.1 寸）
+   :align: center
+   :width: 100%
+   :widths: 35 35 30
+   :header-rows: 1
+
+   * - 功能
+     - 引脚
+     - 宏 / 组件
+   * - LCD 复位
+     - GPIO27
+     - ``P4_BOARD_LCD_RESET_GPIO``
+   * - 触摸复位 / INT
+     - GPIO23 / GPIO33
+     - ``P4_BOARD_TOUCH_RESET_GPIO``、``P4_BOARD_TOUCH_INT_GPIO``
+   * - 蜂鸣器
+     - GPIO46
+     - ``P4_BOARD_BUZZER_GPIO``
+   * - 喇叭功放使能
+     - GPIO53
+     - ``P4_BOARD_SPEAKER_GPIO``
+   * - IMU INT1
+     - GPIO48
+     - ``P4_BOARD_GYRO_INT_GPIO``
+   * - 状态灯（红灯，低有效）
+     - GPIO32
+     - ``P4_BOARD_STATUS_LED_GPIO``
+   * - 继电器线圈
+     - GPIO20
+     - ``p4_relay_101``
+   * - 按键（低有效）
+     - GPIO1
+     - ``P4_BOARD_KEY_GPIO``
+   * - BOOT 按键
+     - GPIO35（与以太网 TXD1 共用：仅用于下载模式）
+     - --
+   * - EN 按键
+     - ESP32-P4 复位
+     - --
+
+:pagebreak:`True`

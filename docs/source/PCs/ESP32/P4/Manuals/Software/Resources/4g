@@ -1,0 +1,101 @@
+.. _esp32p4_sw_4g:
+
+4G Mobile Data & eSIM (``p4_4g``)
+---------------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1") — optional mini PCIe 4G module (**eSIM on 070P only**)
+
+Detects the optional mini PCIe 4G module on USB (:ref:`p4_usb_host <esp32p4_sw_usb_host>` port 3 on 070/101, port 2 on 050), waits for SIM and network registration, and brings up an ``esp_netif`` interface so sockets, HTTP, and MQTT work automatically. **Power off the board before inserting or removing the module or SIM.**
+
+.. list-table:: Supported 4G Modules
+   :align: center
+   :width: 100%
+   :widths: 26 20 54
+   :header-rows: 1
+
+   * - Module
+     - USB VID:PID
+     - Data Path
+   * - SIMCom SIM7670G
+     - ``05C6:9330``
+     - USB RNDIS network adapter + DHCP
+   * - Quectel EC20
+     - ``2C7C:0125``
+     - PPP dial-up (``ATD*99#``) on modem port
+
+.. list-table:: ``p4_4g`` API
+   :align: center
+   :width: 100%
+   :widths: 48 52
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_4g_start()``
+     - Start USB host and 4G service (no error if absent)
+   * - ``p4_4g_get_status(&status)``
+     - Read module, SIM, registration, signal, IP, and test results
+   * - ``p4_4g_get_netif()``
+     - Return the 4G ``esp_netif`` (``NULL`` before created)
+   * - ``p4_4g_set_apn(apn)``
+     - Set APN (CID 1); unchanged unless called
+   * - ``p4_4g_refresh_status()``
+     - Re-read SIM, signal, operator, and identity info
+   * - ``p4_4g_read_identities()``
+     - Read ICCID, IMSI, IMEI, and eUICC EID via ``AT+CSIM``
+   * - ``p4_4g_test_internet()``
+     - Test TCP + DNS strictly through the 4G interface
+   * - ``p4_4g_at_command(cmd, resp, size, timeout_ms)``
+     - Send custom AT command (serialized with ``p4_gnss``)
+   * - ``p4_4g_configure_rndis_mode()``
+     - SIM7670G only: one-time RNDIS mode setup + power-cycle
+
+**Setup & Example** (``CMakeLists.txt``: ``REQUIRES p4_4g``):
+
+Add to ``sdkconfig.defaults`` (PPP is needed for EC20):
+
+.. code-block:: ini
+
+   CONFIG_LWIP_PPP_SUPPORT=y
+   CONFIG_LWIP_ENABLE_LCP_ECHO=y
+   CONFIG_USB_HOST_HUBS_SUPPORTED=y
+   CONFIG_USB_HOST_CONTROL_TRANSFER_MAX_SIZE=1024
+
+.. code-block:: c
+
+   #include "esp_netif.h"
+   #include "p4_4g.h"
+
+   ESP_ERROR_CHECK(p4_4g_start());
+
+   static p4_4g_status_t st;
+   do {
+       vTaskDelay(pdMS_TO_TICKS(1000));
+       p4_4g_get_status(&st);
+   } while (!st.dhcp_has_address);  // RNDIS lease or PPP address
+
+   esp_ip4_addr_t ip = {.addr = st.ip_address};
+   printf("%s on %s, RSSI %d, IP " IPSTR "\n", p4_4g_module_label(st.module),
+          st.operator_name, st.rssi, IP2STR(&ip));
+
+   char resp[128];
+   if (p4_4g_at_command("AT+CSQ", resp, sizeof(resp), 1000) == ESP_OK) {
+       printf("%s\n", resp);
+   }
+
+**eSIM (070P only):**
+
+On the **PPC-ESP32P4-070** (070P), U8 is an ST ST4SIM (MFF2/DFN8, GSMA M2M SGP.02, DNI by default) wired in parallel with the MicroSIM socket on the same UIM bus. **Never populate both at once**—if both are present, the module fails with ``+CME ERROR: SIM failure``.
+
+- ``p4_4g_read_identities()`` sends APDUs over ``AT+CSIM`` to read the 32-digit EID (tag ``5A``). If found, ``status.uicc == P4_4G_UICC_ESIM`` (readable even without an active carrier profile). Otherwise, if ``AT+CPIN?`` sees a card, it reports ``P4_4G_UICC_SIM_OR_ESIM`` (and ``identity_error`` records why EID was unavailable, e.g. ``+CME ERROR: 100``).
+- Firmware cannot activate a subscription: ST4SIM-2xx uses remote SM-SR provisioning (SGP.02), not consumer QR codes (SGP.22). Supply the EID to your carrier or IoT eSIM platform to provision a profile.
+
+**Notes:**
+
+- **Route priority 30:** Ethernet and Wi-Fi take precedence when connected; 4G serves as the default route otherwise. Bind to ``p4_4g_get_netif()`` to force traffic over 4G.
+- **EC20 redial:** retries every 5 s after PPP drop or LCP timeout. After the 1st ``NO CARRIER`` it toggles ``AT+CFUN=0`` / ``AT+CFUN=1``; after 4 consecutive failures it restarts the module (``AT+CFUN=1,1``).
+- **Internet test:** probes TCP ``1.1.1.1:443``, ``223.5.5.5:53``, and ``8.8.8.8:53`` in sequence, then resolves ``example.com``. (EC20 PPP gateway ``10.64.64.64`` intentionally does not answer ping.)
+- **SIM7670G one-time setup:** if ``status.rndis_mode_ready`` is false and traffic does not route, call ``p4_4g_configure_rndis_mode()`` once and power-cycle the board. (Returns ``ESP_ERR_NOT_SUPPORTED`` on EC20.)
+- AT commands are mutex-serialized across tasks and shared with :ref:`p4_gnss <esp32p4_sw_gnss>`.
+
+:pagebreak:`True`

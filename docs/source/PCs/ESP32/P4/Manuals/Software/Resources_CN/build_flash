@@ -1,0 +1,139 @@
+编译、烧录与快速上手
+====================
+
+环境要求
+--------
+
+需要 **ESP-IDF 6.1** 或更新版本（见 `乐鑫 ESP32-P4 快速入门 <https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32p4/get-started/>`_）。
+
+每块板子使用独立的编译目录与 ``sdkconfig``，三种板型可以同时保留编译结果。
+
+编译与烧录
+----------
+
+用 USB 线连接板子的 USB-C 口（USB Serial/JTAG），运行对应板型的命令：
+
+.. code-block:: bash
+
+   # EPC-ESP32P4-050（5 寸）
+   idf.py -B build_050 -D SDKCONFIG=sdkconfig.p4_050 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_050" \
+          -p PORT flash monitor
+
+   # EPC-ESP32P4-070（7 寸）
+   idf.py -B build_070 -D SDKCONFIG=sdkconfig.p4_070 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_070" \
+          -p PORT flash monitor
+
+   # AIO-ESP32P4-101（10.1 寸）
+   idf.py -B build_101 -D SDKCONFIG=sdkconfig.p4_101 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_101" \
+          -p PORT flash monitor
+
+``PORT`` 为串口号，例如 ``/dev/ttyACM0``\ （Linux）、``/dev/cu.usbmodem*``\ （macOS）或 ``COM3``\ （Windows）。按 ``Ctrl+]`` 退出串口监控。
+
+只编译、不烧录（无需连接板子，固件生成在 ``build_xxx/CS-ESP32P4-FW-xxx.bin``）：
+
+.. code-block:: bash
+
+   # EPC-ESP32P4-050（5 寸）
+   idf.py -B build_050 -D SDKCONFIG=sdkconfig.p4_050 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_050" build
+
+   # EPC-ESP32P4-070（7 寸）
+   idf.py -B build_070 -D SDKCONFIG=sdkconfig.p4_070 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_070" build
+
+   # AIO-ESP32P4-101（10.1 寸）
+   idf.py -B build_101 -D SDKCONFIG=sdkconfig.p4_101 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_101" build
+
+打开指定板型的 ``menuconfig``：
+
+.. code-block:: bash
+
+   # EPC-ESP32P4-050（5 寸）
+   idf.py -B build_050 -D SDKCONFIG=sdkconfig.p4_050 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_050" menuconfig
+
+   # EPC-ESP32P4-070（7 寸）
+   idf.py -B build_070 -D SDKCONFIG=sdkconfig.p4_070 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_070" menuconfig
+
+   # AIO-ESP32P4-101（10.1 寸）
+   idf.py -B build_101 -D SDKCONFIG=sdkconfig.p4_101 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_101" menuconfig
+
+.. attention::
+
+   - 每条命令都必须同时带上三项参数：编译目录（``-B``）、``SDKCONFIG`` 和 ``SDKCONFIG_DEFAULTS``。
+   - ``SDKCONFIG_DEFAULTS`` 仅在首次生成 ``sdkconfig.p4_xxx`` 时读取。修改默认配置文件后，请先删掉 ``sdkconfig.p4_xxx``。
+   - 启动日志里显示的版本号来自 ``version.txt``。
+   - **System Info（系统信息）**\ 页中的编译时间取自 ESP-IDF 编译 ``esp_app_desc.c`` 时的本地时间。增量编译会跳过该文件，如需刷新，请先删除对应目标文件（以 ``build_050`` 为例）：
+
+     .. code-block:: bash
+
+        cmake -E rm -f build_050/esp-idf/esp_app_format/CMakeFiles/__idf_esp_app_format.dir/esp_app_desc.c.obj
+
+EPC-ESP32P4-070：屏幕型号选择
+-----------------------------
+
+7 寸板使用两种 1024 x 600 屏幕之一：**JD9165**\ （默认）或 **EK79007**。选错时背光会亮但画面全黑。请在 ``menuconfig`` 的 **Chipsee ESP32-P4 board → EPC-ESP32P4-070 panel** 中选择：
+
+.. code-block:: bash
+
+   idf.py -B build_070 -D SDKCONFIG=sdkconfig.p4_070 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_070" menuconfig
+
+启动日志和 **System Info** 页会显示当前固件使用的屏幕驱动型号。
+
+合并与烧录完整镜像
+------------------
+
+``merge-bin`` 会按需先编译固件，再把 bootloader、分区表和应用程序合并为单个文件，无需 ESP-IDF 环境即可直接烧录到 ``0x0`` 地址（以 5 寸板为例）：
+
+.. code-block:: bash
+
+   idf.py -B build_050 -D SDKCONFIG=sdkconfig.p4_050 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_050" \
+          merge-bin -o firmware.bin
+   python -m esptool --chip esp32p4 -p PORT -b 460800 write-flash \
+          --flash-mode dio --flash-freq 80m --flash-size 32MB 0x0 build_050/firmware.bin
+
+正式发布镜像（如 ``CS-ESP32P4-FW-050-V1.0.bin`` 及对应的 SHA256 校验文件）同样烧录至地址 ``0x0``。
+
+在自己的工程中使用组件
+----------------------
+
+1. 将 ``components/p4_board`` 和需要的组件（及其 ``CMakeLists.txt`` 中列出的依赖组件）复制到你工程的 ``components/`` 目录。
+2. 在 ``sdkconfig.defaults`` 中添加 ``CONFIG_P4_BOARD_050=y``、``CONFIG_P4_BOARD_070=y`` 或 ``CONFIG_P4_BOARD_101=y`` 选择板型，或在 ``menuconfig`` 中选择。
+3. 在 ``main/CMakeLists.txt`` 的 ``REQUIRES`` 中加入所需组件，并补充各章节注明的 ``sdkconfig.defaults`` 配置（例如 ``components/p4_wifi/sdkconfig.defaults.fragment``）。
+4. 仅创建一次共享的 **I2C0 总线**\ （SDA ``GPIO7``，SCL ``GPIO8``），再传给需要它的组件。7 寸板需先调用 ``p4_io_expander_init(bus)`` 再初始化其他组件（``p4_lvgl_start()`` 会自动执行）。
+
+.. code-block:: c
+
+   #include "driver/i2c_master.h"
+   #include "p4_lvgl.h"
+   #include "p4_rtc.h"
+
+   void app_main(void)
+   {
+       const i2c_master_bus_config_t bus_config = {
+           .i2c_port = I2C_NUM_0,
+           .sda_io_num = GPIO_NUM_7,
+           .scl_io_num = GPIO_NUM_8,
+           .clk_source = I2C_CLK_SRC_DEFAULT,
+           .glitch_ignore_cnt = 7,
+           .flags.enable_internal_pullup = true,
+       };
+       i2c_master_bus_handle_t bus;
+       ESP_ERROR_CHECK(i2c_new_master_bus(&bus_config, &bus));
+
+       p4_lvgl_handle_t gui;
+       ESP_ERROR_CHECK(p4_lvgl_start(bus, &gui));  // 屏幕 + 触摸 + LVGL
+
+       p4_rtc_handle_t rtc;
+       ESP_ERROR_CHECK(p4_rtc_new(bus, &rtc));     // 同一条 I2C 总线
+   }
+
+:pagebreak:`True`

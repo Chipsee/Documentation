@@ -1,0 +1,93 @@
+.. _esp32p4_sw_ble:
+
+Bluetooth LE (``p4_ble``)
+-------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1") — optional ESP32-C6 coprocessor
+
+Starts **BLE 5.3** (NimBLE host on the ESP32-P4, controller on the ESP32-C6 via ESP-Hosted SDIO), supporting scanning, advertising (beacon or connectable), and the full NimBLE GAP/GATT API. **Classic Bluetooth (A2DP audio, SPP) is not supported.** Wi-Fi and BLE can run simultaneously.
+
+The C6 must run ESP-Hosted firmware built with Bluetooth enabled (the image in ``c6_firmware/`` includes both Wi-Fi and BLE).
+
+.. list-table:: ``p4_ble`` API
+   :align: center
+   :width: 100%
+   :widths: 50 50
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_ble_init(&config)``
+     - Start C6 controller + NimBLE host; register GATT services here
+   * - ``p4_ble_scan_start(&scan, cb, ctx)`` / ``_stop()``
+     - Scan BLE advertisements (callback gets every report)
+   * - ``p4_ble_advertise_start(&params)`` / ``_stop()``
+     - Advertise (up to 31 bytes + scan response)
+   * - ``p4_ble_advertise_set_data(data, len)``
+     - Update payload while advertising
+   * - ``p4_ble_adv_append(...)``
+     - Build AD structures in an advertising buffer
+   * - ``p4_ble_adv_get_name()``, ``_find()``, ``_find_service_data16()``
+     - Parse received advertising data
+   * - ``p4_ble_get_address(addr)``, ``p4_ble_own_addr_type()``
+     - Query own address and NimBLE address type
+   * - ``p4_ble_deinit()``
+     - Stop BLE stack
+
+**Setup** (``CMakeLists.txt``: ``REQUIRES p4_ble``):
+
+Append **both** configuration fragments to ``sdkconfig.defaults``, then delete ``sdkconfig`` so they take effect:
+
+.. code-block:: bash
+
+   cat components/p4_wifi/sdkconfig.defaults.fragment >> sdkconfig.defaults
+   cat components/p4_ble/sdkconfig.defaults.fragment  >> sdkconfig.defaults
+
+**Example:**
+
+.. code-block:: c
+
+   #include <stdio.h>
+   #include "p4_ble.h"
+   #include "p4_board.h"
+
+   // Runs on NimBLE host task: copy what you need and return quickly.
+   static void on_adv(const p4_ble_adv_t *adv, void *ctx)
+   {
+       char name[32];
+       if (p4_ble_adv_get_name(adv->data, adv->data_len, name, sizeof(name))) {
+           printf("%02X:%02X:%02X:%02X:%02X:%02X %s %d dBm\n",
+                  adv->addr[0], adv->addr[1], adv->addr[2],
+                  adv->addr[3], adv->addr[4], adv->addr[5], name, adv->rssi);
+       }
+   }
+
+   void start_ble(void)
+   {
+       const p4_ble_config_t config = {.device_name = P4_BOARD_BLE_NAME};
+       ESP_ERROR_CHECK(p4_ble_init(&config));
+
+       const p4_ble_scan_config_t scan = P4_BLE_SCAN_CONFIG_DEFAULT();
+       ESP_ERROR_CHECK(p4_ble_scan_start(&scan, on_adv, NULL));
+
+       uint8_t adv[31];
+       size_t len = 0;
+       const uint8_t flags = P4_BLE_AD_FLAGS_GENERAL;
+       p4_ble_adv_append(adv, sizeof(adv), &len, P4_BLE_AD_FLAGS, &flags, 1);
+       p4_ble_adv_append(adv, sizeof(adv), &len, P4_BLE_AD_NAME_SHORT,
+                         P4_BOARD_BLE_SHORT_NAME, sizeof(P4_BOARD_BLE_SHORT_NAME) - 1);
+       const p4_ble_adv_params_t params = {.interval_ms = 200, .data = adv, .data_len = len};
+       ESP_ERROR_CHECK(p4_ble_advertise_start(&params));
+   }
+
+**Notes:**
+
+- **GATT registration:** services must be passed in ``config.gatt_services`` (up to 4 tables) during ``p4_ble_init()``—NimBLE cannot register services after the host starts.
+- Scan callbacks run on the NimBLE host task and ``p4_ble_adv_t`` is valid only during the callback.
+- Default scanning listens 30 ms every 100 ms to share the C6 radio cleanly with Wi-Fi; stop scanning when idle.
+- Duplicate filtering is disabled so RSSI updates continuously.
+- Uses legacy 31-byte advertising (``CONFIG_BT_NIMBLE_EXT_ADV`` off); 2M and Coded PHY are supported for connections.
+- Enable ``CONFIG_BT_NIMBLE_LOG_LEVEL_INFO=y`` for verbose NimBLE procedure logs.
+- ``p4_ble_init()`` fails after ~3 s if the C6 firmware does not include Bluetooth.
+
+:pagebreak:`True`
