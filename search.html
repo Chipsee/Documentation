@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/css/material_custom.8b6c148d.css?v=91487753" />
+    <link rel="stylesheet" type="text/css" href="_static/css/material_custom.fc1eac3e.css?v=d20f78c3" />
     
     <script src="_static/jquery.js?v=5d32c60e"></script>
     <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
@@ -53,12 +53,12 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="#" />
     <script src="searchindex.js" defer="defer"></script>
-    <meta name="robots" content="noindex" />
     
     
   
    
 
+    <meta name="robots" content="noindex, follow">
     <meta name="description" content="Hardware and software manuals for Chipsee industrial panel PCs, embedded computers, displays and kiosks.">
     <meta property="og:title" content="Search">
     <meta property="og:description" content="Hardware and software manuals for Chipsee industrial panel PCs, embedded computers, displays and kiosks.">
@@ -82,15 +82,14 @@
       "url": "https://chipsee.com/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://chipsee.com/docs/_static/images/logo_header.png",
-        "width": 300,
-        "height": 62
+        "@id": "https://chipsee.com/#logo",
+        "url": "https://chipsee.com/wp-content/uploads/2021/11/logo_header.png"
       },
       "sameAs": [
         "https://www.linkedin.com/company/chipsee",
-        "https://twitter.com/ChipseeIPC",
+        "https://x.com/ChipseeIPC",
         "https://www.facebook.com/chipseeIPC",
-        "https://www.youtube.com/channel/UCLq5xGP_6Sbw5e0WzUlUgYQ"
+        "https://www.youtube.com/@Chipsee/"
       ]
     }
     </script>
@@ -256,17 +255,32 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <h1 id="search-documentation">Search</h1>
-  <div id="fallback" class="admonition warning">
-  <script type="text/javascript">$('#fallback').hide();</script>
+  
+  <noscript>
+  <div class="admonition warning">
   <p>
     Please activate JavaScript to enable the search
     functionality.
   </p>
   </div>
+  </noscript>
   
-  <div id="search-results">
   
-  </div>
+  <p>
+    Searching for multiple words only shows matches that contain
+    all words.
+  </p>
+  
+  
+  <form action="" method="get">
+    <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+    <input type="submit" value="search" />
+    <span id="search-progress" style="padding-left: 10px"></span>
+  </form>
+  
+  
+  <div id="search-results"></div>
+  
 
           </article>
         </div>
