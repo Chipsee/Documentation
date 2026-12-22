@@ -32,6 +32,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
 
     # The published site, whose unchanged PDFs are reused instead of rendered again.
     - name: Check out docs-build

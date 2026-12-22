@@ -5,11 +5,17 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 from pathlib import Path
 import hashlib
+import html as html_lib
+import re
 import shutil
+import subprocess
 import sys
 from urllib.parse import urljoin
+import xml.etree.ElementTree as ET
 
+from docutils import nodes as docutils_nodes
 from docutils.parsers.rst.directives.images import Image
+from markupsafe import escape as html_escape
 from sphinx.environment import BuildEnvironment
 from sphinx.util.osutil import relpath
 
@@ -283,23 +289,262 @@ def render_home_page(app, pagename, templatename, context, doctree):
     return "home.html"
 
 
+# Flat 3-level breadcrumb categories matching the homepage cards: Doc / <Category> / <Manual>.
+BREADCRUMB_CATEGORIES: list[tuple[str, str, str]] = [
+    ("PCs/Pi/", "Industrial PCs Powered by Raspberry Pi", "PCs/Pi/index"),
+    ("PCs/ARM/RK3399/", "Industrial PCs Powered by Rockchip", "PCs/ARM/index-rockchip"),
+    ("PCs/ARM/RK3568/", "Industrial PCs Powered by Rockchip", "PCs/ARM/index-rockchip"),
+    ("PCs/ARM/RK3576/", "Industrial PCs Powered by Rockchip", "PCs/ARM/index-rockchip"),
+    ("PCs/ARM/RK3588/", "Industrial PCs Powered by Rockchip", "PCs/ARM/index-rockchip"),
+    ("PCs/ARM/PX30/", "Industrial PCs Powered by Rockchip", "PCs/ARM/index-rockchip"),
+    ("PCs/NVIDIA/", "Industrial PCs Powered by NVIDIA", "PCs/NVIDIA/index"),
+    ("PCs/ARM/iMX6Q/", "Industrial PCs Powered by NXP", "PCs/ARM/index-nxp"),
+    ("PCs/ARM/iMX6UL/", "Industrial PCs Powered by NXP", "PCs/ARM/index-nxp"),
+    ("PCs/ARM/iMX8MP/", "Industrial PCs Powered by NXP", "PCs/ARM/index-nxp"),
+    ("PCs/ARM/STM32MP257F/", "Industrial PCs Powered by STMicroelectronics", "PCs/ARM/index-stm"),
+    ("PCs/ARM/AM335X/", "Industrial PCs Powered by TI", "PCs/ARM/AM335X/index"),
+    ("PCs/Intel/", "Industrial PCs Powered by Intel", "PCs/Intel/index"),
+    ("PCs/ESP32/", "Industrial HMI Displays Powered by Espressif", "PCs/ESP32/index"),
+    ("PCs/MTK/MT8788/", "Portable Touchscreens Powered by MediaTek", "PCs/MTK/index-ptv"),
+    ("PCs/MTK/", "Handhelds Powered by MediaTek", "PCs/MTK/index"),
+    ("Displays/", "Industrial Displays", "Displays/index"),
+    ("TutorialGuide/", "Tutorial Guides", "TutorialGuide/index"),
+]
+
+
+def _breadcrumb_category(pagename: str) -> tuple[str, str] | None:
+    for prefix, label, target in BREADCRUMB_CATEGORIES:
+        if pagename.startswith(prefix) or pagename == target:
+            return label, target
+    return None
+
+
 def add_breadcrumb_context(app, pagename, templatename, context, doctree) -> None:
     context["breadcrumb_items"] = []
     pageurl = context.get("pageurl")
     if app.builder.name != "html" or doctree is None or pagename == "index" or not pageurl:
         return
 
-    items = [{"name": "Chipsee Documentation", "url": html_baseurl}]
-    for parent in context.get("parents", []):
-        if parent.get("title") and parent.get("link"):
-            items.append({
-                "name": parent["title"],
-                "url": urljoin(pageurl, parent["link"]),
-            })
+    pathto = context.get("pathto")
+    home_href = pathto("index") if pathto else "index.html"
+    items: list[dict[str, str | None]] = [
+        {"name": "Doc", "url": html_baseurl, "href": home_href},
+    ]
 
-    if context.get("title"):
-        items.append({"name": context["title"], "url": None})
-        context["breadcrumb_items"] = items
+    cat = _breadcrumb_category(pagename)
+    current_title = html_lib.unescape(re.sub(r"<[^>]+>", "", context.get("title") or "")).strip()
+    if cat is not None:
+        cat_label, cat_doc = cat
+        if pagename == cat_doc:
+            items.append({"name": cat_label, "url": None, "href": None})
+        else:
+            cat_href = pathto(cat_doc) if pathto else f"{cat_doc}.html"
+            items.append({
+                "name": cat_label,
+                "url": urljoin(html_baseurl, f"{cat_doc}.html"),
+                "href": cat_href,
+            })
+            if current_title:
+                items.append({"name": current_title, "url": None, "href": None})
+    elif current_title:
+        items.append({"name": current_title, "url": None, "href": None})
+
+    if len(items) < 2:
+        return
+
+    context["breadcrumb_items"] = items
+
+    # Prepend visible HTML breadcrumbs directly inside <article role="main"> so they
+    # match BreadcrumbList JSON-LD (Sphinx page.html overrides block body without super()).
+    # Visible links use relative hrefs so local previews stay on localhost.
+    if "body" in context:
+        lis = []
+        for item in items:
+            label = html_escape(item["name"])
+            if item.get("href"):
+                lis.append(f'<li><a href="{html_escape(item["href"])}">{label}</a></li>')
+            else:
+                lis.append(f'<li><span aria-current="page">{label}</span></li>')
+        nav = f'<nav class="cs-breadcrumb html-only" aria-label="Breadcrumb"><ol>{"".join(lis)}</ol></nav>\n'
+        context["body"] = nav + context["body"]
+
+
+DEFAULT_DESCRIPTION = (
+    "Hardware and software manuals for Chipsee industrial panel PCs, "
+    "embedded computers, displays and kiosks."
+)
+
+
+def _clean_text(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _truncate_description(text: str, limit: int = 160) -> str:
+    text = _clean_text(text)
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1]
+    if " " in cut[limit // 2 :]:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" ,;:-") + "…"
+
+
+def _extract_description(doctree) -> str:
+    if doctree is None:
+        return DEFAULT_DESCRIPTION
+
+    def first_good_para(root) -> str | None:
+        for para in root.findall(docutils_nodes.paragraph):
+            if para.next_node(docutils_nodes.image) is not None and len(_clean_text(para.astext())) < 40:
+                continue
+            txt = _clean_text(para.astext())
+            if len(txt) < 25:
+                continue
+            if re.match(r"^(?:English\s*\|\s*中文|Supported Devices:|支持设备：)", txt, re.I):
+                continue
+            return _truncate_description(txt)
+        return None
+
+    for section in doctree.findall(docutils_nodes.section):
+        title_node = section.next_node(docutils_nodes.title)
+        if title_node is not None and _clean_text(title_node.astext()).lower() in ("overview", "概述"):
+            found = first_good_para(section)
+            if found:
+                return found
+
+    return first_good_para(doctree) or DEFAULT_DESCRIPTION
+
+
+def _extract_version(doctree) -> str | None:
+    if doctree is not None:
+        for rubric in doctree.findall(docutils_nodes.rubric):
+            m = re.search(r"Version\s+([\w.+-]+)", rubric.astext(), re.I)
+            if m:
+                return m.group(1)
+    return None
+
+
+def _git_last_modified(paths: list[Path]) -> str | None:
+    existing = [str(p) for p in paths if p.is_file()]
+    if not existing:
+        return None
+    try:
+        res = subprocess.run(
+            ["git", "log", "-1", "--format=%cI", "--", *existing],
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=5,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    val = res.stdout.strip()
+    return val if res.returncode == 0 and val else None
+
+
+def _product_about(pagename: str) -> dict | list[dict] | None:
+    from pdf import _is_product_page_url
+    from specs import SPECS
+
+    data = SPECS.get(pagename)
+    if not data:
+        return None
+    seen: set[str] = set()
+    items: list[dict[str, str]] = []
+    for p in data.get("products", []):
+        url = (p.get("shop_url") or "").strip()
+        if not _is_product_page_url(url):
+            continue
+        norm = url.rstrip("/") + "/"
+        if norm.lower() not in seen:
+            seen.add(norm.lower())
+            items.append({"@id": f"{norm}#product"})
+    if not items:
+        return None
+    return items[0] if len(items) == 1 else items
+
+
+def add_seo_context(app, pagename, templatename, context, doctree) -> None:
+    context["meta_description"] = DEFAULT_DESCRIPTION
+    context["tech_article"] = None
+    if app.builder.name != "html" or doctree is None:
+        return
+    if pagename in ("index", "search", "genindex"):
+        return
+
+    description = _extract_description(doctree)
+    context["meta_description"] = description
+
+    # Emit TechArticle on manuals and guides, not category index pages.
+    pageurl = context.get("pageurl")
+    if pagename.endswith("/index") or not pageurl:
+        return
+
+    from pdf import pdf_info
+
+    title = _clean_text(re.sub(r"<[^>]+>", "", context.get("title") or ""))
+    article: dict = {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "@id": f"{pageurl}#article",
+        "headline": title,
+        "description": description,
+        "url": pageurl,
+        "mainEntityOfPage": pageurl,
+        "author": {"@id": "https://chipsee.com/#organization"},
+        "publisher": {"@id": "https://chipsee.com/#organization"},
+        "inLanguage": "zh-CN" if pagename.endswith(("_CN", "-CN")) or re.search(r"[\u4e00-\u9fff]", title) else "en",
+    }
+
+    version = _extract_version(doctree)
+    if version:
+        article["version"] = version
+
+    try:
+        src_path = Path(app.env.doc2path(pagename))
+        spec_path = Path(app.srcdir, "_data", "specs", f"{pagename}.json")
+        modified = _git_last_modified([src_path, spec_path])
+        if modified:
+            article["dateModified"] = modified
+    except Exception:
+        pass
+
+    about = _product_about(pagename)
+    if about:
+        article["about"] = about
+
+    info = pdf_info(app, pagename)
+    if info is not None:
+        article["associatedMedia"] = {
+            "@type": "MediaObject",
+            "contentUrl": urljoin(html_baseurl, info["pdf"]),
+            "encodingFormat": "application/pdf",
+            "name": info["title"],
+        }
+
+    context["tech_article"] = article
+
+
+def clean_sitemap(app, exception) -> None:
+    if exception is not None or app.builder.name != "html":
+        return
+    sitemap_path = Path(app.outdir).joinpath("sitemap.xml")
+    if not sitemap_path.is_file():
+        return
+
+    ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    ET.register_namespace("", ns)
+    tree = ET.parse(sitemap_path)
+    root = tree.getroot()
+    excluded = ("/search.html", "/genindex.html")
+    removed = False
+    for url_el in list(root.findall(f"{{{ns}}}url")):
+        loc_el = url_el.find(f"{{{ns}}}loc")
+        if loc_el is not None and loc_el.text and loc_el.text.strip().endswith(excluded):
+            root.remove(url_el)
+            removed = True
+    if removed:
+        tree.write(sitemap_path, encoding="utf-8", xml_declaration=True)
 
 
 def setup(app):
@@ -307,7 +552,9 @@ def setup(app):
     app.add_directive("image", CustomImageDirective, override=True)
     app.connect("html-page-context", render_home_page)
     app.connect("html-page-context", add_breadcrumb_context)
+    app.connect("html-page-context", add_seo_context)
     app.connect("build-finished", fingerprint_static_assets)
+    app.connect("build-finished", clean_sitemap)
 
     return {
         'version': '0.1',

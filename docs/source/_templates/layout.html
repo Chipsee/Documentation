@@ -8,9 +8,13 @@
 {%- block extrahead %}
     {{ super() }}
     {%- set og_title = "Chipsee Documentation" if pagename == root_doc else title|striptags|e %}
-    <meta name="description" content="Hardware and software manuals for Chipsee industrial panel PCs, embedded computers, displays and kiosks.">
+    {%- set page_desc = meta_description|default("Hardware and software manuals for Chipsee industrial panel PCs, embedded computers, displays and kiosks.") %}
+    {%- if pagename in ("search", "genindex") %}
+    <meta name="robots" content="noindex, follow">
+    {%- endif %}
+    <meta name="description" content="{{ page_desc|e }}">
     <meta property="og:title" content="{{ og_title }}">
-    <meta property="og:description" content="Hardware and software manuals for Chipsee industrial panel PCs, embedded computers, displays and kiosks.">
+    <meta property="og:description" content="{{ page_desc|e }}">
     <meta property="og:type" content="{{ "website" if pagename == root_doc else "article" }}">
     <meta property="og:site_name" content="Chipsee Documentation">
     <meta property="og:locale" content="en_US">
@@ -22,7 +26,7 @@
     {%- endif %}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ og_title }}">
-    <meta name="twitter:description" content="Hardware and software manuals for Chipsee industrial panel PCs, embedded computers, displays and kiosks.">
+    <meta name="twitter:description" content="{{ page_desc|e }}">
     <meta name="twitter:image" content="https://chipsee.com/docs/_static/images/og-chipsee-docs.png">
     <script type="application/ld+json">
     {
@@ -33,15 +37,14 @@
       "url": "https://chipsee.com/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://chipsee.com/docs/_static/images/logo_header.png",
-        "width": 300,
-        "height": 62
+        "@id": "https://chipsee.com/#logo",
+        "url": "https://chipsee.com/wp-content/uploads/2021/11/logo_header.png"
       },
       "sameAs": [
         "https://www.linkedin.com/company/chipsee",
-        "https://twitter.com/ChipseeIPC",
+        "https://x.com/ChipseeIPC",
         "https://www.facebook.com/chipseeIPC",
-        "https://www.youtube.com/channel/UCLq5xGP_6Sbw5e0WzUlUgYQ"
+        "https://www.youtube.com/@Chipsee/"
       ]
     }
     </script>
@@ -62,6 +65,12 @@
         {%- endfor %}
       ]
     }
+    </script>
+    {%- endif %}
+
+    {%- if tech_article %}
+    <script type="application/ld+json">
+    {{ tech_article|tojson }}
     </script>
     {%- endif %}
 
