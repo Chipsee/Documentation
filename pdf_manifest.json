@@ -1715,7 +1715,12 @@
   "subtitle": "PN: CS12800-ESP32P4-101P",
   "type": "hmi display",
   "revision": "",
-  "shop_urls": []
+  "shop_urls": [
+   {
+    "label": "Order / Configure",
+    "url": "https://chipsee.com/product/ppc-esp32p4-101/"
+   }
+  ]
  },
  "PCs/Intel/J1900/Manuals/Hardware/CS86-BOX-J1900": {
   "html": "PCs/Intel/J1900/Manuals/Hardware/CS86-BOX-J1900.html",
@@ -2230,7 +2235,12 @@
   "subtitle": "PN: PPC-JETORIN-133",
   "type": "ipc",
   "revision": "",
-  "shop_urls": []
+  "shop_urls": [
+   {
+    "label": "Order / Configure",
+    "url": "https://chipsee.com/product/ppc-jetorin-133/"
+   }
+  ]
  },
  "PCs/NVIDIA/Jetson-Orin-Nano_NX/Manuals/Software/Ubuntu_24": {
   "html": "PCs/NVIDIA/Jetson-Orin-Nano_NX/Manuals/Software/Ubuntu_24.html",

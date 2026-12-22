@@ -18,47 +18,55 @@
 .. |Rear View| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-Rear.jpg
                   :class: product-img
 
-.. |Side View 1| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-Front-Low.jpg
+.. |Side View 1| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-Side1.jpg
                   :class: product-img
 
-.. |Side View 2| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-Top.jpg
+.. |Side View 2| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-Side2.jpg
                   :class: product-img
 
-.. |power_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-PWR_INPUT.png
+.. |power_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-PWR_INPUT.jpg
                   :align: middle
-                  :width: 300
+                  :width: 640
 
-.. |fakra_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-FAKRA-Z.png
+.. |fakra_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-FAKRA-Z.jpg
                   :align: middle
-                  :width: 200
+                  :width: 640
 
-.. |lan_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-LAN.png
+.. |lan_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-LAN.jpg
                 :align: middle
-                :width: 200
+                :width: 640
 
-.. |connectivity_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-RS232_RS485_I2C_CAN.png
+.. |connectivity_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-RS232_RS485_I2C_CAN.jpg
                          :align: middle
-                         :width: 300
+                         :width: 640
 
-.. |sim_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-SIM_CARD.png
+.. |sim_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-SIM_CARD.jpg
                 :align: middle
-                :width: 200
+                :width: 640
 
-.. |sim_ant_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-NOK.png
+.. |sim_ant_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-4G_ANT.jpg
                     :align: middle
-                    :width: 200
+                    :width: 640
 
-.. |recovery_btn_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-RECOVERY.png
+.. |recovery_btn_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-RECOVERY.jpg
                         :align: middle
-                        :width: 200
+                        :width: 640
 
-.. |wifi_ant_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-NOK.png
+.. |wifi_ant_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-WIFI_ANT.jpg
                  :align: middle
-                 :width: 200
+                 :width: 640
 
-.. |hdmi_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-HDMI.png
+.. |hdmi_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-HDMI.jpg
                  :align: middle
-                 :width: 200
+                 :width: 640
+
+.. |usb_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-USB.jpg
+                :align: middle
+                :width: 640
+
+.. |usb_typec_img| image:: /Media/NVIDIA/Jetson-Orin-Nano_NX/CS-JETORIN-BOX/CS-JETORIN-BOX-USB-TYPEC.jpg
+                      :align: middle
+                      :width: 640
 
 .. _CS-JETORIN-BOX:
 
