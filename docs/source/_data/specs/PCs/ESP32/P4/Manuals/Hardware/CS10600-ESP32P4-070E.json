@@ -154,6 +154,14 @@
     {
       "name": "Degree of protection",
       "value": "IP65 when properly mounted (front)"
+    },
+    {
+      "name": "ESP-IDF",
+      "value": "v6.1"
+    },
+    {
+      "name": "LVGL",
+      "value": "9"
     }
   ]
 }
