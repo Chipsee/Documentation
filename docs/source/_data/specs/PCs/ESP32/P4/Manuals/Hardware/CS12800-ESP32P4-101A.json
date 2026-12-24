@@ -154,6 +154,14 @@
     {
       "name": "Certification",
       "value": "CE, RoHS"
+    },
+    {
+      "name": "ESP-IDF",
+      "value": "v6.1"
+    },
+    {
+      "name": "LVGL",
+      "value": "9"
     }
   ]
 }
