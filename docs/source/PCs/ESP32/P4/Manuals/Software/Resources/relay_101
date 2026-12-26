@@ -1,0 +1,66 @@
+.. _esp32p4_sw_relay_101:
+
+Relay (``p4_relay_101``)
+------------------------
+
+**Supported Devices:** AIO-ESP32P4-101 (10.1") **only**
+
+Controls the onboard Omron G6K-2F-Y-TR DC5 relay, bringing out a single voltage-free changeover contact (``Relay_COM``, ``Relay_NO``, ``Relay_NC``) as a controlled switch for your own circuit.
+
+.. list-table:: Relay Hardware (AIO-ESP32P4-101)
+   :align: center
+   :width: 100%
+   :widths: 30 70
+   :header-rows: 1
+
+   * - Item
+     - Value
+   * - Relay
+     - Omron G6K-2F-Y-TR DC5
+   * - Coil drive
+     - GPIO20 → MOSFET with onboard flyback diode (high = energized)
+   * - Connector
+     - ``Relay_COM``, ``Relay_NO``, ``Relay_NC`` (voltage-free)
+   * - ``P4_RELAY_COM_TO_NC``
+     - Coil off (default/released): COM connected to NC
+   * - ``P4_RELAY_COM_TO_NO``
+     - Coil on (energized): COM connected to NO
+
+.. list-table:: ``p4_relay_101`` API
+   :align: center
+   :width: 100%
+   :widths: 42 58
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_relay_init()``
+     - Configure GPIO20 (pull-down enabled), released on first init
+   * - ``p4_relay_set_position(pos)``
+     - Switch COM to ``NC`` or ``NO``
+   * - ``p4_relay_get_position(&pos)``
+     - Return last commanded position (software-tracked)
+   * - ``p4_relay_deinit()``
+     - Release relay (COM–NC) and free GPIO20
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_relay_101``):
+
+.. code-block:: c
+
+   #include "p4_relay_101.h"
+
+   ESP_ERROR_CHECK(p4_relay_init());
+   ESP_ERROR_CHECK(p4_relay_set_position(P4_RELAY_COM_TO_NO));  // energize
+   vTaskDelay(pdMS_TO_TICKS(1000));
+   ESP_ERROR_CHECK(p4_relay_set_position(P4_RELAY_COM_TO_NC));  // release
+
+**Continuity test:**
+
+With no voltage applied to the relay contacts, check continuity: ``COM``–``NC`` is closed when released; ``COM``–``NO`` is closed when energized.
+
+**Notes:**
+
+- A 10 kΩ pull-down on the MOSFET gate keeps the coil off during reset and before ``p4_relay_init()``.
+- The onboard flyback diode protects only the relay coil. Add external suppression (diode or RC snubber) across inductive loads connected to the contacts (motors, solenoid valves).
+
+:pagebreak:`True`

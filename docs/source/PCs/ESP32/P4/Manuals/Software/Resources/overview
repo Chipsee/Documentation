@@ -1,0 +1,253 @@
+Overview
+========
+
+The ``cs-esp32p4`` repository provides example firmware and reusable ESP-IDF driver components for Chipsee ESP32-P4 boards. One ESP-IDF project builds for all three board configurations:
+
+- **Showcase app** (``main/``): a touch UI with one page per board feature, to try the hardware and see working code.
+- **Components** (``components/p4_*``): one driver per feature, each with its own README (hardware, pins, API, example). Copy the ones you need into your own project.
+
+The ESP32-P4 is the main processor; an onboard ESP32-C6 coprocessor (optional) provides Wi-Fi and Bluetooth LE over SDIO.
+
+.. list-table:: Supported Boards in ``cs-esp32p4``
+   :align: center
+   :width: 100%
+   :widths: 28 24 20 28
+   :header-rows: 1
+
+   * - Board
+     - Screen
+     - UI Size
+     - Select With
+   * - EPC-ESP32P4-050
+     - 5" MIPI-DSI
+     - 1280 x 720
+     - ``CONFIG_P4_BOARD_050``
+   * - EPC-ESP32P4-070
+     - 7" MIPI-DSI
+     - 1024 x 600
+     - ``CONFIG_P4_BOARD_070``
+   * - AIO-ESP32P4-101
+     - 10.1" MIPI-DSI
+     - 1280 x 800
+     - ``CONFIG_P4_BOARD_101``
+
+.. note::
+
+   - **Enclosed PPC variants:** ``PPC-ESP32P4-050`` and ``PPC-ESP32P4-070`` are enclosed versions of the 050 and 070 boards (no externally exposed ESP32-C6 UART header; camera connector is not exposed; ``PPC-ESP32P4-070`` / 070P supports an optional eSIM).
+   - **Firmware source code:** Source code is provided when you place an order. Please email |email|_ with your order number and username if you do not have repository access yet.
+
+Component Matrix
+----------------
+
+.. list-table:: Components and Board Support
+   :align: center
+   :width: 100%
+   :widths: 25 48 9 9 9
+   :header-rows: 1
+
+   * - Component
+     - Hardware / Function
+     - 050
+     - 070
+     - 101
+   * - :ref:`p4_board <esp32p4_sw_board>`
+     - Board selection, pin macros
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_display <esp32p4_sw_display>`
+     - MIPI-DSI LCD, backlight
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_touch <esp32p4_sw_touch>`
+     - GT911 capacitive touch
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_lvgl <esp32p4_sw_lvgl>`
+     - LVGL 9 on display + touch
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_camera <esp32p4_sw_camera>`
+     - MIPI-CSI camera connector (optional; SC2336, OV5647)
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_face_detect <esp32p4_sw_face_detect>`
+     - Face detection (ESP-DL)
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_video_player <esp32p4_sw_video_player>`
+     - MJPEG AVI player, hardware JPEG
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_audio <esp32p4_sw_audio>`
+     - ES8389 codec, speaker, headset
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_audio_player <esp32p4_sw_audio_player>`
+     - Embedded WAV playback
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_audio_recorder <esp32p4_sw_audio_recorder>`
+     - Microphone recording
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_buzzer <esp32p4_sw_buzzer>`
+     - Active 5 V buzzer
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_status_led <esp32p4_sw_status_led>`
+     - Red/green status LED
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_gyro <esp32p4_sw_gyro>`
+     - LSM6DS3TR-C 6-axis IMU
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_rtc <esp32p4_sw_rtc>`
+     - RX-8025T real-time clock, wake-up timer
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_time_sync <esp32p4_sw_time_sync>`
+     - NTP → system clock and RTC
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_fram <esp32p4_sw_fram>`
+     - 32 KB FRAM (optional)
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_sdcard <esp32p4_sw_sdcard>`
+     - microSD card (4-bit SDMMC)
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_rs232 <esp32p4_sw_rs232>`
+     - 2 x RS232
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_rs485 <esp32p4_sw_rs485>`
+     - RS485 (channel count varies)
+     - 2
+     - 2
+     - 1
+   * - :ref:`p4_modbus <esp32p4_sw_modbus>`
+     - Modbus RTU master / slave
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_can <esp32p4_sw_can>`
+     - CAN 2.0 (TWAI)
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_ext_gpio <esp32p4_sw_ext_gpio>`
+     - Direct ESP32-P4 GPIOs on main connector
+     - --
+     - 4
+     - --
+   * - :ref:`p4_io_expander_070 <esp32p4_sw_io_expander_070>`
+     - PCA9535 I/O expander
+     - --
+     - Yes
+     - --
+   * - :ref:`p4_isolated_io_070 <esp32p4_sw_isolated_io_070>`
+     - 4 isolated inputs + 4 isolated outputs
+     - --
+     - Yes
+     - --
+   * - :ref:`p4_relay_101 <esp32p4_sw_relay_101>`
+     - Relay (COM / NO / NC)
+     - --
+     - --
+     - Yes
+   * - :ref:`p4_ethernet <esp32p4_sw_ethernet>`
+     - 10/100 Ethernet (IP101GRI)
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_wifi <esp32p4_sw_wifi>`
+     - Wi-Fi (ESP32-C6, optional)
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_c6_ota <esp32p4_sw_c6_ota>`
+     - ESP32-C6 firmware update over SDIO
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_ble <esp32p4_sw_ble>`
+     - Bluetooth LE 5.3 (ESP32-C6, optional)
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_ble_gatt_demo <esp32p4_sw_ble_gatt_demo>`
+     - BLE GATT server / client example
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_ble_throughput <esp32p4_sw_ble_throughput>`
+     - BLE speed & link-stability test
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_bthome <esp32p4_sw_bthome>`
+     - BTHome v2 sensor data parser/builder
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_usb_host <esp32p4_sw_usb_host>`
+     - USB 2.0 HS host, 4-port hub
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_4g <esp32p4_sw_4g>`
+     - 4G module (SIM7670G, EC20, optional); eSIM on 070P
+     - Yes
+     - Yes
+     - Yes
+   * - :ref:`p4_gnss <esp32p4_sw_gnss>`
+     - GNSS receiver of the 4G module
+     - Yes
+     - Yes
+     - Yes
+
+Showcase App Pages
+------------------
+
+The Showcase launcher groups test pages for every peripheral; tap a tile to open it. Top buttons toggle the touch click sound and switch between English and Chinese.
+
+.. list-table:: Showcase App Groups
+   :align: center
+   :width: 100%
+   :widths: 28 72
+   :header-rows: 1
+
+   * - Group
+     - Pages
+   * - Display & Input
+     - Display, Touch, Multitouch, Gyroscope, Graphics, Status LED, Sleep, Stress Test, System Info
+   * - Connectivity
+     - Wi-Fi, BLE Scan, BLE Beacon, BLE GATT, BLE Speed, Ethernet, Mobile Data, GPS, USB Host
+   * - Audio & Video
+     - Player, Recorder, Buzzer, Video, Camera, Face Detect
+   * - Industrial I/O
+     - RS232, RS485, Modbus, CAN Bus, Digital I/O (7"), I2C, Relay (10.1"), Clock, SD Card, FRAM
+
+On ``AIO-ESP32P4-101`` (10.1"), the physical **button** (GPIO1) switches the screen off and on and wakes the board from light sleep.
+
+:pagebreak:`True`

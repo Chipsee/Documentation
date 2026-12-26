@@ -1,0 +1,89 @@
+.. _esp32p4_sw_ble_gatt_demo:
+
+BLE GATT Demo (``p4_ble_gatt_demo``)
+------------------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1") — requires :ref:`p4_ble <esp32p4_sw_ble>`
+
+Complete NimBLE peripheral (server) and central (client) example implementing the "Chipsee Demo" GATT service. Test between two boards or with a phone app such as nRF Connect or LightBlue.
+
+.. list-table:: Chipsee Demo GATT Service (UUID ``6c1e0000-5c7a-4f3e-9b1d-2a6b8c4d0e70``)
+   :align: center
+   :width: 100%
+   :widths: 18 22 28 32
+   :header-rows: 1
+
+   * - Characteristic
+     - UUID Suffix
+     - Properties
+     - Format / Behavior
+   * - Counter
+     - ``6c1e0001-…``
+     - Read, Notify
+     - ``uint32`` LE, increments every 1 s
+   * - Message
+     - ``6c1e0002-…``
+     - Write, Write no rsp
+     - UTF-8 text, up to 100 bytes
+   * - Beep
+     - ``6c1e0003-…``
+     - Write
+     - ``uint8``, duration × 10 ms
+
+.. list-table:: ``p4_ble_gatt_demo`` API
+   :align: center
+   :width: 100%
+   :widths: 52 48
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_gatt_demo_services()``
+     - Return service table for ``p4_ble_config_t.gatt_services``
+   * - ``p4_gatt_demo_server_start(name, &cbs, ctx)`` / ``_stop()``
+     - Run peripheral (GATT server) role
+   * - ``p4_gatt_demo_client_scan(found_cb, ctx)``
+     - Scan for boards advertising the service
+   * - ``p4_gatt_demo_client_connect(&peer, &cbs, ctx)``
+     - Connect, exchange MTU, discover, subscribe → ``on_ready``
+   * - ``p4_gatt_demo_client_send_message(text)`` / ``_beep(ms)``
+     - Write characteristic (``on_write_done`` reports RTT)
+   * - ``p4_gatt_demo_client_stop()``
+     - Disconnect or stop scanning
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_ble_gatt_demo``):
+
+.. code-block:: c
+
+   #include <stdio.h>
+   #include "p4_ble.h"
+   #include "p4_ble_gatt_demo.h"
+   #include "p4_board.h"
+
+   // NimBLE host task: keep it short.
+   static void on_message(const char *text, void *ctx)
+   {
+       printf("Got: %s\n", text);
+   }
+
+   void start_peripheral(void)
+   {
+       const p4_ble_config_t config = {
+           .device_name = P4_BOARD_BLE_NAME,
+           .gatt_services = {p4_gatt_demo_services()},
+       };
+       ESP_ERROR_CHECK(p4_ble_init(&config));
+
+       static const p4_gatt_demo_server_callbacks_t cbs = {.on_message = on_message};
+       ESP_ERROR_CHECK(p4_gatt_demo_server_start(P4_BOARD_BLE_NAME, &cbs, NULL));
+   }
+
+On the central board: call ``p4_gatt_demo_client_scan()`` → inside ``found_cb``, call ``p4_gatt_demo_client_connect(peer, ...)`` → inside ``on_ready``, call ``p4_gatt_demo_client_send_message("Hello")``.
+
+**Notes:**
+
+- Reference client call chain in ``gatt_demo_client.c``: ``ble_gap_connect`` → ``ble_gattc_exchange_mtu`` → ``ble_gattc_disc_svc_by_uuid`` → ``ble_gattc_disc_all_chrs`` → ``ble_gattc_disc_all_dscs`` → write ``01 00`` to the CCCD.
+- All callbacks run on the NimBLE host task—never block or call LVGL directly from them.
+- Pairing is disabled (``CONFIG_BT_NIMBLE_SECURITY_ENABLE=n``) and only one central connects at a time. To add encryption, enable SMP and set ``BLE_GATT_CHR_F_*_ENC``.
+
+:pagebreak:`True`

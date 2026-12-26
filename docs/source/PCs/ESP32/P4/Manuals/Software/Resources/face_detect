@@ -1,0 +1,76 @@
+.. _esp32p4_sw_face_detect:
+
+Face Detection (``p4_face_detect``)
+-----------------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1") *(used with a camera frame or any RGB565 buffer)*
+
+Detects faces in an RGB565 image using Espressif's `ESP-DL <https://github.com/espressif/esp-dl>`_ and the ``human_face_detect`` model (MIT licence). On the Showcase app, display refresh is ~35–45 fps, or ~30–35 fps while drawing detection boxes.
+
+**Dependencies:** ESP-DL, PSRAM. Default model is **MSR + MNP** (selected in ``menuconfig`` under *models: human_face_detect*).
+
+.. list-table:: Available ESP-DL Face Detection Models
+   :align: center
+   :width: 100%
+   :widths: 32 22 28 18
+   :header-rows: 1
+
+   * - Model
+     - Input Size
+     - Time on ESP32-P4
+     - mAP50-95
+   * - **MSR + MNP** (default, MIT)
+     - 160 x 120
+     - ~14 ms
+     - 0.37
+   * - ESPDet-Pico 224
+     - 224 x 224
+     - ~50–80 ms
+     - 0.50
+   * - ESPDet-Pico 416
+     - 416 x 416
+     - ~180 ms
+     - 0.60
+
+.. list-table:: ``p4_face_detect`` API
+   :align: center
+   :width: 100%
+   :widths: 48 52
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_face_detect_new(&detect)``
+     - Load the model (takes a few hundred ms)
+   * - ``p4_face_detect_run(detect, rgb565, w, h, faces, max, &count)``
+     - Detect up to ``max`` faces, sorted best score first
+   * - ``p4_face_detect_model_name()``
+     - Return model name, e.g. ``"MSR + MNP"``
+   * - ``p4_face_detect_del(detect)``
+     - Free model resources
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_face_detect``):
+
+.. code-block:: c
+
+   #include "p4_face_detect.h"
+
+   p4_face_detect_handle_t detect;
+   ESP_ERROR_CHECK(p4_face_detect_new(&detect));
+
+   // rgb565: e.g. a 400 x 320 downscaled camera frame
+   p4_face_t faces[P4_FACE_DETECT_MAX_FACES];
+   size_t count = 0;
+   p4_face_detect_run(detect, rgb565, 400, 320, faces, P4_FACE_DETECT_MAX_FACES, &count);
+   for (size_t i = 0; i < count; i++) {
+       printf("face %.2f: %d,%d - %d,%d\n", faces[i].score,
+              faces[i].x1, faces[i].y1, faces[i].x2, faces[i].y2);
+   }
+
+**Notes:**
+
+- Any input size works (scaled internally) and returned coordinates match the passed image dimensions. Smaller inputs scale faster.
+- ``p4_face_detect_run()`` takes tens of milliseconds: run it on its own task (CPU 1 in the Showcase app), never inside the camera callback or LVGL task.
+- Check licence terms before shipping **ESPDet-Pico**: it is trained with `esp-detection <https://github.com/espressif/esp-detection>`_ (Ultralytics YOLO, AGPL-3.0). Custom models can be quantized with `esp-ppq <https://github.com/espressif/esp-ppq>`_ (Apache-2.0).
+
+:pagebreak:`True`

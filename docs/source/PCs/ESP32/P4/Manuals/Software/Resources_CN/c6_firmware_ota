@@ -1,0 +1,102 @@
+.. _esp32p4_sw_cn_c6_ota:
+
+ESP32-C6 固件与 OTA 升级（``p4_c6_ota``）
+-----------------------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）— 已焊接 ESP32-C6 的板卡
+
+通过 ESP-Hosted SDIO 链路直接从 ESP32-P4 更新板载 ESP32-C6 协处理器固件（例如从 microSD 卡读取），无需连接 C6 串口排针。
+
+**编译 C6 固件**\ （在 ``cs-esp32p4/c6_firmware/`` 目录下）：
+
+.. code-block:: bash
+
+   cd c6_firmware
+   idf.py set-target esp32c6
+   idf.py build
+   idf.py merge-bin -o c6-hosted-complete.bin
+
+- **用于 SD 卡 OTA：** 请使用\ **应用镜像** ``c6_firmware/build/eh_cp_wifi_sta.bin``\ （不超过 **1.75 MB**），改名为 ``/sdcard/c6_firmware.bin``。**不要**\ 使用 ``c6-hosted-complete.bin``。
+- **用于串口首次烧录：** 使用完整镜像 ``c6_firmware/build/c6-hosted-complete.bin``。
+
+.. list-table:: ``p4_c6_ota`` API
+   :align: center
+   :width: 100%
+   :widths: 48 52
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_c6_ota_check_file(path, &info)``
+     - 校验文件是否为合法 C6 应用镜像，读取名称、版本与日期
+   * - ``p4_c6_ota_update_from_file(path, progress_cb, ctx)``
+     - 通过 RPC 发送镜像并激活 OTA 槽（1.5 MB 约需 20 秒）
+   * - ``p4_c6_ota_get_running_version(buf, len)``
+     - 查询 C6 当前运行的 ESP-Hosted 版本号（如 ``"3.0.7"``）
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_c6_ota``）：
+
+.. code-block:: c
+
+   #include "esp_system.h"
+   #include "p4_c6_ota.h"
+
+   // 须在启动 Wi-Fi 或蓝牙之前调用，确保 SDIO 空闲。
+   p4_c6_image_info_t info;
+   if (p4_c6_ota_check_file("/sdcard/c6_firmware.bin", &info) == ESP_OK) {
+       printf("%s %s, %u bytes\n", info.project_name, info.version, (unsigned)info.size);
+       if (p4_c6_ota_update_from_file("/sdcard/c6_firmware.bin", NULL, NULL) == ESP_OK) {
+           esp_restart();  // 同步复位 C6 并从新镜像启动
+       }
+   }
+
+**通过 Showcase 升级：** 将 ``eh_cp_wifi_sta.bin`` 拷贝至 ``/sdcard/c6_firmware.bin``，在界面打开 **Wi-Fi → C6 FIRMWARE → Check SD card → Update C6**。板子会重启、经 SDIO 写入镜像（约 20 秒），然后再次重启。
+
+**SDIO OTA 注意事项：**
+
+- 以 1500 字节分块经 ESP-Hosted RPC 写入 C6 非活动 OTA 分区，校验完整后才激活（掉电或拔卡不会影响旧固件）。进度回调约每 32 KB 调用一次。
+- 务必在 Wi-Fi 与蓝牙启动\ **之前**\ 执行 OTA。
+- 激活后若新镜像无法启动，**不会**\ 自动回滚，需通过 C6 串口救砖。
+- ``p4_c6_ota_get_running_version()`` 仅返回 ESP-Hosted 版本号（如 ``"3.0.7"``），无法区分是否编入了蓝牙。
+
+**通过 C6 串口烧录（空白或无法启动的 C6）：**
+
+.. note::
+
+   带外壳的 Panel PC 机型（``PPC-ESP32P4-050``、``PPC-ESP32P4-070``）\ **不对外引出** C6 UART 排针。出厂已预烧录乐鑫官方 ESP-Hosted 固件，请通过 ``p4_c6_ota`` 经 SDIO 进行升级。
+
+在开放式板卡（EPC/AIO）上，将 USB 转串口模块接到 6 针（2 × 3）C6 编程口（与乐鑫 ESP-Prog 线序一致）：
+
+.. list-table:: ESP32-C6 6 针编程排针
+   :align: center
+   :width: 100%
+   :widths: 12 38 12 38
+   :header-rows: 1
+
+   * - 脚号
+     - 信号
+     - 脚号
+     - 信号
+   * - 1
+     - ``C6_CHIP_PU``\ （``EN``）
+     - 2
+     - 不连接
+   * - 3
+     - ``C6_U0TXD``
+     - 4
+     - ``GND``
+   * - 5
+     - ``C6_U0RXD``
+     - 6
+     - ``C6_IO9``
+
+上电时按住/拉低 ``C6_IO9``\ （ESP-Prog 会自动完成），然后执行：
+
+.. code-block:: bash
+
+   python -m esptool --chip esp32c6 -p PORT -b 460800 write-flash \
+          --flash-mode dio --flash-freq 80m --flash-size 4MB 0x0 build/c6-hosted-complete.bin
+
+烧完松开 ``C6_IO9`` 并重新上电。如果因 P4 控制 ``EN`` 导致 C6 无法进入下载模式，请先按板载 **PROG** 键使 P4 进入下载模式再重试。
+
+:pagebreak:`True`

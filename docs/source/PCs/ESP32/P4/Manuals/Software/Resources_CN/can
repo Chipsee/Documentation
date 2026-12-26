@@ -1,0 +1,88 @@
+.. _esp32p4_sw_cn_can:
+
+CAN 总线（``p4_can``）
+----------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）
+
+通过 ESP32-P4 TWAI 控制器（ESP-IDF 6 ``esp_twai`` 驱动）提供经典 CAN 2.0，支持 11 位标准帧、29 位扩展帧及远程帧。
+
+.. list-table:: CAN 硬件（所有板卡共用）
+   :align: center
+   :width: 100%
+   :widths: 26 48 26
+   :header-rows: 1
+
+   * - 项目
+     - 参数
+     - 宏
+   * - 收发器
+     - TI SN65HVD230（3.3 V，高速模式）
+     - —
+   * - CAN TX / RX
+     - GPIO22 / GPIO21
+     - ``P4_CAN_TX_GPIO`` / ``P4_CAN_RX_GPIO``
+   * - 端子
+     - ``CAN_H``、``CAN_L``、``GND``
+     - —
+   * - 终端电阻
+     - **板载未焊——必须外接 120 Ω 电阻**
+     - —
+
+.. important::
+
+   **必须在 CAN_H 与 CAN_L 之间接入 120 Ω 电阻。** 两条总线各有一个 10 kΩ 偏置电阻（分别接 3.3 V 和 GND）。不接 120 Ω 时差分电压约 2 V，收发器会一直判定为显性总线，控制器永远无法检测到空闲，甚至\ **自测模式**\ 也发不出任何帧。接入 120 Ω（或两端均端接为 60 Ω）后压差降至数十毫伏，通信即可恢复正常。
+
+.. list-table:: ``p4_can`` API 与工作模式
+   :align: center
+   :width: 100%
+   :widths: 44 56
+   :header-rows: 1
+
+   * - 函数 / 模式
+     - 作用
+   * - ``p4_can_start(&config, &can)``
+     - 启动 TWAI（默认 500 kbit/s、正常模式、接收队列 32，单实例）
+   * - ``p4_can_send(can, &frame, timeout_ms)``
+     - 发送一帧，发出或失败后返回
+   * - ``p4_can_receive(can, &frame, timeout_ms)``
+     - 从接收队列取出一帧
+   * - ``p4_can_get_status(can, &status)``
+     - 查询错误状态、错误计数与收发帧计数
+   * - ``p4_can_recover(can)``
+     - 从 bus-off 状态恢复
+   * - ``p4_can_stop(can)``
+     - 停止控制器
+   * - ``P4_CAN_MODE_NORMAL``
+     - 常规总线节点（需要至少另一个节点应答 ACK）
+   * - ``P4_CAN_MODE_LISTEN_ONLY``
+     - 只听监控（不发送也不应答；发送返回 ``ESP_ERR_NOT_SUPPORTED``）
+   * - ``P4_CAN_MODE_SELF_TEST``
+     - 单板自测：帧经收发器发出并从 RX 收回，无需 ACK
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_can``）：
+
+.. code-block:: c
+
+   #include "p4_can.h"
+
+   p4_can_config_t config = P4_CAN_DEFAULT_CONFIG();
+   config.bitrate = 250000;  // 例如 125000、250000、500000、1000000
+   p4_can_handle_t can;
+   ESP_ERROR_CHECK(p4_can_start(&config, &can));
+
+   p4_can_frame_t tx = {.id = 0x123, .dlc = 2, .data = {0xAB, 0xCD}};
+   esp_err_t err = p4_can_send(can, &tx, 100);
+
+   p4_can_frame_t rx;
+   if (p4_can_receive(can, &rx, 1000) == ESP_OK) {
+       printf("id 0x%lx, %u bytes\n", (unsigned long)rx.id, rx.dlc);
+   }
+
+**注意事项：**
+
+- 正常模式下每帧都需要对端节点回 ACK。若无应答，控制器重传 3 次后返回 ``ESP_FAIL``\ （或 ``ESP_ERR_TIMEOUT``）并累加发送错误计数。
+- 未配置硬件 ID 滤波，所有标准帧和扩展帧都会进入接收队列；队列满时新帧丢弃并计入 ``status.rx_dropped``。
+- 自测模式仅验证 GPIO、收发器及收发器供电，不检查到外部节点的线缆。
+
+:pagebreak:`True`

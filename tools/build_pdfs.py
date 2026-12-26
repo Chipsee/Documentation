@@ -217,11 +217,18 @@ def fingerprint(page: Path, html: str, files: list[Path]) -> str:
     return digest.hexdigest()
 
 
+def page_lang(info: dict) -> str:
+    if info["html"].endswith(("_CN.html", "-CN.html")) or re.search(r"[\u4e00-\u9fff]", info["title"]):
+        return "zh-CN"
+    return "en"
+
+
 def document(html_dir: Path, info: dict) -> tuple[str, list[Path]]:
     """The print HTML of a manual, and the files it uses."""
     body, toc, image = prepare(html_dir, info["html"])
     env = Environment(loader=FileSystemLoader(ASSETS), autoescape=True)
     html = env.get_template("manual.html.j2").render(
+        lang=page_lang(info),
         title=info["title"],
         subtitle=info["subtitle"],
         revision=info["revision"],

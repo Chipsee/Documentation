@@ -1,0 +1,72 @@
+.. _esp32p4_sw_sdcard:
+
+microSD Card (``p4_sdcard``)
+----------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1")
+
+Mounts a microSD card in 4-bit SDMMC mode at ``/sdcard`` so standard C file I/O (``fopen``, ``fread``, ``fwrite``) can be used. The Showcase app reads ``.avi`` videos for :ref:`p4_video_player <esp32p4_sw_video_player>` and ``c6_firmware.bin`` for :ref:`C6 firmware updates <esp32p4_sw_c6_ota>` from this card.
+
+.. list-table:: microSD Hardware (All Boards)
+   :align: center
+   :width: 100%
+   :widths: 30 70
+   :header-rows: 1
+
+   * - Signal / Item
+     - Value
+   * - CLK / CMD
+     - GPIO43 / GPIO44
+   * - DAT0–DAT3
+     - GPIO39, GPIO40, GPIO41, GPIO42
+   * - IO supply
+     - On-chip LDO channel 4 (enabled on mount)
+   * - Controller
+     - SDMMC slot 0 (slot 1 is reserved for ESP32-C6 Wi-Fi)
+   * - Mount point
+     - ``/sdcard`` (``P4_SDCARD_MOUNT_POINT``)
+
+.. list-table:: ``p4_sdcard`` API
+   :align: center
+   :width: 100%
+   :widths: 40 60
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_sdcard_mount(&sd)``
+     - Enable LDO, init card (20 MHz), mount FAT (never formats)
+   * - ``p4_sdcard_get_card(sd)``
+     - Return ``sdmmc_card_t`` for card info or raw access
+   * - ``p4_sdcard_is_present(sd)``
+     - Query card status (false if removed or swapped)
+   * - ``p4_sdcard_unmount(sd)``
+     - Unmount, release slot and LDO, reset the six pins
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_sdcard``):
+
+.. code-block:: c
+
+   #include <stdio.h>
+   #include "p4_sdcard.h"
+
+   p4_sdcard_handle_t sd;
+   ESP_ERROR_CHECK(p4_sdcard_mount(&sd));
+   sdmmc_card_print_info(stdout, p4_sdcard_get_card(sd));
+
+   FILE *f = fopen(P4_SDCARD_MOUNT_POINT "/hello.txt", "w");
+   if (f != NULL) {
+       fprintf(f, "Hello from the ESP32-P4\n");
+       fclose(f);
+   }
+
+   ESP_ERROR_CHECK(p4_sdcard_unmount(sd));
+
+**Notes:**
+
+- Format cards as **FAT32** (exFAT is disabled by default in ESP-IDF).
+- Up to ``5`` files may be open simultaneously (``max_files``).
+- The slot has **no card-detect switch**; always unmount before removing a card. For hot-plug handling, poll ``p4_sdcard_is_present()`` and unmount/remount on change.
+- When Wi-Fi is active, ``SDMMC host controller already created`` appears in the log—this is expected and harmless because the SD card (slot 0) and ESP32-C6 (slot 1) share the SDMMC host controller.
+
+:pagebreak:`True`

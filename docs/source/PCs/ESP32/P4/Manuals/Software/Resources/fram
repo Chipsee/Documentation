@@ -1,0 +1,71 @@
+.. _esp32p4_sw_fram:
+
+FRAM Storage (``p4_fram``)
+--------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1") — optional hardware
+
+Provides byte-level access to the 32 KB non-volatile ferroelectric RAM (FRAM) on shared I2C0. Unlike flash or EEPROM, FRAM requires no erase cycle and no page-write delay, and endures roughly 10\ :sup:`14` writes—ideal for frequently updated counters, run-time logs, or last machine state.
+
+.. list-table:: FRAM Hardware
+   :align: center
+   :width: 100%
+   :widths: 30 44 26
+   :header-rows: 1
+
+   * - Item
+     - Value
+     - Macro
+   * - Chip
+     - Infineon FM24W256
+     - —
+   * - I2C bus
+     - I2C0 (SDA GPIO7, SCL GPIO8), 400 kHz
+     - —
+   * - I2C address
+     - ``0x50`` (A0–A2 tied low, WP tied low)
+     - ``P4_FRAM_I2C_ADDRESS``
+   * - Capacity
+     - 32768 bytes (``0x0000``–``0x7FFF``)
+     - ``P4_FRAM_SIZE``
+
+.. list-table:: ``p4_fram`` API
+   :align: center
+   :width: 100%
+   :widths: 45 55
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_fram_new(bus, &fram)``
+     - Probe ``0x50`` (``ESP_ERR_NOT_FOUND`` if absent) and attach
+   * - ``p4_fram_read(fram, addr, buf, len)``
+     - Read ``len`` bytes starting at ``addr``
+   * - ``p4_fram_write(fram, addr, data, len)``
+     - Write ``len`` bytes at ``addr`` (non-volatile on return)
+   * - ``p4_fram_del(fram)``
+     - Detach from the I2C bus
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_fram``):
+
+.. code-block:: c
+
+   #include "p4_fram.h"
+
+   // bus: shared I2C0 master bus handle created once in app_main
+   p4_fram_handle_t fram;
+   ESP_ERROR_CHECK(p4_fram_new(bus, &fram));
+
+   // Boot counter: read, increment, write back immediately.
+   uint32_t boots;
+   ESP_ERROR_CHECK(p4_fram_read(fram, 0x0000, &boots, sizeof(boots)));
+   boots++;
+   ESP_ERROR_CHECK(p4_fram_write(fram, 0x0000, &boots, sizeof(boots)));
+
+**Notes:**
+
+- No page boundaries apply; reads/writes outside ``0x0000``–``0x7FFF`` return ``ESP_ERR_INVALID_ARG``. At 400 kHz, throughput is about 40 KB/s.
+- Uninitialized chips contain random bytes. Include a magic value and CRC with stored records to detect fresh memory.
+- All calls are mutex-protected and safe to share across tasks.
+
+:pagebreak:`True`

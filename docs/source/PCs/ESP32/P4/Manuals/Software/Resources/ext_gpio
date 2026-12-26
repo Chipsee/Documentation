@@ -1,0 +1,78 @@
+.. _esp32p4_sw_ext_gpio:
+
+Direct External GPIOs (``p4_ext_gpio``)
+---------------------------------------
+
+**Supported Devices:** EPC-ESP32P4-070 (7") **only** (not available on 050 or 101)
+
+Thin wrapper over the ESP-IDF GPIO driver for the four direct ESP32-P4 GPIOs brought out on the main connector of the 7" board.
+
+.. warning::
+
+   Each pin has only a 0 Ω series resistor and an ESD diode to GND—it is a raw **3.3 V ESP32-P4 GPIO, not 5 V tolerant**, with no galvanic isolation or current limiting. Drive relays, motors, or heavier loads through a transistor or driver IC.
+
+.. list-table:: Main Connector GPIO Pins (EPC-ESP32P4-070)
+   :align: center
+   :width: 100%
+   :widths: 44 28 28
+   :header-rows: 1
+
+   * - Name / Signal
+     - ESP32-P4 Pin
+     - Connector Pin
+   * - ``P4_EXT_GPIO_1``
+     - GPIO23
+     - 13
+   * - ``P4_EXT_GPIO_2``
+     - GPIO27
+     - 14
+   * - ``P4_EXT_GPIO_3``
+     - GPIO32
+     - 15
+   * - ``P4_EXT_GPIO_4``
+     - GPIO1
+     - 16
+   * - Power out (5 V; 3.3 V on request)
+     - —
+     - 1
+   * - GND
+     - —
+     - 2
+
+On **EPC-ESP32P4-050** and **AIO-ESP32P4-101**, ``P4_EXT_GPIO_COUNT`` is ``0`` and every function returns ``ESP_ERR_INVALID_ARG``.
+
+.. list-table:: ``p4_ext_gpio`` API
+   :align: center
+   :width: 100%
+   :widths: 44 56
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_ext_gpio_config(pin, mode)``
+     - Configure floating, pull-up, pull-down input, or push-pull output (starts low)
+   * - ``p4_ext_gpio_set_level(pin, high)``
+     - Drive an output pin high or low
+   * - ``p4_ext_gpio_get_level(pin, &high)``
+     - Read current level (inputs and outputs)
+   * - ``p4_ext_gpio_reset(pin)``
+     - Reset the pin back to its default state
+   * - ``p4_ext_gpio_num(pin)``
+     - Return ESP32-P4 GPIO number (for LEDC PWM, PCNT, interrupts, etc.)
+   * - ``p4_ext_gpio_connector_pin(pin)``
+     - Return the physical connector pin number
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_ext_gpio``):
+
+.. code-block:: c
+
+   #include "p4_ext_gpio.h"
+
+   ESP_ERROR_CHECK(p4_ext_gpio_config(P4_EXT_GPIO_1, P4_EXT_GPIO_MODE_OUTPUT));
+   ESP_ERROR_CHECK(p4_ext_gpio_set_level(P4_EXT_GPIO_1, true));
+
+   ESP_ERROR_CHECK(p4_ext_gpio_config(P4_EXT_GPIO_2, P4_EXT_GPIO_MODE_INPUT_PULLUP));
+   bool level;
+   ESP_ERROR_CHECK(p4_ext_gpio_get_level(P4_EXT_GPIO_2, &level));
+
+:pagebreak:`True`

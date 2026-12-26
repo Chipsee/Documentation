@@ -1,0 +1,128 @@
+.. _esp32p4_sw_cn_lvgl:
+
+LVGL 9 图形界面（``p4_lvgl``）
+------------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）
+
+在板载屏幕与触摸屏上运行 LVGL 9。**依赖：** ``p4_display``、``p4_touch``\ （7 寸另需 ``p4_io_expander_070``）、共享 I2C0 总线、PSRAM。
+
+调用一次 ``p4_lvgl_start()`` 会按顺序完成以下操作：
+
+1. 在 7 寸板上初始化 PCA9535 IO 扩展芯片（触摸复位在其上）。
+2. 启动 ``p4_display`` 并探测 ``p4_touch``\ （未检测到触摸时打印已扫描到的 I2C 地址并继续运行）。
+3. 创建 LVGL 显示与触摸输入设备，并在内部 RAM 分配两个绘制缓冲区。
+4. 启动 2 ms ``esp_timer`` 心跳定时器及运行 ``lv_timer_handler()`` 的 ``lvgl`` 任务。
+
+在 5 寸和 10.1 寸竖屏上，LVGL 按横屏渲染，再由 ESP32-P4 **PPA**\ （2D 硬件加速器）将刷新区域旋转写入面板帧缓冲。
+
+.. list-table:: 各板型 LVGL 方向与界面尺寸
+   :align: center
+   :width: 100%
+   :widths: 27 25 18 30
+   :header-rows: 1
+
+   * - 板型
+     - 原生面板
+     - 界面尺寸
+     - ``P4_LVGL_DEFAULT_ROTATION``
+   * - EPC-ESP32P4-050（5 寸）
+     - 720 x 1280 竖屏
+     - 1280 x 720
+     - ``LV_DISPLAY_ROTATION_90``\ （翻转：270）
+   * - EPC-ESP32P4-070（7 寸）
+     - 1024 x 600 横屏
+     - 1024 x 600
+     - ``LV_DISPLAY_ROTATION_0``\ （翻转：180）
+   * - AIO-ESP32P4-101（10.1 寸）
+     - 800 x 1280 竖屏
+     - 1280 x 800
+     - ``LV_DISPLAY_ROTATION_270``\ （翻转：90）
+
+.. list-table:: ``p4_lvgl`` API
+   :align: center
+   :width: 100%
+   :widths: 44 56
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_lvgl_start(bus, &gui)``
+     - 以默认方向启动（常驻运行）
+   * - ``p4_lvgl_start_with_config(bus, &config, &gui)``
+     - 使用自定义 ``config.rotation`` 启动（例如倒装）
+   * - ``p4_lvgl_lock(gui, timeout_ms)`` / ``p4_lvgl_unlock(gui)``
+     - 递归互斥锁；在 ``lvgl`` 任务之外调用 LVGL 时必须加锁
+   * - ``p4_lvgl_set_backlight(gui, percent)``
+     - 设置背光亮度（0–100%）
+   * - ``p4_lvgl_set_rotation(gui, rotation)``
+     - 运行时将界面旋转 180°（或恢复）
+   * - ``p4_lvgl_has_touch(gui)``
+     - 启动时是否检测到触摸芯片
+   * - ``p4_lvgl_get_touch_points(gui, pts, &n, max)``
+     - 获取 UI 坐标系下的全部触点（多点触控）
+   * - ``p4_lvgl_direct_begin/draw/end(gui, ...)``
+     - 暂停 LVGL 并直接绘制 RGB565 帧（视频、摄像头）
+   * - ``p4_lvgl_restart_display(gui)``
+     - 浅睡眠唤醒后重建 DSI 链路（需在直绘模式下调用）
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_lvgl``；``sdkconfig.defaults``：``CONFIG_SPIRAM=y``、``CONFIG_LV_USE_CLIB_MALLOC=y``）：
+
+.. code-block:: c
+
+   #include "driver/i2c_master.h"
+   #include "p4_lvgl.h"
+
+   // 在 lvgl 任务内执行（已持有锁），可直接操作控件。
+   static void clicked_cb(lv_event_t *e)
+   {
+       lv_label_set_text(lv_event_get_user_data(e), "Clicked!");
+   }
+
+   void app_main(void)
+   {
+       const i2c_master_bus_config_t bus_config = {
+           .i2c_port = I2C_NUM_0,
+           .sda_io_num = GPIO_NUM_7,
+           .scl_io_num = GPIO_NUM_8,
+           .clk_source = I2C_CLK_SRC_DEFAULT,
+           .glitch_ignore_cnt = 7,
+           .flags.enable_internal_pullup = true,
+       };
+       i2c_master_bus_handle_t bus;
+       ESP_ERROR_CHECK(i2c_new_master_bus(&bus_config, &bus));
+
+       p4_lvgl_handle_t gui;
+       ESP_ERROR_CHECK(p4_lvgl_start(bus, &gui));
+
+       // app_main 不是 lvgl 任务，调用 LVGL 前需加锁。
+       p4_lvgl_lock(gui, UINT32_MAX);
+       lv_obj_t *button = lv_button_create(lv_screen_active());
+       lv_obj_center(button);
+       lv_obj_t *label = lv_label_create(button);
+       lv_label_set_text(label, "Press me");
+       lv_obj_add_event_cb(button, clicked_cb, LV_EVENT_CLICKED, label);
+       p4_lvgl_unlock(gui);
+
+       p4_lvgl_set_backlight(gui, 80);  // 初始背光关闭
+   }
+
+**运行时 180° 翻转：**
+
+.. code-block:: c
+
+   lv_display_rotation_t r = p4_lvgl_get_rotation(gui);
+   p4_lvgl_set_rotation(gui, r == P4_LVGL_DEFAULT_ROTATION ? P4_LVGL_FLIPPED_ROTATION
+                                                           : P4_LVGL_DEFAULT_ROTATION);
+
+运行时仅支持 180° 翻转（UI 尺寸不变，触摸方向自动跟随）；在横屏与竖屏之间切换会返回 ``ESP_ERR_INVALID_ARG``。
+
+**注意事项：**
+
+- **加锁规则：** LVGL 回调本身已持锁执行。其他任务访问 LVGL 必须用 ``p4_lvgl_lock()`` / ``p4_lvgl_unlock()`` 包裹，且持锁期间勿执行耗时操作。
+- **多点触控：** LVGL 默认输入设备只取首个触点；需要全部触点请调用 ``p4_lvgl_get_touch_points()``。
+- **PPA 刷新：** 两个内部 RAM 缓冲区各存 32 行全宽像素（局部刷新）。旋转区域会对齐到 64 x 32 块以保证 PPA 稳定；若单次 PPA 超时 200 ms，本次启动将回退到 CPU 旋转。
+- **直绘模式：** ``p4_lvgl_direct_begin()`` 刷完待绘制内容（调用任务栈建议 ≥8 KB）、暂停 LVGL 并清屏；``p4_lvgl_direct_draw()`` 通过 PPA 拷贝 DMA 内存中的 RGB565 帧（64 x 32 对齐坐标最快）；``p4_lvgl_direct_end()`` 恢复 LVGL 并重绘当前屏幕。
+- **Flash 加密：** 启用 Flash 加密后 PPA 无法访问 PSRAM 缓冲，此时需使用旋转角度 ``0``。
+
+:pagebreak:`True`

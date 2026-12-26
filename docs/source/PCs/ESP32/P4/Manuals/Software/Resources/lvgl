@@ -1,0 +1,128 @@
+.. _esp32p4_sw_lvgl:
+
+LVGL 9 Graphics (``p4_lvgl``)
+-----------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1")
+
+Runs LVGL 9 on the board's display and touch panel. **Dependencies:** ``p4_display``, ``p4_touch`` (and ``p4_io_expander_070`` on 7"), shared I2C0 bus, PSRAM.
+
+A single call to ``p4_lvgl_start()`` executes these steps in order:
+
+1. On the 7" board, initializes the PCA9535 I/O expander (which carries touch reset).
+2. Starts ``p4_display`` and probes ``p4_touch`` (if no touch controller responds, logs a warning with detected I2C addresses and continues).
+3. Creates the LVGL display and touch input device with two draw buffers in internal RAM.
+4. Starts a 2 ms ``esp_timer`` tick source and an ``lvgl`` task running ``lv_timer_handler()``.
+
+On the 5" and 10.1" portrait panels, LVGL renders in landscape and the ESP32-P4 **PPA** (2D hardware accelerator) rotates each refreshed region directly into the panel frame buffer.
+
+.. list-table:: LVGL Orientation and UI Size by Board
+   :align: center
+   :width: 100%
+   :widths: 27 25 18 30
+   :header-rows: 1
+
+   * - Board
+     - Native Panel
+     - UI Size
+     - ``P4_LVGL_DEFAULT_ROTATION``
+   * - EPC-ESP32P4-050 (5")
+     - 720 x 1280 portrait
+     - 1280 x 720
+     - ``LV_DISPLAY_ROTATION_90`` (flipped: 270)
+   * - EPC-ESP32P4-070 (7")
+     - 1024 x 600 landscape
+     - 1024 x 600
+     - ``LV_DISPLAY_ROTATION_0`` (flipped: 180)
+   * - AIO-ESP32P4-101 (10.1")
+     - 800 x 1280 portrait
+     - 1280 x 800
+     - ``LV_DISPLAY_ROTATION_270`` (flipped: 90)
+
+.. list-table:: ``p4_lvgl`` API
+   :align: center
+   :width: 100%
+   :widths: 44 56
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_lvgl_start(bus, &gui)``
+     - Start with default rotation (runs for app lifetime)
+   * - ``p4_lvgl_start_with_config(bus, &config, &gui)``
+     - Start with custom ``config.rotation`` (e.g. upside-down mounting)
+   * - ``p4_lvgl_lock(gui, timeout_ms)`` / ``p4_lvgl_unlock(gui)``
+     - Recursive mutex required around LVGL calls outside the ``lvgl`` task
+   * - ``p4_lvgl_set_backlight(gui, percent)``
+     - Set backlight brightness (0–100%)
+   * - ``p4_lvgl_set_rotation(gui, rotation)``
+     - Rotate UI 180° at runtime (or back)
+   * - ``p4_lvgl_has_touch(gui)``
+     - Whether a touch controller was detected at start
+   * - ``p4_lvgl_get_touch_points(gui, pts, &n, max)``
+     - Read all touch contacts (multi-touch) in UI coordinates
+   * - ``p4_lvgl_direct_begin/draw/end(gui, ...)``
+     - Pause LVGL and draw RGB565 frames directly (video, camera)
+   * - ``p4_lvgl_restart_display(gui)``
+     - Rebuild DSI link after light sleep (call in direct mode)
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_lvgl``; ``sdkconfig.defaults``: ``CONFIG_SPIRAM=y``, ``CONFIG_LV_USE_CLIB_MALLOC=y``):
+
+.. code-block:: c
+
+   #include "driver/i2c_master.h"
+   #include "p4_lvgl.h"
+
+   // Runs inside the lvgl task (lock already held): modify widgets directly.
+   static void clicked_cb(lv_event_t *e)
+   {
+       lv_label_set_text(lv_event_get_user_data(e), "Clicked!");
+   }
+
+   void app_main(void)
+   {
+       const i2c_master_bus_config_t bus_config = {
+           .i2c_port = I2C_NUM_0,
+           .sda_io_num = GPIO_NUM_7,
+           .scl_io_num = GPIO_NUM_8,
+           .clk_source = I2C_CLK_SRC_DEFAULT,
+           .glitch_ignore_cnt = 7,
+           .flags.enable_internal_pullup = true,
+       };
+       i2c_master_bus_handle_t bus;
+       ESP_ERROR_CHECK(i2c_new_master_bus(&bus_config, &bus));
+
+       p4_lvgl_handle_t gui;
+       ESP_ERROR_CHECK(p4_lvgl_start(bus, &gui));
+
+       // app_main is not the lvgl task: lock before calling LVGL.
+       p4_lvgl_lock(gui, UINT32_MAX);
+       lv_obj_t *button = lv_button_create(lv_screen_active());
+       lv_obj_center(button);
+       lv_obj_t *label = lv_label_create(button);
+       lv_label_set_text(label, "Press me");
+       lv_obj_add_event_cb(button, clicked_cb, LV_EVENT_CLICKED, label);
+       p4_lvgl_unlock(gui);
+
+       p4_lvgl_set_backlight(gui, 80);  // backlight starts off
+   }
+
+**Flipping 180° at runtime:**
+
+.. code-block:: c
+
+   lv_display_rotation_t r = p4_lvgl_get_rotation(gui);
+   p4_lvgl_set_rotation(gui, r == P4_LVGL_DEFAULT_ROTATION ? P4_LVGL_FLIPPED_ROTATION
+                                                           : P4_LVGL_DEFAULT_ROTATION);
+
+Only 180° flips are supported at runtime (UI dimensions remain unchanged and touch follows automatically); switching between landscape and portrait returns ``ESP_ERR_INVALID_ARG``.
+
+**Notes:**
+
+- **Locking:** LVGL callbacks run with the recursive lock held. All other tasks must wrap LVGL calls in ``p4_lvgl_lock()`` / ``p4_lvgl_unlock()`` and avoid slow operations while holding it.
+- **Multi-touch:** LVGL's input device uses only the first contact. Use ``p4_lvgl_get_touch_points()`` for all contacts in rotated UI coordinates.
+- **PPA refresh:** Each of the two internal-RAM draw buffers holds 32 full-width rows (partial refresh). Rotated regions are rounded to 64 x 32 blocks for reliable PPA operation; if a PPA call exceeds 200 ms, the driver falls back to CPU rotation for that boot.
+- **Direct drawing:** ``p4_lvgl_direct_begin()`` flushes pending LVGL draws (caller task needs at least 8 KB stack), pauses LVGL, and clears the screen. ``p4_lvgl_direct_draw()`` copies a DMA-capable RGB565 frame via PPA (64 x 32 aligned coordinates are fastest). ``p4_lvgl_direct_end()`` resumes LVGL and redraws the active screen.
+- **Flash encryption:** When flash encryption is enabled, the PPA cannot access PSRAM buffers; use rotation ``0``.
+
+:pagebreak:`True`

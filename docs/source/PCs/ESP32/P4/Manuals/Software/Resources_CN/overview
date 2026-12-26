@@ -1,0 +1,253 @@
+概述
+====
+
+``cs-esp32p4`` 仓库提供 Chipsee ESP32-P4 系列板卡的示例固件与可复用 ESP-IDF 驱动组件。一个 ESP-IDF 工程可以编译全部三种板型：
+
+- **Showcase 演示程序**\ （``main/``）：触摸界面，每个板上功能对应一个页面，用于试用硬件与查看可运行代码。
+- **组件**\ （``components/p4_*``）：每个功能一个独立驱动，各自附带 README（硬件、引脚、API、示例）。把需要的组件复制到自己的工程即可使用。
+
+ESP32-P4 是主处理器；板载 ESP32-C6 协处理器（选配）通过 SDIO 提供 Wi-Fi 和低功耗蓝牙（BLE）。
+
+.. list-table:: ``cs-esp32p4`` 支持的板型
+   :align: center
+   :width: 100%
+   :widths: 28 24 20 28
+   :header-rows: 1
+
+   * - 板型
+     - 屏幕
+     - 界面尺寸
+     - 选择方式
+   * - EPC-ESP32P4-050
+     - 5 寸 MIPI-DSI
+     - 1280 x 720
+     - ``CONFIG_P4_BOARD_050``
+   * - EPC-ESP32P4-070
+     - 7 寸 MIPI-DSI
+     - 1024 x 600
+     - ``CONFIG_P4_BOARD_070``
+   * - AIO-ESP32P4-101
+     - 10.1 寸 MIPI-DSI
+     - 1280 x 800
+     - ``CONFIG_P4_BOARD_101``
+
+.. note::
+
+   - **带壳 PPC 机型说明**：``PPC-ESP32P4-050`` 与 ``PPC-ESP32P4-070`` 为 050 和 070 板卡的带外壳版本（不对外引出 ESP32-C6 串口排针，也不对外引出摄像头接口；``PPC-ESP32P4-070`` / 070P 支持选配 eSIM）。
+   - **固件源码获取**：下单后即可获得源码访问权限。如尚未开通仓库权限，请发送邮件至 |email|_ 并附上订单号与用户名。
+
+组件一览
+--------
+
+.. list-table:: 组件与板型支持矩阵
+   :align: center
+   :width: 100%
+   :widths: 25 48 9 9 9
+   :header-rows: 1
+
+   * - 组件
+     - 硬件 / 功能
+     - 050
+     - 070
+     - 101
+   * - :ref:`p4_board <esp32p4_sw_cn_board>`
+     - 选择板子、引脚宏
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_display <esp32p4_sw_cn_display>`
+     - MIPI-DSI 液晶屏、背光
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_touch <esp32p4_sw_cn_touch>`
+     - GT911 电容触摸
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_lvgl <esp32p4_sw_cn_lvgl>`
+     - 屏幕 + 触摸上的 LVGL 9
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_camera <esp32p4_sw_cn_camera>`
+     - MIPI-CSI 摄像头接口（选配；SC2336、OV5647）
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_face_detect <esp32p4_sw_cn_face_detect>`
+     - 人脸检测（ESP-DL）
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_video_player <esp32p4_sw_cn_video_player>`
+     - MJPEG AVI 播放器，硬件 JPEG
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_audio <esp32p4_sw_cn_audio>`
+     - ES8389 编解码、喇叭、耳麦
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_audio_player <esp32p4_sw_cn_audio_player>`
+     - 播放嵌入的 WAV
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_audio_recorder <esp32p4_sw_cn_audio_recorder>`
+     - 麦克风录音
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_buzzer <esp32p4_sw_cn_buzzer>`
+     - 5 V 有源蜂鸣器
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_status_led <esp32p4_sw_cn_status_led>`
+     - 红绿状态灯
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_gyro <esp32p4_sw_cn_gyro>`
+     - LSM6DS3TR-C 六轴 IMU
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_rtc <esp32p4_sw_cn_rtc>`
+     - RX-8025T 实时时钟、定时唤醒
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_time_sync <esp32p4_sw_cn_time_sync>`
+     - NTP → 系统时钟和 RTC
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_fram <esp32p4_sw_cn_fram>`
+     - 32 KB FRAM（选配）
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_sdcard <esp32p4_sw_cn_sdcard>`
+     - microSD 卡（4 位 SDMMC）
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_rs232 <esp32p4_sw_cn_rs232>`
+     - 2 路 RS232
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_rs485 <esp32p4_sw_cn_rs485>`
+     - RS485（路数因板型而异）
+     - 2
+     - 2
+     - 1
+   * - :ref:`p4_modbus <esp32p4_sw_cn_modbus>`
+     - Modbus RTU 主站 / 从站
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_can <esp32p4_sw_cn_can>`
+     - CAN 2.0（TWAI）
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_ext_gpio <esp32p4_sw_cn_ext_gpio>`
+     - 引到主接口上的直连 GPIO
+     - --
+     - 4
+     - --
+   * - :ref:`p4_io_expander_070 <esp32p4_sw_cn_io_expander_070>`
+     - PCA9535 IO 扩展芯片
+     - --
+     - ✓
+     - --
+   * - :ref:`p4_isolated_io_070 <esp32p4_sw_cn_isolated_io_070>`
+     - 4 路隔离输入 + 4 路隔离输出
+     - --
+     - ✓
+     - --
+   * - :ref:`p4_relay_101 <esp32p4_sw_cn_relay_101>`
+     - 继电器（COM / NO / NC）
+     - --
+     - --
+     - ✓
+   * - :ref:`p4_ethernet <esp32p4_sw_cn_ethernet>`
+     - 10/100 以太网（IP101GRI）
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_wifi <esp32p4_sw_cn_wifi>`
+     - Wi-Fi（ESP32-C6，选配）
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_c6_ota <esp32p4_sw_cn_c6_ota>`
+     - 通过 SDIO 升级 ESP32-C6 固件
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_ble <esp32p4_sw_cn_ble>`
+     - 低功耗蓝牙 BLE 5.3（ESP32-C6，选配）
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_ble_gatt_demo <esp32p4_sw_cn_ble_gatt_demo>`
+     - BLE GATT 服务端 / 客户端示例
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_ble_throughput <esp32p4_sw_cn_ble_throughput>`
+     - BLE 速率与链路稳定性测试
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_bthome <esp32p4_sw_cn_bthome>`
+     - BTHome v2 传感器数据解析/构造
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_usb_host <esp32p4_sw_cn_usb_host>`
+     - USB 2.0 高速主机，4 口 Hub
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_4g <esp32p4_sw_cn_4g>`
+     - 4G 模块（SIM7670G、EC20，选配；070P 支持 eSIM）
+     - ✓
+     - ✓
+     - ✓
+   * - :ref:`p4_gnss <esp32p4_sw_cn_gnss>`
+     - 4G 模块内置 GNSS 定位
+     - ✓
+     - ✓
+     - ✓
+
+Showcase 演示页面
+-----------------
+
+Showcase 首页将各外设测试页面按功能分组，点击即可进入。右上角按钮用于开关触摸提示音及切换语言（English / 中文）。
+
+.. list-table:: Showcase 页面分组
+   :align: center
+   :width: 100%
+   :widths: 28 72
+   :header-rows: 1
+
+   * - 分组
+     - 页面
+   * - Display & Input
+     - Display、Touch、Multitouch、Gyroscope、Graphics、Status LED、Sleep、Stress Test、System Info
+   * - Connectivity
+     - Wi-Fi、BLE Scan、BLE Beacon、BLE GATT、BLE Speed、Ethernet、Mobile Data、GPS、USB Host
+   * - Audio & Video
+     - Player、Recorder、Buzzer、Video、Camera、Face Detect
+   * - Industrial I/O
+     - RS232、RS485、Modbus、CAN Bus、Digital I/O（7 寸）、I2C、Relay（10.1 寸）、Clock、SD Card、FRAM
+
+在 ``AIO-ESP32P4-101``\ （10.1 寸）上，板载物理\ **按键**\ （GPIO1）可用于关屏 / 亮屏以及从浅睡眠唤醒。
+
+:pagebreak:`True`

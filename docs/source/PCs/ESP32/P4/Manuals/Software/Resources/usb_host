@@ -1,0 +1,80 @@
+.. _esp32p4_sw_usb_host:
+
+USB Host & Hub (``p4_usb_host``)
+--------------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1")
+
+Initializes the ESP32-P4 USB 2.0 High-Speed host stack through the onboard Microchip USB2514B 4-port hub (5 V always on on Type-A ports; no reset GPIO) and tracks attached USB devices.
+
+.. list-table:: USB Hub Port Mapping by Board
+   :align: center
+   :width: 100%
+   :widths: 16 42 42
+   :header-rows: 1
+
+   * - Hub Port
+     - EPC-ESP32P4-050 (5")
+     - EPC-ESP32P4-070 (7") & AIO-ESP32P4-101 (10.1")
+   * - 1
+     - Internal header (not fitted)
+     - Type-A 1
+   * - 2
+     - 4G module socket
+     - Type-A 2
+   * - 3
+     - Type-A 1
+     - 4G module socket
+   * - 4
+     - Type-A 2
+     - Internal header (not fitted)
+
+.. list-table:: ``p4_usb_host`` API
+   :align: center
+   :width: 100%
+   :widths: 48 52
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_usb_host_start()``
+     - Install USB Host Library and power the hub (call once)
+   * - ``p4_usb_host_start_with_config(&config)``
+     - Same, with ``pre_enum_cb`` to register class drivers before enumeration
+   * - ``p4_usb_host_get_status(&status)``
+     - List connected devices (port, speed, VID/PID, class, strings)
+   * - ``p4_usb_host_reenumerate()``
+     - Power-cycle root port for 100 ms to re-enumerate devices
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_usb_host``):
+
+Add to ``sdkconfig.defaults``:
+
+.. code-block:: ini
+
+   CONFIG_USB_HOST_HUBS_SUPPORTED=y
+   CONFIG_USB_HOST_CONTROL_TRANSFER_MAX_SIZE=1024
+
+.. code-block:: c
+
+   #include "p4_usb_host.h"
+
+   ESP_ERROR_CHECK(p4_usb_host_start());
+   vTaskDelay(pdMS_TO_TICKS(3000));  // wait for hub enumeration
+
+   static p4_usb_host_status_t st;   // large struct: keep off the stack
+   ESP_ERROR_CHECK(p4_usb_host_get_status(&st));
+   for (size_t i = 0; i < st.device_count; i++) {
+       const p4_usb_host_device_status_t *d = &st.devices[i];
+       printf("hub port %u: %04x:%04x %s\n", d->parent_hub_port, d->vid, d->pid, d->product);
+   }
+
+**Notes:**
+
+- **High-Speed devices only behind the hub:** ``espressif/usb`` 1.5 lacks hub Transaction Translator (TT) support, so Full/Low-Speed devices behind the hub (most keyboards and mice) are rejected. USB 3.x flash drives work normally at USB 2.0 High-Speed.
+- Register class drivers that must observe enumeration (such as the 4G driver) inside ``pre_enum_cb``, or call ``p4_usb_host_reenumerate()`` afterwards.
+- Do **not** install the USB Host Library a second time; other class drivers attach as clients.
+- ``E (...) USBH: Dev 1 EP 0 STALL`` at boot is harmless (device 1 is the hub, which lacks string descriptors).
+- Call ``p4_usb_host_start()`` once from a task; it runs until reboot.
+
+:pagebreak:`True`

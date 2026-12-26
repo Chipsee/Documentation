@@ -1,0 +1,93 @@
+.. _esp32p4_sw_cn_rs485:
+
+RS485（``p4_rs485``）
+---------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸，**2 路**）、EPC-ESP32P4-070（7 寸，**2 路**）、AIO-ESP32P4-101（10.1 寸，**1 路**）
+
+通过板载 MAX3485 收发器驱动半双工 RS485，采用\ **硬件自动切换方向**\ （TX 为低时 MOSFET 使能发送，空闲为高时 2.4 kΩ 失效保护偏置电阻将总线保持在接收状态），无需 RTS 方向引脚。板上未焊 120 Ω 终端电阻，请在总线两端自行添加。
+
+Modbus RTU 协议请参见 :ref:`p4_modbus <esp32p4_sw_cn_modbus>`。
+
+.. list-table:: 各板型 RS485 通道（``P4_BOARD_RS485_CHANNELS``）
+   :align: center
+   :width: 100%
+   :widths: 15 24 10 11 11 29
+   :header-rows: 1
+
+   * - 通道
+     - 端子
+     - UART
+     - TX
+     - RX
+     - 配置宏 / 适用板型
+   * - RS485_3
+     - ``RS485_3+``\ （A）、``RS485_3-``\ （B）
+     - UART3
+     - GPIO5
+     - GPIO4
+     - ``P4_RS485_3_DEFAULT_CONFIG()``\ （全部板型）
+   * - RS485_4
+     - ``RS485_4+``\ （A）、``RS485_4-``\ （B）
+     - UART4
+     - GPIO48
+     - GPIO47
+     - ``P4_RS485_4_DEFAULT_CONFIG()``\ （仅 050 与 070）
+
+在 **AIO-ESP32P4-101** 上无 RS485_4，``p4_rs485_new()`` 会返回 ``ESP_ERR_NOT_SUPPORTED``。5 寸与 7 寸板支持两路同时打开。
+
+.. list-table:: ``p4_rs485`` API
+   :align: center
+   :width: 100%
+   :widths: 52 48
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_rs485_new(&config, &rs485)``
+     - 打开通道（默认 115200 8N1）
+   * - ``p4_rs485_write(rs485, data, len, timeout_ms, &written)``
+     - 发送并等待最后一个比特发出、回到接收状态
+   * - ``p4_rs485_read(rs485, buf, len, timeout_ms, &read)``
+     - 最多等待 ``timeout_ms``，返回收到的最多 ``len`` 字节
+   * - ``p4_rs485_transceive(rs485, req, req_len, resp, resp_len, timeout_ms, &result)``
+     - 清空接收缓冲、发送 ``req``、严格等待 ``resp_len`` 字节（不足返回 ``ESP_ERR_TIMEOUT``）
+   * - ``p4_rs485_del(rs485)``
+     - 关闭通道并保持 TX 为高（接收态）
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_rs485``）：
+
+.. code-block:: c
+
+   #include "p4_rs485.h"
+
+   p4_rs485_config_t config = P4_RS485_3_DEFAULT_CONFIG();
+   config.baud_rate = 9600;  // 可选：修改波特率、校验位、停止位
+   p4_rs485_handle_t rs485;
+   ESP_ERROR_CHECK(p4_rs485_new(&config, &rs485));
+
+   const uint8_t request[] = {0x01, 0x02, 0x03};
+   uint8_t reply[8];
+   p4_rs485_transaction_result_t result;
+   esp_err_t err = p4_rs485_transceive(rs485, request, sizeof(request),
+                                       reply, sizeof(reply), 500, &result);
+   if (err == ESP_ERR_TIMEOUT) {
+       printf("only %u of %u bytes received\n",
+              (unsigned)result.received, (unsigned)sizeof(reply));
+   }
+
+   ESP_ERROR_CHECK(p4_rs485_del(rs485));
+
+**回显测试：**
+
+将 ``RS485_3+``\ （A）、``RS485_3-``\ （B）和 ``GND`` 接到对方设备（``115200 8N1``，原样回发收到的每个字节）。Showcase 会发送 256 个单字节请求。如超时请对调 A 和 B；关闭对方设备应确认测试失败。
+
+**注意事项：**
+
+- 保持 UART 为 ``UART_MODE_UART``\ （``p4_rs485`` 已默认如此）；``UART_MODE_RS485_HALF_DUPLEX`` 需要 RTS 方向脚，本硬件没有。
+- 务必连接设备间的信号地 ``GND``。不同厂商对 A/B 命名可能相反，收不到数据时先对调 A/B。
+- ``p4_rs485_transceive()`` 会在发送前丢弃旧数据，并在整个超时期间（加锁 + 发送 + 接收）持有互斥锁。
+- 通道关闭期间（打开前、删除后或浅睡眠中），TX 引脚以 GPIO 输出高电平以保持接收模式，关闭后请勿重新配置该引脚。
+- 板子复位期间、应用打开通道前，收发器可能会短暂驱动总线。
+
+:pagebreak:`True`

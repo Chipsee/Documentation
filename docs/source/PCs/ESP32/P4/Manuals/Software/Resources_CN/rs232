@@ -1,0 +1,97 @@
+.. _esp32p4_sw_cn_rs232:
+
+RS232（``p4_rs232``）
+---------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）
+
+通过板载 MAX3232 电平转换芯片提供两路 RS232 接口。
+
+.. warning::
+
+   RS232 接口为 **±5 V 及以上**\ 电平。切勿直接接到 3.3 V GPIO 或 USB 转 TTL 模块——连接电脑请使用 USB 转 RS232 适配器。
+
+.. list-table:: RS232 端口（所有板卡共用）
+   :align: center
+   :width: 100%
+   :widths: 12 24 12 10 10 32
+   :header-rows: 1
+
+   * - 端口
+     - 接口端子
+     - 默认 UART
+     - TX
+     - RX
+     - 配置宏
+   * - RS232-0
+     - ``RS232_0_TXD``、``RS232_0_RXD``、``GND``
+     - UART1
+     - GPIO37
+     - GPIO38
+     - ``P4_RS232_CHANNEL_0_UART1_DEFAULT_CONFIG()``
+   * - RS232-2
+     - ``RS232_2_TXD``、``RS232_2_RXD``、``GND``
+     - UART2
+     - GPIO3
+     - GPIO2
+     - ``P4_RS232_CHANNEL_2_DEFAULT_CONFIG()``
+
+.. list-table:: ``p4_rs232`` API
+   :align: center
+   :width: 100%
+   :widths: 48 52
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_rs232_new(&config, &rs232)``
+     - 打开端口（默认 115200 8N1）
+   * - ``p4_rs232_write(rs232, data, len, &written)``
+     - 将字节放入发送缓冲（非阻塞）
+   * - ``p4_rs232_read(rs232, buf, len, timeout_ms, &read)``
+     - 最多等待 ``timeout_ms``，返回收到的最多 ``len`` 字节
+   * - ``p4_rs232_del(rs232)``
+     - 关闭端口
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_rs232``）：
+
+.. code-block:: c
+
+   #include "p4_rs232.h"
+
+   p4_rs232_config_t config = P4_RS232_CHANNEL_2_DEFAULT_CONFIG();
+   config.baud_rate = 9600;  // 可选：修改波特率、校验位、停止位
+   p4_rs232_handle_t rs232;
+   ESP_ERROR_CHECK(p4_rs232_new(&config, &rs232));
+
+   const char hello[] = "hello\r\n";
+   ESP_ERROR_CHECK(p4_rs232_write(rs232, hello, sizeof(hello) - 1, NULL));
+
+   uint8_t buf[64];
+   size_t n = 0;
+   ESP_ERROR_CHECK(p4_rs232_read(rs232, buf, sizeof(buf), 1000, &n));
+   printf("received %u bytes\n", (unsigned)n);
+
+**将 RS232-0 用作日志控制台：**
+
+默认日志输出到 USB（USB Serial/JTAG），RS232-0 留给应用程序。如需同时将启动及应用日志输出到 RS232-0，可在 ``idf.py menuconfig`` → *Component config* → *ESP-STDIO* 中设置：
+
+.. code-block:: text
+
+   CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+   CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=y   # 同时保留 USB 日志
+
+此时 ``p4_rs232_new()`` 会拒绝打开 RS232-0 并返回 ``ESP_ERR_INVALID_STATE``。
+
+**回环测试：**
+
+- **RS232-2：** 断电后用跳线短接 ``RS232_2_TXD`` 与 ``RS232_2_RXD``，上电运行 Showcase 回环测试（应完整收回 256 字节）。
+- **RS232-0：** GPIO37/GPIO38 为启动配置脚，仅在程序运行时插上跳线，复位前必须拔掉。
+
+**注意事项：**
+
+- ROM 会在复位时向 GPIO37/GPIO38 输出信息，外接设备不应在复位期间驱动该线，并应忽略应用启动前收到的数据。
+- 每个端口和 UART 编号只能打开一次。引脚固定；UART 编号（避开 RS485 占用的 UART3/UART4）与帧格式可在 ``config`` 中调整。
+- ``p4_rs232_write()`` 拷贝入发送缓冲即返回，不会等待字节发送完毕。
+
+:pagebreak:`True`

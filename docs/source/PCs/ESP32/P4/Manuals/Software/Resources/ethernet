@@ -1,0 +1,71 @@
+.. _esp32p4_sw_ethernet:
+
+Ethernet (``p4_ethernet``)
+--------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1")
+
+Starts the ESP32-P4 internal EMAC with the onboard 10/100 Mbit/s RJ45 PHY and acquires an IPv4 address via DHCP. Once connected, standard lwIP / ``esp_netif`` sockets, HTTP, and MQTT work normally.
+
+.. list-table:: Ethernet Hardware (All Boards)
+   :align: center
+   :width: 100%
+   :widths: 36 64
+   :header-rows: 1
+
+   * - Item
+     - Value
+   * - PHY
+     - IC+ IP101GRI, RMII, address ``1``
+   * - MDC / MDIO
+     - GPIO31 / GPIO52
+   * - PHY reset (low = reset)
+     - GPIO51
+   * - RMII ``REF_CLK`` (50 MHz input)
+     - GPIO50
+   * - ``TX_EN``, ``TXD0``, ``TXD1``
+     - GPIO49, GPIO34, GPIO35
+   * - ``CRS_DV``, ``RXD0``, ``RXD1``
+     - GPIO28, GPIO29, GPIO30
+
+.. list-table:: ``p4_ethernet`` API
+   :align: center
+   :width: 100%
+   :widths: 44 56
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_ethernet_start()``
+     - Start Ethernet EMAC and DHCP (call once; runs until reboot)
+   * - ``p4_ethernet_get_status(&status)``
+     - Read link state, speed, duplex, IP/netmask/gateway, and MAC
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_ethernet``; ``sdkconfig.defaults``: ``CONFIG_ETH_USE_ESP32_EMAC=y``):
+
+.. code-block:: c
+
+   #include "esp_netif.h"
+   #include "p4_ethernet.h"
+
+   ESP_ERROR_CHECK(p4_ethernet_start());
+
+   p4_ethernet_status_t st;
+   do {
+       vTaskDelay(pdMS_TO_TICKS(500));
+       p4_ethernet_get_status(&st);
+   } while (!st.dhcp_has_address);
+
+   esp_ip4_addr_t ip = {.addr = st.ip_address};
+   printf("IP " IPSTR ", %u Mbit/s %s duplex\n", IP2STR(&ip),
+          st.speed_mbps, st.full_duplex ? "full" : "half");
+
+**Notes:**
+
+- ``p4_ethernet_start()`` calls ``esp_netif_init()`` and creates the default event loop if needed, so it coexists with Wi-Fi and 4G. Calling it a second time returns ``ESP_ERR_INVALID_STATE``; there is no stop API.
+- You can also register for ``IP_EVENT_ETH_GOT_IP`` instead of polling. IPv4 fields are in network byte order (compatible with ``IP2STR``).
+- After acquiring an address, the driver pings the gateway five times and stores results in ``gateway_ping_*`` inside ``status``.
+- Cable unplug/replug recovery is handled automatically.
+- Keep ``components/p4_ethernet/idf_component.yml`` so ESP-IDF fetches ``espressif/ip101``.
+
+:pagebreak:`True`

@@ -1,0 +1,50 @@
+.. _esp32p4_sw_time_sync:
+
+Network Time Sync (``p4_time_sync``)
+------------------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1")
+
+Synchronizes both the system clock and the :ref:`p4_rtc <esp32p4_sw_rtc>` chip from an NTP server over the active default network interface (Ethernet, Wi-Fi, or 4G) in a single blocking call. Also provides fixed-offset UTC/local conversion helpers.
+
+.. list-table:: ``p4_time_sync`` API
+   :align: center
+   :width: 100%
+   :widths: 52 48
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_time_sync_from_network(rtc, &config, &result)``
+     - Run SNTP → update system clock → write UTC to RTC
+   * - ``p4_time_sync_utc_to_local(&utc, offset_min, &local)``
+     - Convert UTC to local time (offset −720 to +840 min)
+   * - ``p4_time_sync_local_to_utc(&local, offset_min, &utc)``
+     - Convert local time back to UTC
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_time_sync``):
+
+.. code-block:: c
+
+   #include "p4_time_sync.h"
+
+   // rtc: from p4_rtc_new(); a network interface must have an IPv4 address
+   const p4_time_sync_config_t config = {
+       .server = "pool.ntp.org",  // NULL uses default server
+       .timeout_ms = 15000,
+   };
+   p4_time_sync_result_t result;
+   esp_err_t err = p4_time_sync_from_network(rtc, &config, &result);
+   if (err == ESP_OK) {
+       p4_rtc_datetime_t local;
+       p4_time_sync_utc_to_local(&result.utc, 8 * 60, &local);  // UTC+8
+       printf("%02u:%02u local\n", local.hour, local.minute);
+   }
+
+**Notes:**
+
+- Checks ``esp_netif_get_default_netif()`` for an IPv4 address (returns ``ESP_ERR_NOT_FOUND`` if none is up), runs SNTP until synced or timed out (``ESP_ERR_TIMEOUT``), then stops SNTP and writes UTC to the RTC (verified by read-back).
+- One-shot and blocking: no background service runs. Call it from your own FreeRTOS task, **not** from an LVGL callback.
+- The conversion helpers apply a fixed minute offset with no daylight saving and do not modify the global ``TZ`` environment variable.
+
+:pagebreak:`True`

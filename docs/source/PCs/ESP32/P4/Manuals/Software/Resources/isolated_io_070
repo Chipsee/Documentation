@@ -1,0 +1,84 @@
+.. _esp32p4_sw_isolated_io_070:
+
+Isolated Digital I/O (``p4_isolated_io_070``)
+---------------------------------------------
+
+**Supported Devices:** EPC-ESP32P4-070 (7") **only**
+
+Provides four optically isolated digital inputs and four isolated high-side outputs. The field side (``VDD_24V``, ``GND_ISO``) is galvanically isolated from the logic board and requires an external **5–24 V** supply. The logic side sits on the PCA9535 expander, so call ``p4_io_expander_init(bus)`` first.
+
+.. list-table:: Isolated I/O Pin Mapping (EPC-ESP32P4-070)
+   :align: center
+   :width: 100%
+   :widths: 20 44 36
+   :header-rows: 1
+
+   * - Connector Pin
+     - Signal
+     - PCA9535 Pin
+   * - 1
+     - ``VDD_24V`` (external field supply, 5–24 V max)
+     - —
+   * - 2
+     - ``GND_ISO`` (field ground)
+     - —
+   * - 3–6
+     - Output 1–4
+     - P07–P04 (**reversed: Out 1 = P07**)
+   * - 7–10
+     - Input 1–4
+     - P00–P03 (In 1 = P00)
+
+- **Inputs:** ``Input n`` → 2.4 kΩ → TLP291 optocoupler LED → ``GND_ISO`` (current flowing = ``true``). Gives ~9 mA at 24 V, ~4.5 mA at 12 V, and ~1.6 mA at 5 V (verify reliable switching at 5 V).
+- **Outputs:** optocoupler switches a high-side P-MOSFET (with flyback diode) sourcing ``VDD_24V`` to ``Output n``. Connect loads between ``Output n`` and ``GND_ISO``. Gate pull-downs keep all outputs off while expander pins are inputs during boot/reset.
+
+Channels are numbered **1–4** as printed on the connector (not 0–3).
+
+.. list-table:: ``p4_isolated_io_070`` API
+   :align: center
+   :width: 100%
+   :widths: 48 52
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_isolated_io_init()``
+     - Initialize inputs and outputs (off on first call)
+   * - ``p4_isolated_io_set_output(n, on)``
+     - Turn output ``n`` (1–4) on or off
+   * - ``p4_isolated_io_get_output(n, &on)``
+     - Return last output state commanded (not sensed at load)
+   * - ``p4_isolated_io_get_input(n, &active)``
+     - Read input ``n`` (1–4)
+   * - ``p4_isolated_io_get_inputs(&mask)``
+     - Read all 4 inputs (bit 0 = Input 1)
+   * - ``p4_isolated_io_set_input_callback(cb, arg)``
+     - Register input-change callback (``NULL`` stops it)
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_isolated_io_070 p4_io_expander_070``):
+
+.. code-block:: c
+
+   #include "p4_io_expander_070.h"
+   #include "p4_isolated_io_070.h"
+
+   // Runs inside the expander task: keep it short.
+   static void inputs_cb(uint8_t inputs, void *arg)
+   {
+       printf("inputs 0x%X\n", inputs);  // bit 0 = Input 1
+   }
+
+   // bus: shared I2C0 master bus handle created once in app_main
+   ESP_ERROR_CHECK(p4_io_expander_init(bus));
+   ESP_ERROR_CHECK(p4_isolated_io_init());
+
+   ESP_ERROR_CHECK(p4_isolated_io_set_output(1, true));
+   ESP_ERROR_CHECK(p4_isolated_io_set_input_callback(inputs_cb, NULL));
+
+**Notes:**
+
+- Event-driven via the PCA9535 ``/INT`` line (GPIO20); the callback fires only when one of the four isolated inputs changes.
+- Because ``/INT`` is not latched, hold input pulses for at least a few milliseconds (longer when waking from light sleep).
+- To wake from light sleep on an isolated input, call ``gpio_wakeup_enable(P4_EXIO_INT_GPIO, GPIO_INTR_LOW_LEVEL)`` and read the inputs right before sleeping so ``/INT`` starts high (see ``main/showcase_sleep.c``).
+
+:pagebreak:`True`

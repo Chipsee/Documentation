@@ -1,0 +1,69 @@
+.. _esp32p4_sw_cn_buzzer:
+
+蜂鸣器（``p4_buzzer``）
+-----------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）
+
+通过 N-MOSFET 开关控制板载 5 V 有源蜂鸣器（高电平发声，低电平静音）。有源蜂鸣器自带振荡器，只需开关控制（无 PWM 或音调调节）。
+
+.. list-table:: 各板型蜂鸣器控制引脚
+   :align: center
+   :width: 100%
+   :widths: 30 38 32
+   :header-rows: 1
+
+   * - 板型
+     - 控制线
+     - 宏
+   * - EPC-ESP32P4-050（5 寸）
+     - GPIO46
+     - ``P4_BOARD_BUZZER_GPIO``
+   * - EPC-ESP32P4-070（7 寸）
+     - PCA9535 IO 扩展芯片，P15
+     - ``P4_EXIO_BUZZER``
+   * - AIO-ESP32P4-101（10.1 寸）
+     - GPIO46
+     - ``P4_BOARD_BUZZER_GPIO``
+
+在 7 寸板上，请先调用 ``p4_io_expander_init()`` 再调用 ``p4_buzzer_init()``。
+
+.. list-table:: ``p4_buzzer`` API
+   :align: center
+   :width: 100%
+   :widths: 38 62
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_buzzer_init()``
+     - 配置控制线并保持静音（可重复调用）
+   * - ``p4_buzzer_set(on)``
+     - 持续开启或关闭蜂鸣器直至下次调用
+   * - ``p4_buzzer_beep(ms)``
+     - 响 ``ms`` 毫秒后关闭（通过 ``vTaskDelay`` 阻塞）
+   * - ``p4_buzzer_click(ms)``
+     - 非阻塞短响：立即返回，由 ``esp_timer`` 自动关闭
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_buzzer``）：
+
+.. code-block:: c
+
+   #include "p4_buzzer.h"
+
+   ESP_ERROR_CHECK(p4_buzzer_init());
+
+   p4_buzzer_beep(150);   // 阻塞 150 ms
+   p4_buzzer_click(40);   // 非阻塞 40 ms 按键音
+
+   p4_buzzer_set(true);
+   vTaskDelay(pdMS_TO_TICKS(500));
+   p4_buzzer_set(false);
+
+**注意事项：**
+
+- 输出取 ``p4_buzzer_set()`` 状态与短响定时器的逻辑或：短响结束不会关掉 ``p4_buzzer_set(true)``，在短响期间调用 ``p4_buzzer_set(false)`` 会等短响结束才静音。再次调用 ``p4_buzzer_click()`` 会重新计时。
+- **不可在中断中调用：** 函数会获取互斥锁（7 寸板还涉及 I2C 写入）。
+- 在 ``p4_buzzer_init()`` 之前调用会返回 ``ESP_ERR_INVALID_STATE``。
+
+:pagebreak:`True`

@@ -1,0 +1,86 @@
+.. _esp32p4_sw_cn_ble_throughput:
+
+BLE 速率测试（``p4_ble_throughput``）
+-------------------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）— 依赖 :ref:`p4_ble <esp32p4_sw_cn_ble>`
+
+测试两块板卡之间的 BLE 通知吞吐量与链路稳定性（服务 UUID ``6c1e0100-5c7a-4f3e-9b1d-2a6b8c4d0e70``，通知特征 ``6c1e0101-…``）。外设连续推送带序号的数据包，中心设备统计字节数、包数与丢包数。
+
+.. list-table:: ``p4_ble_throughput`` API
+   :align: center
+   :width: 100%
+   :widths: 46 54
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_ble_tp_services()``
+     - 返回供 ``p4_ble_config_t.gatt_services`` 使用的服务表
+   * - ``p4_ble_tp_peripheral_start(name)``
+     - 板 A：广播并持续发送通知
+   * - ``p4_ble_tp_central_start(phy)``
+     - 板 B：使用 1M、2M 或 Coded PHY 连接并接收
+   * - ``p4_ble_tp_set_phy(phy)``
+     - 中心设备：连接期间动态切换 PHY
+   * - ``p4_ble_tp_get_stats(&stats)``
+     - 读取字节、包数、丢包、PHY、MTU、间隔与断开次数
+   * - ``p4_ble_tp_stop()``
+     - 停止任一角色
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_ble_throughput``）：
+
+.. code-block:: c
+
+   #include "p4_ble.h"
+   #include "p4_ble_throughput.h"
+   #include "p4_board.h"
+
+   const p4_ble_config_t config = {
+       .device_name = P4_BOARD_BLE_NAME,
+       .gatt_services = {p4_ble_tp_services()},
+   };
+   ESP_ERROR_CHECK(p4_ble_init(&config));
+
+   // 对端板子请调用 p4_ble_tp_peripheral_start()
+   ESP_ERROR_CHECK(p4_ble_tp_central_start(P4_BLE_TP_PHY_2M));
+   vTaskDelay(pdMS_TO_TICKS(10000));
+
+   p4_ble_tp_stats_t st;
+   p4_ble_tp_get_stats(&st);
+   printf("%llu bytes, %lu packets, %lu lost\n", st.bytes, (unsigned long)st.packets,
+          (unsigned long)st.lost);
+   p4_ble_tp_stop();
+
+.. list-table:: 影响 BLE 速率的关键 NimBLE 设置
+   :align: center
+   :width: 100%
+   :widths: 22 36 42
+   :header-rows: 1
+
+   * - 设置
+     - 本组件采用值
+     - 作用
+   * - PHY
+     - 1M、2M 或 Coded S=8（``ble_gap_set_prefered_le_phy()``）
+     - 2M 速率翻倍；Coded 为 125 kbit/s 但距离可达 2–4 倍
+   * - 数据长度
+     - 251 字节（``ble_gap_set_data_len()``）
+     - 每个链路层数据包字节数（默认 27）
+   * - ATT MTU
+     - 256（``CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU``）
+     - 244 字节通知恰好装满一个 251 字节包
+   * - 连接间隔
+     - 15–30 ms（``ble_gap_connect()``）
+     - 每个连接事件可传输多个数据包
+   * - 发送节奏
+     - 遇 ``BLE_HS_ENOMEM`` 等待 ``BLE_GAP_EVENT_NOTIFY_TX``
+     - 保持控制器队列打满而不空转
+
+**注意事项：**
+
+- ``last_reason`` 常见断开码：``0x08`` 监督超时、``0x13`` 对端断开、``0x3E`` 建链失败。
+- Wi-Fi 同时传输数据时，共享射频会导致吞吐率下降。
+- 2M 和 Coded PHY 需开启 ``CONFIG_BT_NIMBLE_50_FEATURE_SUPPORT=y``\ （已包含在 ``p4_ble/sdkconfig.defaults.fragment``）。
+
+:pagebreak:`True`

@@ -1,0 +1,102 @@
+.. _esp32p4_sw_c6_ota:
+
+ESP32-C6 Firmware & OTA Update (``p4_c6_ota``)
+----------------------------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1") — boards fitted with ESP32-C6
+
+Updates the onboard ESP32-C6 coprocessor (Wi-Fi + BLE ESP-Hosted firmware) directly from the ESP32-P4 over the SDIO link—for example from a microSD card—without needing the C6 serial header.
+
+**Building the C6 firmware** (from ``c6_firmware/`` in ``cs-esp32p4``):
+
+.. code-block:: bash
+
+   cd c6_firmware
+   idf.py set-target esp32c6
+   idf.py build
+   idf.py merge-bin -o c6-hosted-complete.bin
+
+- **For SD card OTA:** use the **app image** ``c6_firmware/build/eh_cp_wifi_sta.bin`` (max **1.75 MB**), renamed to ``/sdcard/c6_firmware.bin``. Do **not** use ``c6-hosted-complete.bin``.
+- **For initial UART flashing:** use ``c6_firmware/build/c6-hosted-complete.bin``.
+
+.. list-table:: ``p4_c6_ota`` API
+   :align: center
+   :width: 100%
+   :widths: 48 52
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_c6_ota_check_file(path, &info)``
+     - Verify the file is a valid C6 app image; read name, version, date
+   * - ``p4_c6_ota_update_from_file(path, progress_cb, ctx)``
+     - Stream image over RPC and activate OTA slot (~20 s for 1.5 MB)
+   * - ``p4_c6_ota_get_running_version(buf, len)``
+     - Query running ESP-Hosted version string (e.g., ``"3.0.7"``)
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_c6_ota``):
+
+.. code-block:: c
+
+   #include "esp_system.h"
+   #include "p4_c6_ota.h"
+
+   // Run BEFORE starting Wi-Fi or Bluetooth so SDIO is idle.
+   p4_c6_image_info_t info;
+   if (p4_c6_ota_check_file("/sdcard/c6_firmware.bin", &info) == ESP_OK) {
+       printf("%s %s, %u bytes\n", info.project_name, info.version, (unsigned)info.size);
+       if (p4_c6_ota_update_from_file("/sdcard/c6_firmware.bin", NULL, NULL) == ESP_OK) {
+           esp_restart();  // resets the C6 too; boots the new image
+       }
+   }
+
+**Updating via the Showcase app:** copy ``eh_cp_wifi_sta.bin`` to ``/sdcard/c6_firmware.bin``, open **Wi-Fi → C6 FIRMWARE → Check SD card → Update C6**. The board reboots, flashes over SDIO (~20 s), and reboots again.
+
+**Notes on SDIO OTA:**
+
+- Streams 1500-byte chunks over ESP-Hosted RPC into the C6's inactive OTA slot, verifies the image, and activates it only if complete (power loss or card removal leaves the old firmware intact). Progress callbacks fire roughly every 32 KB.
+- Always run OTA **before** Wi-Fi or Bluetooth starts.
+- Activated images that fail to boot are **not** rolled back automatically—recover them over UART.
+- ``p4_c6_ota_get_running_version()`` returns only the ESP-Hosted version (e.g., ``"3.0.7"``), not whether Bluetooth is compiled in.
+
+**Flashing over the C6 serial port (blank or unbootable C6):**
+
+.. note::
+
+   Enclosed Panel PC models (``PPC-ESP32P4-050``, ``PPC-ESP32P4-070``) do **not** expose the C6 UART header externally. They ship pre-flashed with Espressif's official ESP-Hosted firmware so updates can be performed over SDIO OTA using ``p4_c6_ota``.
+
+On open-frame boards (EPC/AIO), connect a USB-UART adapter to the 6-pin (2 × 3) C6 header (ESP-Prog pinout):
+
+.. list-table:: ESP32-C6 6-Pin Programming Header
+   :align: center
+   :width: 100%
+   :widths: 12 38 12 38
+   :header-rows: 1
+
+   * - Pin
+     - Signal
+     - Pin
+     - Signal
+   * - 1
+     - ``C6_CHIP_PU`` (``EN``)
+     - 2
+     - Not connected
+   * - 3
+     - ``C6_U0TXD``
+     - 4
+     - ``GND``
+   * - 5
+     - ``C6_U0RXD``
+     - 6
+     - ``C6_IO9``
+
+Hold ``C6_IO9`` low while powering on (ESP-Prog does this automatically), then flash:
+
+.. code-block:: bash
+
+   python -m esptool --chip esp32c6 -p PORT -b 460800 write-flash \
+          --flash-mode dio --flash-freq 80m --flash-size 4MB 0x0 build/c6-hosted-complete.bin
+
+Release ``C6_IO9`` and power-cycle the board. If the C6 fails to enter download mode because the P4 holds ``EN``, press the board's **PROG** button to keep the P4 in download mode and retry.
+
+:pagebreak:`True`

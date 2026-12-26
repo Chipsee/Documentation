@@ -1,0 +1,67 @@
+.. _esp32p4_sw_gnss:
+
+GNSS Positioning (``p4_gnss``)
+------------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1") — requires optional 4G module + GNSS antenna (no SIM required)
+
+Reads position, speed, course, satellite count, and UTC time from the GNSS receiver (GPS, BeiDou, GLONASS, Galileo) built into the optional mini PCIe 4G module via AT commands routed through :ref:`p4_4g <esp32p4_sw_4g>`.
+
+.. list-table:: GNSS AT Commands by Module
+   :align: center
+   :width: 100%
+   :widths: 28 38 34
+   :header-rows: 1
+
+   * - Module
+     - Receiver On / Off
+     - Position Query
+   * - SIMCom SIM7670G
+     - ``AT+CGNSSPWR=1`` / ``=0``
+     - ``AT+CGPSINFO``
+   * - Quectel EC20
+     - ``AT+QGPS=1`` / ``AT+QGPSEND``
+     - ``AT+QGPSLOC=2``
+
+.. list-table:: ``p4_gnss`` API
+   :align: center
+   :width: 100%
+   :widths: 44 56
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_gnss_start()``
+     - Start ``p4_4g`` if needed, power receiver on, poll at 1 Hz
+   * - ``p4_gnss_get_status(&status)``
+     - Read state, lat/lon, altitude, speed, course, satellites, UTC
+   * - ``p4_gnss_stop()``
+     - Turn receiver off (4G mobile data stays active)
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_gnss``):
+
+.. code-block:: c
+
+   #include "p4_gnss.h"
+
+   ESP_ERROR_CHECK(p4_gnss_start());
+
+   while (true) {
+       p4_gnss_status_t g;
+       p4_gnss_get_status(&g);
+       if (g.state == P4_GNSS_STATE_FIX) {
+           printf("%.6f, %.6f, %.0f m, %d satellites\n",
+                  g.latitude, g.longitude, g.altitude_m, g.satellites);
+       }
+       vTaskDelay(pdMS_TO_TICKS(1000));
+   }
+
+**Notes:**
+
+- Without a 4G module installed, ``status.state`` stays ``P4_GNSS_STATE_WAITING_MODEM`` without error.
+- **Cold start:** first fix typically takes 30 seconds to several minutes under open sky (``time_to_first_fix_s``). Indoors, fixes usually fail. The receiver is re-enabled automatically if the module restarts.
+- **Diagnostics:** ``last_reply`` records the latest AT response (e.g., EC20 returns ``+CME ERROR: 516`` before acquiring a fix).
+- **Satellite visibility:** EC20 exposes NMEA GSV sentences (``in_view[]``, ``tracked``, ``best_snr_db``) while searching; zero satellites usually indicates a missing antenna or indoor placement. SIM7670G does not emit GSV on its AT port (``in_view_known`` remains ``false``).
+- Mobile data continues operating normally while GNSS is active; AT commands share the mutex-protected AT port with ``p4_4g``.
+
+:pagebreak:`True`

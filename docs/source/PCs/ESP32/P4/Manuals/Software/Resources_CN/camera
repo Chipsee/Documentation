@@ -1,0 +1,146 @@
+.. _esp32p4_sw_cn_camera:
+
+摄像头（``p4_camera``）
+-----------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）*（选配 MIPI-CSI 接口；默认不装配，带壳 PPC 机型不对外引出）*
+
+通过 ESP32-P4 ISP 将 MIPI-CSI 摄像头画面以 RGB565 帧流送到回调（可用于 ``p4_lvgl`` 预览或 ``p4_face_detect`` 视觉处理）：
+
+.. code-block:: text
+
+   SC2336 / OV5647 (RAW8) -> MIPI-CSI 2 lanes -> ISP -> RGB565 -> 回调函数
+
+支持传感器：
+
+- **SmartSens SC2336**\ （I2C ``0x30``）：ESP32-P4 Function EV Board 同款 200 万像素模组。首选 1024 x 600 @ 30 fps（备选 1280 x 720）。
+- **OmniVision OV5647**\ （I2C ``0x36``）：如树莓派 Camera V1.3。输出 800 x 640 @ 50 fps。
+
+.. list-table:: 15 针 MIPI-CSI FPC 引脚定义（1.0 mm，树莓派线序）
+   :align: center
+   :width: 100%
+   :widths: 10 24 10 24 10 22
+   :header-rows: 1
+
+   * - 脚号
+     - 信号
+     - 脚号
+     - 信号
+     - 脚号
+     - 信号
+   * - 1
+     - GND
+     - 6
+     - CAM1_DP1
+     - 11
+     - CAM GPIO（使能，已上拉）
+   * - 2
+     - CAM1_DN0
+     - 7
+     - GND
+     - 12
+     - NC
+   * - 3
+     - CAM1_DP0
+     - 8
+     - CAM1_CN（时钟 −）
+     - 13
+     - SCL0（GPIO8）
+   * - 4
+     - GND
+     - 9
+     - CAM1_CP（时钟 +）
+     - 14
+     - SDA0（GPIO7）
+   * - 5
+     - CAM1_DN1
+     - 10
+     - GND
+     - 15
+     - +3.3 V（最大 500 mA）
+
+.. warning::
+
+   - **树莓派 Camera V2 / V2.1（IMX219）与默认硬件不兼容**：其固定 I2C 地址 ``0x10`` 与共享 I2C0 总线上常电的 ES8389 音频编解码器冲突（且 ``esp_cam_sensor`` 默认无 IMX219 驱动）。如需使用必须改板（将编解码器 AD0 改为 ``0x11`` 或改接其他 I2C 总线）。
+   - 插拔排线务必核对 1/15 脚方向，且必须在断电状态下操作。
+
+.. list-table:: ``p4_camera`` API
+   :align: center
+   :width: 100%
+   :widths: 44 56
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_camera_new(bus, &camera)``
+     - 探测支持的传感器；无响应返回 ``ESP_ERR_NOT_FOUND``
+   * - ``p4_camera_set_flip(camera, vflip, hmirror)``
+     - 上下翻转 / 左右镜像（仅在停止状态调用）
+   * - ``p4_camera_start(camera, on_frame, ctx)``
+     - 分配 CSI/ISP/缓冲并开始推送帧到 ``on_frame``
+   * - ``p4_camera_stop(camera)``
+     - 停止采集并释放缓冲（勿在 ``on_frame`` 内调用）
+   * - ``p4_camera_get_info(camera, &info)`` / ``p4_camera_get_stats(camera, &stats)``
+     - 读取分辨率格式信息及帧数、丢帧、帧率统计
+   * - ``p4_camera_del(camera)``
+     - 释放传感器
+
+**配置**\ （``CMakeLists.txt``：``REQUIRES p4_camera p4_lvgl``；传感器驱动 ``espressif/esp_cam_sensor``）：
+
+.. code-block:: ini
+
+   CONFIG_SPIRAM=y
+   CONFIG_CAMERA_SC2336=y
+   CONFIG_CAMERA_SC2336_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y
+   CONFIG_CAMERA_SC2336_MIPI_RAW8_1024X600_30FPS=y
+   CONFIG_CAMERA_SC2336_MIPI_RAW8_1280X720_30FPS=y
+   CONFIG_CAMERA_SC2336_MIPI_DEFAULT_FMT_RAW8_1024X600_30FPS=y
+
+   CONFIG_CAMERA_OV5647=y
+   CONFIG_CAMERA_OV5647_MIPI_RAW8_800X640_50FPS=y
+   CONFIG_CAMERA_OV5647_MIPI_DEFAULT_FMT_RAW8_800X640_50FPS=y
+
+**示例**\ （通过 ``p4_lvgl`` 直绘模式居中预览）：
+
+.. code-block:: c
+
+   #include "p4_camera.h"
+   #include "p4_lvgl.h"
+
+   static p4_lvgl_handle_t gui;
+   static uint32_t ui_w, ui_h;
+
+   static esp_err_t on_frame(uint16_t *rgb565, uint32_t w, uint32_t h, void *ctx)
+   {
+       uint32_t rows = h < ui_h ? h : ui_h;  // 7 寸：将 640 行裁剪为 600 行
+       const uint16_t *top = rgb565 + (h - rows) / 2 * w;
+       int32_t x = (int32_t)((ui_w - w) / 2 / 64 * 64);
+       int32_t y = (int32_t)((ui_h - rows) / 2 / 32 * 32);
+       return p4_lvgl_direct_draw(gui, x, y, (int32_t)w, (int32_t)rows, top);
+   }
+
+   void start_preview(i2c_master_bus_handle_t bus)
+   {
+       lv_display_t *disp = p4_lvgl_get_display(gui);
+       ui_w = (uint32_t)lv_display_get_horizontal_resolution(disp);
+       ui_h = (uint32_t)lv_display_get_vertical_resolution(disp);
+
+       p4_camera_handle_t camera;
+       if (p4_camera_new(bus, &camera) != ESP_OK) {
+           return;  // 未安装摄像头
+       }
+       p4_lvgl_direct_begin(gui);
+       p4_camera_start(camera, on_frame, NULL);
+       vTaskDelay(pdMS_TO_TICKS(10000));
+       p4_camera_stop(camera);
+       p4_lvgl_direct_end(gui);
+   }
+
+**注意事项：**
+
+- 可在每次启动时安全探测：未接摄像头时 ``p4_camera_new()`` 会安静地返回 ``ESP_ERR_NOT_FOUND``。
+- 回调运行在摄像头任务（CPU 0，CPU 1 留给业务处理）。每帧约 1 MB，启动时分配 3 块缓冲、停止时释放；回调较慢时会丢弃中间帧（见 ``stats.dropped``）以保持低延迟。
+- 若回调内直接修改 ``rgb565``\ （例如画人脸框），返回前须调用 ``esp_cache_msync(..., ESP_CACHE_MSYNC_FLAG_DIR_C2M)`` 刷新缓存，确保 PPA 读取到最新数据。
+- 曝光采用传感器 AEC，白平衡采用简单灰度世界循环；如需专业画质调优，可改用乐鑫 ``esp_video`` 组件。
+
+:pagebreak:`True`

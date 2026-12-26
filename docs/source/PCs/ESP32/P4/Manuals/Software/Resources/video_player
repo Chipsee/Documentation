@@ -1,0 +1,125 @@
+.. _esp32p4_sw_video_player:
+
+Video Player (``p4_video_player``)
+----------------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1")
+
+Plays **MJPEG AVI** files (e.g. from ``/sdcard/``) using the ESP32-P4's hardware JPEG decoder. Decoded RGB565 video frames and 16-bit PCM audio are delivered via callbacks synchronized to the file's frame rate; late frames are skipped so picture and audio remain in sync.
+
+**Dependencies:** Hardware JPEG decoder, PSRAM (plus ``p4_lvgl``, ``p4_audio``, and ``p4_sdcard`` for playback from microSD).
+
+.. list-table:: Video Settings by Board
+   :align: center
+   :width: 100%
+   :widths: 28 24 48
+   :header-rows: 1
+
+   * - Board
+     - Max Frame (UI Size)
+     - ``no_decode_while_drawing``
+   * - EPC-ESP32P4-050 (5")
+     - 1280 x 720
+     - ``true`` (recommended)
+   * - EPC-ESP32P4-070 (7")
+     - 1024 x 600
+     - ``false``
+   * - AIO-ESP32P4-101 (10.1")
+     - 1280 x 800
+     - ``true`` (prevents occasional blue flash during PPA rotation)
+
+**Converting Videos with ffmpeg:**
+
+The ESP32-P4 hardware decoder supports JPEG (not H.264). Place converted ``.avi`` files in the SD card root directory:
+
+.. code-block:: bash
+
+   ffmpeg -i in.mp4 -vf scale=1280:720 -r 25 -c:v mjpeg -q:v 5 \
+          -c:a pcm_s16le -ar 48000 -ac 2 out.avi
+
+To preserve aspect ratio with letterboxing:
+
+.. code-block:: bash
+
+   -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2"
+
+- Keep video width a multiple of 16 (JPEG decodes 16 x 16 blocks), 25 or 30 fps, ``-q:v 5`` (~40–80 KB per 1280 x 720 frame; max 512 KB via ``max_frame_bytes``).
+- Audio must be **16-bit PCM at 48 kHz**; other codecs (MP3, AAC) play muted.
+
+.. list-table:: ``p4_video_player`` API
+   :align: center
+   :width: 100%
+   :widths: 46 54
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_video_probe(path, &info)``
+     - Read dimensions, fps, duration, and audio format
+   * - ``p4_video_player_new(&config, &player)``
+     - Create a player with frame/audio/end callbacks
+   * - ``p4_video_player_play(player, path, loop)``
+     - Start playback (returns immediately)
+   * - ``p4_video_player_pause(player, paused)`` / ``p4_video_player_stop(player)``
+     - Pause or stop from any task (including callbacks)
+   * - ``p4_video_player_get_stats(player, &stats)``
+     - Frames shown/skipped, fps, read/decode/draw timings
+   * - ``p4_video_player_del(player)``
+     - Delete a stopped player
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_video_player p4_lvgl p4_audio p4_sdcard``):
+
+.. code-block:: c
+
+   #include "freertos/FreeRTOS.h"
+   #include "freertos/semphr.h"
+   #include "p4_audio.h"
+   #include "p4_lvgl.h"
+   #include "p4_video_player.h"
+
+   static p4_lvgl_handle_t gui;
+   static p4_audio_handle_t audio;
+
+   static esp_err_t on_frame(const uint16_t *px, uint32_t w, uint32_t h, void *ctx)
+   {
+       return p4_lvgl_direct_draw(gui, 0, 0, (int32_t)w, (int32_t)h, px);
+   }
+
+   static esp_err_t on_audio(const int16_t *pcm, size_t bytes, void *ctx)
+   {
+       return p4_audio_write(audio, (void *)pcm, bytes);  // blocks to pace playback
+   }
+
+   static void on_end(esp_err_t result, void *ctx)
+   {
+       xSemaphoreGive((SemaphoreHandle_t)ctx);
+   }
+
+   void play(void)
+   {
+       SemaphoreHandle_t ended = xSemaphoreCreateBinary();
+       const p4_video_player_config_t config = {
+           .on_frame = on_frame, .on_audio = on_audio, .on_end = on_end, .ctx = ended,
+           .no_decode_while_drawing = true,  // set per board table above
+       };
+       p4_video_player_handle_t player;
+       ESP_ERROR_CHECK(p4_video_player_new(&config, &player));
+
+       p4_audio_set_speaker_enabled(audio, true);
+       p4_lvgl_direct_begin(gui);
+       ESP_ERROR_CHECK(p4_video_player_play(player, "/sdcard/out.avi", false));
+
+       xSemaphoreTake(ended, portMAX_DELAY);
+       p4_lvgl_direct_end(gui);
+       p4_audio_set_speaker_enabled(audio, false);
+       p4_video_player_del(player);
+       vSemaphoreDelete(ended);
+   }
+
+**Notes:**
+
+- Three tasks run concurrently: reader/JPEG decoder (3 rotating frame buffers + 0.5 s audio queue), display task (``on_frame``), and audio task (``on_audio``).
+- When audio is present, audio output serves as the master clock (so ``on_audio`` should block like an I2S write). Frames more than one frame late, or arriving while <30 ms of audio is queued, are skipped without decoding to avoid audio dropouts.
+- On the 10.1" board with ``no_decode_while_drawing = true``, 1280 x 800 at 25 fps plays smoothly (30 fps achieves ~27–28 fps).
+
+:pagebreak:`True`

@@ -1,0 +1,126 @@
+.. _esp32p4_sw_io_expander_070:
+
+I/O Expander (``p4_io_expander_070``)
+-------------------------------------
+
+**Supported Devices:** EPC-ESP32P4-070 (7") **only**
+
+Manages the shared NXP PCA9535 16-bit I/O expander on the 7" board. Because touch reset, buzzer, status LED, speaker enable, gyro interrupt, and isolated I/O all route through this chip, call ``p4_io_expander_init(bus)`` once before initializing those components (``p4_lvgl_start()`` calls it automatically). One shared instance is maintained internally—no handle is passed between drivers.
+
+.. list-table:: PCA9535 Hardware (EPC-ESP32P4-070)
+   :align: center
+   :width: 100%
+   :widths: 32 42 26
+   :header-rows: 1
+
+   * - Item
+     - Value
+     - Macro
+   * - Chip
+     - NXP PCA9535 (16-bit)
+     - —
+   * - I2C bus & address
+     - I2C0 (SDA GPIO7, SCL GPIO8), ``0x21`` (scans ``0x20``–``0x27``)
+     - —
+   * - ``/INT`` (input changed)
+     - GPIO20
+     - ``P4_EXIO_INT_GPIO``
+
+.. list-table:: PCA9535 Pin Mapping
+   :align: center
+   :width: 100%
+   :widths: 14 18 28 40
+   :header-rows: 1
+
+   * - Pin
+     - Net
+     - Macro
+     - Used By
+   * - P00–P03
+     - ``GP0``–``GP3``
+     - ``P4_EXIO_GP0``–``P4_EXIO_GP3``
+     - Isolated inputs (:ref:`p4_isolated_io_070 <esp32p4_sw_isolated_io_070>`)
+   * - P04–P07
+     - ``GP4``–``GP7``
+     - ``P4_EXIO_GP4``–``P4_EXIO_GP7``
+     - Isolated outputs (:ref:`p4_isolated_io_070 <esp32p4_sw_isolated_io_070>`)
+   * - P10
+     - ``LCD_RST``
+     - ``P4_EXIO_LCD_RST``
+     - LCD reset if R134 fitted (:ref:`p4_display <esp32p4_sw_display>`)
+   * - P11
+     - ``TP_RST``
+     - ``P4_EXIO_TP_RST``
+     - Touch reset (:ref:`p4_touch <esp32p4_sw_touch>`)
+   * - P12
+     - ``SPK_EN``
+     - ``P4_EXIO_SPK_EN``
+     - Speaker amplifier (:ref:`p4_audio <esp32p4_sw_audio>`)
+   * - P13
+     - ``USB_HUB_RST``
+     - ``P4_EXIO_USB_HUB_RST``
+     - USB hub reset (not driven by components)
+   * - P14
+     - ``GRO_INT``
+     - ``P4_EXIO_GYRO_INT``
+     - IMU interrupt (:ref:`p4_gyro <esp32p4_sw_gyro>`)
+   * - P15
+     - ``BUZZER``
+     - ``P4_EXIO_BUZZER``
+     - Buzzer (:ref:`p4_buzzer <esp32p4_sw_buzzer>`)
+   * - P16
+     - ``LED_Activity``
+     - ``P4_EXIO_LED_ACTIVITY``
+     - Status LED (:ref:`p4_status_led <esp32p4_sw_status_led>`)
+   * - P17
+     - ``LTE_RESET``
+     - ``P4_EXIO_LTE_RESET``
+     - 4G module reset (not driven by components)
+
+.. list-table:: ``p4_io_expander_070`` API
+   :align: center
+   :width: 100%
+   :widths: 48 52
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_io_expander_init(bus)``
+     - Probe chip, apply safe defaults, enable ``/INT`` (idempotent)
+   * - ``p4_io_expander_set_output(pin, level)``
+     - Set level before direction (glitch-free output)
+   * - ``p4_io_expander_set_input(pin)``
+     - Release pin to high-impedance input
+   * - ``p4_io_expander_get_level(pin, &level)``
+     - Read a single pin
+   * - ``p4_io_expander_get_levels(&levels)``
+     - Read all 16 pins (bit ``n`` = pin ``n``)
+   * - ``p4_io_expander_add_input_callback(cb, arg)``
+     - Register input-change callback (up to 4)
+   * - ``p4_io_expander_get_interrupt_count()``
+     - Count ``/INT`` interrupts serviced so far
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_io_expander_070``):
+
+.. code-block:: c
+
+   #include "p4_io_expander_070.h"
+
+   // Runs inside the expander task: keep it short.
+   static void inputs_cb(uint16_t levels, uint16_t changed, void *arg)
+   {
+       printf("levels 0x%04X, changed 0x%04X\n", levels, changed);
+   }
+
+   // bus: shared I2C0 master bus handle created once in app_main
+   ESP_ERROR_CHECK(p4_io_expander_init(bus));
+   ESP_ERROR_CHECK(p4_io_expander_add_input_callback(inputs_cb, NULL));
+
+**Notes:**
+
+- **Software reset behavior:** the PCA9535 does **not** reset with the ESP32-P4, so ``p4_io_expander_init()`` reapplies board defaults (all pins as inputs except ``SPK_EN`` driven low, because it lacks a pull resistor) and logs any pins left as outputs by prior firmware.
+- **Interrupt handling:** a low-level interrupt on GPIO20 wakes the ``exio_int`` task, which reads the inputs and dispatches callbacks. Any read clears ``/INT``, so changes read by ``p4_io_expander_get_level()`` are also forwarded to callbacks.
+- **Not latched:** if an input pulse returns to its prior level faster than a few milliseconds, ``/INT`` may release before being sampled.
+- Output and direction registers are cached and mutex-protected across tasks.
+
+:pagebreak:`True`

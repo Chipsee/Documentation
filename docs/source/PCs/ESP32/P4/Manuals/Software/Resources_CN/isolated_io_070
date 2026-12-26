@@ -1,0 +1,84 @@
+.. _esp32p4_sw_cn_isolated_io_070:
+
+隔离数字量 I/O（``p4_isolated_io_070``）
+----------------------------------------
+
+**支持设备：** **仅限** EPC-ESP32P4-070（7 寸）
+
+提供 4 路光耦隔离数字量输入与 4 路隔离高边输出。现场侧（``VDD_24V``、``GND_ISO``）与主板电气隔离，需外部 **5–24 V** 供电；逻辑侧经由 PCA9535 扩展芯片连接，使用前须先调用 ``p4_io_expander_init(bus)``。
+
+.. list-table:: 隔离 IO 引脚映射（EPC-ESP32P4-070）
+   :align: center
+   :width: 100%
+   :widths: 20 44 36
+   :header-rows: 1
+
+   * - 端子脚号
+     - 信号
+     - PCA9535 引脚
+   * - 1
+     - ``VDD_24V``\ （外部现场电源，5–24 V 上限）
+     - —
+   * - 2
+     - ``GND_ISO``\ （现场地）
+     - —
+   * - 3–6
+     - Output 1–4
+     - P07–P04（**反序：Out 1 = P07**）
+   * - 7–10
+     - Input 1–4
+     - P00–P03（In 1 = P00）
+
+- **输入：** ``Input n`` → 2.4 kΩ → TLP291 光耦 LED → ``GND_ISO``\ （有电流 = ``true``）。24 V 约 9 mA，12 V 约 4.5 mA，5 V 约 1.6 mA（5 V 时请确认能否可靠导通）。
+- **输出：** 光耦驱动高边 P-MOSFET（带续流二极管），将 ``VDD_24V`` 输出至 ``Output n``；负载接在 ``Output n`` 与 ``GND_ISO`` 之间。栅极下拉保证启动/复位期间输出全关。
+
+通道编号与端子一致，为 **1–4**\ （而非 0–3）。
+
+.. list-table:: ``p4_isolated_io_070`` API
+   :align: center
+   :width: 100%
+   :widths: 48 52
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_isolated_io_init()``
+     - 初始化输入输出（首次调用输出关闭）
+   * - ``p4_isolated_io_set_output(n, on)``
+     - 开关输出通道 ``n``\ （1–4）
+   * - ``p4_isolated_io_get_output(n, &on)``
+     - 返回上次设置的输出状态（非负载端实测）
+   * - ``p4_isolated_io_get_input(n, &active)``
+     - 读取输入通道 ``n``\ （1–4）
+   * - ``p4_isolated_io_get_inputs(&mask)``
+     - 一次读取全部 4 路输入（bit 0 = Input 1）
+   * - ``p4_isolated_io_set_input_callback(cb, arg)``
+     - 注册输入变化回调（传 ``NULL`` 停用）
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_isolated_io_070 p4_io_expander_070``）：
+
+.. code-block:: c
+
+   #include "p4_io_expander_070.h"
+   #include "p4_isolated_io_070.h"
+
+   // 在扩展芯片任务内执行，务必简短。
+   static void inputs_cb(uint8_t inputs, void *arg)
+   {
+       printf("inputs 0x%X\n", inputs);  // bit 0 = Input 1
+   }
+
+   // bus：在 app_main 中创建一次的共享 I2C0 总线句柄
+   ESP_ERROR_CHECK(p4_io_expander_init(bus));
+   ESP_ERROR_CHECK(p4_isolated_io_init());
+
+   ESP_ERROR_CHECK(p4_isolated_io_set_output(1, true));
+   ESP_ERROR_CHECK(p4_isolated_io_set_input_callback(inputs_cb, NULL));
+
+**注意事项：**
+
+- 通过 PCA9535 的 ``/INT``\ （GPIO20）事件驱动，仅在 4 路隔离输入任一变化时触发回调。
+- ``/INT`` 不锁存，输入脉冲请至少维持几毫秒（用于唤醒浅睡眠时需更长）。
+- 如需通过隔离输入唤醒浅睡眠，请调用 ``gpio_wakeup_enable(P4_EXIO_INT_GPIO, GPIO_INTR_LOW_LEVEL)``，并在休眠前读取一次输入以确保 ``/INT`` 恢复高电平（见 ``main/showcase_sleep.c``）。
+
+:pagebreak:`True`

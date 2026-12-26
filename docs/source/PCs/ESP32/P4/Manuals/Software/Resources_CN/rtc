@@ -1,0 +1,118 @@
+.. _esp32p4_sw_cn_rtc:
+
+实时时钟（``p4_rtc``）
+----------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）
+
+驱动共享 I2C0 总线上的 Epson RX-8025T RTC（同时兼容检测旧款 RX-8025SA/NB）。默认通过超级电容保持掉电走时；7 寸和 10.1 寸还支持选配 CR1220 或 ML1220 纽扣电池。``/INT`` 引脚可在定时到期时将 ESP32-P4 从深度睡眠唤醒。
+
+.. list-table:: RTC 硬件
+   :align: center
+   :width: 100%
+   :widths: 36 40 24
+   :header-rows: 1
+
+   * - 项目
+     - 参数
+     - 宏
+   * - 芯片
+     - Epson RX-8025T（或 RX-8025SA/NB）
+     - —
+   * - I2C 总线与地址
+     - I2C0（SDA GPIO7，SCL GPIO8），``0x32``
+     - ``P4_RTC_I2C_ADDRESS``
+   * - ``/INT``\ （开漏，低有效）
+     - GPIO0
+     - ``P4_BOARD_RTC_INT_GPIO``
+   * - 默认后备电源
+     - 超级电容（全部板型）
+     - —
+   * - 选配纽扣电池
+     - CR1220 或 ML1220（仅 7 寸与 10.1 寸）
+     - —
+
+.. list-table:: ``p4_rtc`` API
+   :align: center
+   :width: 100%
+   :widths: 46 54
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_rtc_new(bus, &rtc)``
+     - 连接 RTC（不修改当前时间）
+   * - ``p4_rtc_get_status(rtc, &status)``
+     - 检查 ``status.valid``\ （后备电源耗尽后为 false）
+   * - ``p4_rtc_get_datetime(rtc, &dt)``
+     - 读取日期与时间
+   * - ``p4_rtc_set_datetime(rtc, &dt)``
+     - 写入 24 小时制日期时间（2000–2099）并回读校验
+   * - ``p4_rtc_start_wakeup_timer(rtc, s)``
+     - ``s`` 秒后拉低 ``/INT``\ （1–4095 秒，循环触发）
+   * - ``p4_rtc_stop_wakeup_timer(rtc, &fired)``
+     - 停止唤醒定时器并释放 ``/INT``
+   * - ``p4_rtc_get_model(rtc)``
+     - 返回识别到的芯片型号（T 或 SA/NB）
+   * - ``p4_rtc_del(rtc)``
+     - 从 I2C 总线卸载
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_rtc``）：
+
+.. code-block:: c
+
+   #include "p4_rtc.h"
+
+   // bus：在 app_main 中创建一次的共享 I2C0 总线句柄
+   p4_rtc_handle_t rtc;
+   ESP_ERROR_CHECK(p4_rtc_new(bus, &rtc));
+
+   p4_rtc_status_t status;
+   ESP_ERROR_CHECK(p4_rtc_get_status(rtc, &status));
+   if (!status.valid) {  // 后备电源耗尽：先初始化时间
+       const p4_rtc_datetime_t t = {
+           .year = 2026, .month = 1, .day = 1, .hour = 12, .minute = 0, .second = 0,
+       };
+       ESP_ERROR_CHECK(p4_rtc_set_datetime(rtc, &t));
+   }
+
+   p4_rtc_datetime_t now;
+   ESP_ERROR_CHECK(p4_rtc_get_datetime(rtc, &now));
+   printf("%04u-%02u-%02u %02u:%02u:%02u\n",
+          now.year, now.month, now.day, now.hour, now.minute, now.second);
+
+**从深度睡眠唤醒：**
+
+.. code-block:: c
+
+   #include "driver/rtc_io.h"
+   #include "esp_sleep.h"
+   #include "p4_rtc.h"
+
+   // 启动时：若由 RTC 唤醒，释放 /INT（定时器会重复触发直到停止）。
+   if (esp_sleep_get_wakeup_causes() & BIT(ESP_SLEEP_WAKEUP_EXT1)) {
+       p4_rtc_stop_wakeup_timer(rtc, NULL);
+   }
+
+   // 休眠 60 秒。
+   ESP_ERROR_CHECK(p4_rtc_start_wakeup_timer(rtc, 60));
+   esp_sleep_enable_ext1_wakeup_io(BIT64(GPIO_NUM_0), ESP_EXT1_WAKEUP_ANY_LOW);
+   rtc_gpio_pulldown_dis(GPIO_NUM_0);
+   rtc_gpio_pullup_en(GPIO_NUM_0);  // /INT 为开漏输出
+   esp_deep_sleep_start();          // 唤醒后复位重启
+
+**掉电保持验证：**
+
+1. 通电一段时间让超级电容充电（7 寸或 10.1 寸也可装纽扣电池），通过 Showcase 或 ``p4_rtc_set_datetime()`` 设好时间。
+2. 断电一分钟或更久。
+3. 重新上电且不再设时间，确认时钟在断电期间持续走时。
+
+**注意事项：**
+
+- 务必检查 ``status.valid``：后备电源耗尽或晶振停振后，``p4_rtc_get_datetime()`` 返回 ``ESP_ERR_INVALID_STATE``，直至 ``p4_rtc_set_datetime()`` 清除该状态。
+- ``p4_rtc_set_datetime()`` 自动计算星期（``0`` = 周日，忽略传入的 ``weekday``），并回读校验。
+- RTC 不含时区概念，建议统一存储 UTC（:ref:`p4_time_sync <esp32p4_sw_cn_time_sync>` 默认写入 UTC）。
+- 旧款 RX-8025SA/NB 不支持唤醒定时器，相关调用返回 ``ESP_ERR_NOT_SUPPORTED``。
+- 所有调用均有互斥锁保护；删除 I2C 总线前请先调用 ``p4_rtc_del()``。
+
+:pagebreak:`True`

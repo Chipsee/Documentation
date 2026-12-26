@@ -127,6 +127,55 @@ Industrial HMI Displays Powered by Espressif
    :class: index-item-img
    :target: /PCs/ESP32/P4/Manuals/Hardware/CS12800-ESP32P4-101A.html
 
+Software
+--------
+
+.. raw:: html
+
+   <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 text-center fw-bold fs-6 gy-3 gx-1 mb-5">
+
+.. raw:: html
+
+   <div class="col">
+      <div class="index-item">
+
+ESP32-P4
+
+.. image:: /_static/images/home_page/esp32.webp
+   :width: 100px
+   :class: img-fluid text-center
+   :target: /PCs/ESP32/P4/Manuals/Software/Chipsee-ESP32-P4-Software-Manual.html
+
+:ref:`Chipsee ESP32-P4 Software Manual <chipsee_esp32p4_software_manual>`
+
+.. raw:: html
+
+     </div>
+   </div>
+
+.. raw:: html
+
+   <div class="col">
+      <div class="index-item">
+
+ESP32-P4（中文）
+
+.. image:: /_static/images/home_page/esp32.webp
+   :width: 100px
+   :class: img-fluid text-center
+   :target: /PCs/ESP32/P4/Manuals/Software/Chipsee-ESP32-P4-Software-Manual-CN.html
+
+:ref:`Chipsee ESP32-P4 软件手册 <chipsee_esp32p4_software_manual_cn>`
+
+.. raw:: html
+
+     </div>
+   </div>
+
+.. raw:: html
+
+   </div>
+
 .. toctree::
    :maxdepth: 1
    :titlesonly:
@@ -138,3 +187,5 @@ Industrial HMI Displays Powered by Espressif
    PPC-ESP32P4-070 </PCs/ESP32/P4/Manuals/Hardware/CS10600-ESP32P4-070P>
    PPC-ESP32P4-101 </PCs/ESP32/P4/Manuals/Hardware/PPC-ESP32P4-101>
    AIO-ESP32P4-101 </PCs/ESP32/P4/Manuals/Hardware/CS12800-ESP32P4-101A>
+   Chipsee ESP32-P4 Software Manual </PCs/ESP32/P4/Manuals/Software/Chipsee-ESP32-P4-Software-Manual>
+   Chipsee ESP32-P4 软件手册 </PCs/ESP32/P4/Manuals/Software/Chipsee-ESP32-P4-Software-Manual-CN>

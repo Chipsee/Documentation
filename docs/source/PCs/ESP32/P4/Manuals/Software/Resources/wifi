@@ -1,0 +1,91 @@
+.. _esp32p4_sw_wifi:
+
+Wi-Fi (``p4_wifi``)
+-------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1") — optional ESP32-C6 coprocessor
+
+Provides 2.4 GHz Wi-Fi station mode through the onboard ESP32-C6 running **ESP-Hosted 3.0.7** over SDIO slot 1. Once connected, standard ``esp_wifi``, ``esp_netif``, and lwIP APIs work normally.
+
+.. list-table:: ESP32-P4 ↔ ESP32-C6 SDIO Wiring (All Boards)
+   :align: center
+   :width: 100%
+   :widths: 34 33 33
+   :header-rows: 1
+
+   * - Signal
+     - ESP32-P4
+     - ESP32-C6
+   * - SDIO CLK
+     - GPIO18
+     - GPIO19
+   * - SDIO CMD
+     - GPIO19
+     - GPIO18
+   * - SDIO D0–D3
+     - GPIO14–GPIO17
+     - GPIO20–GPIO23
+   * - C6 Reset (low = reset)
+     - GPIO54
+     - ``EN``
+   * - SDIO Controller
+     - Slot 1 (slot 0 is microSD)
+     - —
+
+.. list-table:: ``p4_wifi`` API
+   :align: center
+   :width: 100%
+   :widths: 48 52
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_wifi_connect(ssid, password)``
+     - Connect and wait for DHCP (30 s timeout, 5 retries)
+   * - ``p4_wifi_connect_with_config(&config, &ip_info)``
+     - Connect with custom timeout/retries and return IP info
+   * - ``p4_wifi_scan(records, &count)``
+     - Blocking scan for 2.4 GHz access points
+   * - ``p4_wifi_disconnect()``
+     - Disconnect from AP while keeping the driver ready
+
+**Setup** (``CMakeLists.txt``: ``REQUIRES p4_wifi``):
+
+Before your first build, append the ESP-Hosted configuration fragment to ``sdkconfig.defaults`` (if an ``sdkconfig`` already exists, delete it or apply the settings in ``menuconfig``):
+
+.. code-block:: bash
+
+   cat components/p4_wifi/sdkconfig.defaults.fragment >> sdkconfig.defaults
+
+**Example:**
+
+.. code-block:: c
+
+   #include "p4_wifi.h"
+
+   wifi_ap_record_t aps[20];
+   uint16_t count = 20;
+   ESP_ERROR_CHECK(p4_wifi_scan(aps, &count));
+   for (uint16_t i = 0; i < count; i++) {
+       printf("%s  ch %u  %d dBm\n", (char *)aps[i].ssid, aps[i].primary, aps[i].rssi);
+   }
+
+   const p4_wifi_config_t config = {
+       .ssid = "my-ssid", .password = "my-password",
+       .timeout_ms = 30000, .max_retries = 5,
+   };
+   esp_netif_ip_info_t ip;
+   ESP_ERROR_CHECK(p4_wifi_connect_with_config(&config, &ip));
+   printf("IP " IPSTR "\n", IP2STR(&ip.ip));
+
+**Notes:**
+
+- **2.4 GHz only** (ESP32-C6 does not support 5 GHz).
+- Returns ``ESP_OK`` after DHCP assigns an address, ``ESP_ERR_TIMEOUT`` after ``timeout_ms`` (``0`` waits forever), or ``ESP_FAIL`` after ``max_retries`` consecutive failures. If the link later drops, it retries up to ``max_retries`` times automatically (resetting on each lease).
+- The first call (scan or connect) initializes ``esp_netif``, the default event loop, and Wi-Fi station mode.
+- Credentials live only in C6 RAM (``WIFI_STORAGE_RAM``); persist them yourself (e.g., encrypted NVS) if needed.
+- Never call ``esp_wifi_deinit()``—the C6 over ESP-Hosted does not recover reliably from deinitialization.
+- If you see SDIO errors or retries, lower ``CONFIG_ESP_HOSTED_HOST_SDIO_CLK_KHZ`` from ``40000`` to ``20000``.
+- Keep ``components/p4_wifi/idf_component.yml`` so ESP-IDF fetches ESP-Hosted.
+
+:pagebreak:`True`

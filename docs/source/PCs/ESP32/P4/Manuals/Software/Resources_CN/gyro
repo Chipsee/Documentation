@@ -1,0 +1,83 @@
+.. _esp32p4_sw_cn_gyro:
+
+六轴 IMU（``p4_gyro``）
+-----------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）— 选配硬件
+
+读取共享 I2C0 总线上的 ST LSM6DS3TR-C 六轴 IMU（加速度计、陀螺仪和温度）。也兼容旧款 LSM6DS3（根据 ``WHO_AM_I`` 自动选择温度换算系数）。Showcase 程序使用它实现屏幕自动上下翻转。
+
+**所有板卡共用：** I2C0（SDA GPIO7，SCL GPIO8），地址 ``0x6A``\ （``P4_GYRO_I2C_ADDRESS``）；若无应答则自动尝试 ``0x6B`` 并打印警告。下表坐标轴以从正面观看默认横屏方向为准。
+
+.. list-table:: 各板型 IMU 中断引脚与坐标轴
+   :align: center
+   :width: 100%
+   :widths: 22 30 48
+   :header-rows: 1
+
+   * - 板型
+     - INT1 引脚
+     - 坐标轴方向（正面横屏视角）
+   * - EPC-ESP32P4-050（5 寸）
+     - GPIO20（``P4_GYRO_INT_GPIO``）
+     - ``+Y`` 朝上，``X`` 沿宽度，``Z`` 穿过板面（正立：``Y ≈ +1 g``）
+   * - EPC-ESP32P4-070（7 寸）
+     - PCA9535 P14（``P4_EXIO_GYRO_INT``）
+     - ``+X`` 朝下，``+Y`` 朝左，``+Z`` 指向背面（正立：``X ≈ −1 g``）
+   * - AIO-ESP32P4-101（10.1 寸）
+     - GPIO48（``P4_GYRO_INT_GPIO``）
+     - ``+X`` 朝下，``+Y`` 朝左，``+Z`` 指向背面（正立：``X ≈ −1 g``）
+
+在 7 寸板上，请先调用 ``p4_io_expander_init()`` 再调用 ``p4_gyro_new()``。因 INT1 位于 PCA9535 上，``P4_GYRO_INT_GPIO`` 为 ``GPIO_NUM_NC``，由 ``p4_gyro_get_interrupt_level()`` 经扩展芯片读取。
+
+.. list-table:: ``p4_gyro`` API
+   :align: center
+   :width: 100%
+   :widths: 46 54
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_gyro_new(bus, &config, &gyro)``
+     - 探测、复位并设为 104 Hz / ±2 g / ±245 dps，INT1 输出数据就绪
+   * - ``p4_gyro_read_sample(gyro, &sample)``
+     - 读取温度、角速度与加速度（含原始值及换算值）
+   * - ``p4_gyro_get_data_ready(gyro, &ready)``
+     - 查询哪些传感器有新数据就绪
+   * - ``p4_gyro_get_interrupt_level(gyro, &level)``
+     - 直接读取 INT1 电平（不注册中断）
+   * - ``p4_gyro_classify_orientation(&sample)``
+     - 判断朝上的传感器轴（``Z`` 主导且 > 0.75 g 时判为平放）
+   * - ``p4_gyro_get_model_name(gyro)``
+     - 返回 ``"LSM6DS3TR-C"`` 或 ``"LSM6DS3"``
+   * - ``p4_gyro_del(gyro)``
+     - 让传感器进入掉电模式并释放句柄
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_gyro``）：
+
+.. code-block:: c
+
+   #include "p4_gyro.h"
+
+   // bus：在 app_main 中创建一次的共享 I2C0 总线句柄
+   p4_gyro_config_t config = P4_GYRO_DEFAULT_CONFIG();
+   p4_gyro_handle_t gyro;
+   ESP_ERROR_CHECK(p4_gyro_new(bus, &config, &gyro));
+
+   while (true) {
+       p4_gyro_sample_t s;
+       ESP_ERROR_CHECK(p4_gyro_read_sample(gyro, &s));
+       printf("acc %.2f %.2f %.2f g, rate %.1f %.1f %.1f dps, %.1f C\n",
+              s.acceleration_g[0], s.acceleration_g[1], s.acceleration_g[2],
+              s.angular_rate_dps[0], s.angular_rate_dps[1], s.angular_rate_dps[2],
+              s.temperature_c);
+       vTaskDelay(pdMS_TO_TICKS(100));  // 传感器更新频率 104 Hz
+   }
+
+**注意事项：**
+
+- ``p4_gyro_classify_orientation()`` 返回传感器轴方向，请结合上表映射至屏幕方向。
+- 因 IMU 为选配硬件，建议捕获初始化错误以便应用在无 IMU 时继续运行。日志会标明原因：``No ACK`` / ``ESP_ERR_NOT_FOUND``\ （未焊接芯片）、``I2C bus did not respond`` / ``ESP_ERR_TIMEOUT``\ （SDA/SCL 异常）或 ``Unsupported WHO_AM_I`` / ``ESP_ERR_INVALID_RESPONSE``\ （地址上为其他芯片）。
+- 所有接口均有互斥锁保护；调用 ``p4_gyro_del()`` 前请先停止使用该句柄的任务。
+
+:pagebreak:`True`

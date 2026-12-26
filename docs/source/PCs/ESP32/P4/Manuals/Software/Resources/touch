@@ -1,0 +1,87 @@
+.. _esp32p4_sw_touch:
+
+Capacitive Touch (``p4_touch``)
+-------------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1")
+
+Drives the Goodix **GT911** capacitive touch controller on the shared I2C0 bus (SDA GPIO7, SCL GPIO8), returning an ``esp_lcd_touch`` handle in the panel's native coordinates. When using a UI, :ref:`p4_lvgl <esp32p4_sw_lvgl>` creates and rotates touch input automatically.
+
+The GT911 selects its I2C address from the INT level when RESET rises: ``p4_touch`` holds INT low (selecting ``0x5D``), then probes ``0x5D`` and ``0x14`` and uses whichever responds. Touch is polled; after reset, INT is handed back to the GT911 (active low while touched, usable for light-sleep wake-up).
+
+.. list-table:: Touch Hardware by Board
+   :align: center
+   :width: 100%
+   :widths: 26 28 16 18 12
+   :header-rows: 1
+
+   * - Board
+     - Reset (low = reset)
+     - INT
+     - Native Frame
+     - Points
+   * - EPC-ESP32P4-050 (5")
+     - GPIO23 (``P4_BOARD_TOUCH_RESET_GPIO``)
+     - GPIO33
+     - 720 x 1280
+     - 5
+   * - EPC-ESP32P4-070 (7")
+     - PCA9535 P11 (``P4_EXIO_TP_RST``)
+     - GPIO33
+     - 1024 x 600
+     - 5
+   * - AIO-ESP32P4-101 (10.1")
+     - GPIO23 (``P4_BOARD_TOUCH_RESET_GPIO``)
+     - GPIO33
+     - 800 x 1280
+     - 10
+
+On the 7" board, call ``p4_io_expander_init()`` before ``p4_touch_new()``.
+
+.. list-table:: ``p4_touch`` API
+   :align: center
+   :width: 100%
+   :widths: 42 58
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_touch_new(bus, &touch)``
+     - Reset GT911, detect I2C address, and start; returns ``ESP_ERR_NOT_FOUND`` if absent
+   * - ``p4_touch_get_handle(touch)``
+     - Return ``esp_lcd_touch_handle_t`` for ``esp_lcd_touch_*`` calls
+   * - ``p4_touch_get_address(touch)``
+     - Return detected I2C address (``0x5D`` or ``0x14``)
+   * - ``p4_touch_del(touch)``
+     - Release the controller
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_touch``):
+
+.. code-block:: c
+
+   #include "driver/i2c_master.h"
+   #include "p4_touch.h"
+
+   // Create the shared I2C0 bus once in your application (SDA GPIO7, SCL GPIO8).
+   p4_touch_handle_t touch;
+   ESP_ERROR_CHECK(p4_touch_new(bus, &touch));
+   esp_lcd_touch_handle_t tp = p4_touch_get_handle(touch);
+
+   while (true) {
+       esp_lcd_touch_point_data_t points[P4_TOUCH_MAX_POINTS];
+       uint8_t count = 0;
+       esp_lcd_touch_read_data(tp);
+       esp_lcd_touch_get_data(tp, points, &count, P4_TOUCH_MAX_POINTS);
+       for (int i = 0; i < count; i++) {
+           printf("point %d: x=%u y=%u\n", i, points[i].x, points[i].y);
+       }
+       vTaskDelay(pdMS_TO_TICKS(20));
+   }
+
+**Notes:**
+
+- Set ``CONFIG_ESP_LCD_TOUCH_MAX_POINTS`` to at least ``P4_TOUCH_MAX_POINTS`` (``cs-esp32p4`` sets it to ``10``), or extra contacts on the 10.1" board are dropped.
+- The component overrides the upstream read function to fetch status and up to 10 contacts in one I2C transfer (upstream supports 5) and filters out invalid/duplicate IDs or out-of-range coordinates.
+- At startup it logs the GT911's configured resolution and converts swapped-orientation reports to the native panel frame.
+
+:pagebreak:`True`

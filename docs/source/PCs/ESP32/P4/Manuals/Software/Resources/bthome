@@ -1,0 +1,70 @@
+.. _esp32p4_sw_bthome:
+
+BTHome v2 Sensors (``p4_bthome``)
+---------------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1") — pure parser/builder, used with :ref:`p4_ble <esp32p4_sw_ble>`
+
+Parses and builds **BTHome v2** connectionless BLE sensor advertisements (service data UUID ``0xFCD2``)—no pairing or connection required. Parsed fields include packet ID, battery, temperature, humidity, illuminance, voltage, count, open/close, motion, and button events (encrypted packets set ``encrypted`` without values).
+
+.. list-table:: ``p4_bthome`` API
+   :align: center
+   :width: 100%
+   :widths: 52 48
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_bthome_parse(data, len, &values)``
+     - Parse service data bytes following UUID ``0xFCD2``
+   * - ``p4_bthome_button_name(event)``
+     - Human-readable label (e.g., ``"double press"``)
+   * - ``p4_bthome_builder_begin(&b, buf, size, trigger_based)``
+     - Start building a service-data payload (UUID included)
+   * - ``p4_bthome_add_packet_id/temperature/button/count(...)``
+     - Append objects in ascending object-ID order
+
+**Receive example** (``CMakeLists.txt``: ``REQUIRES p4_bthome p4_ble``; call from ``p4_ble_scan_start()`` callback):
+
+.. code-block:: c
+
+   #include "p4_ble.h"
+   #include "p4_bthome.h"
+
+   static void on_adv(const p4_ble_adv_t *adv, void *ctx)
+   {
+       const uint8_t *sd;
+       size_t sd_len;
+       p4_bthome_data_t v;
+       if (p4_ble_adv_find_service_data16(adv->data, adv->data_len, P4_BTHOME_UUID, &sd, &sd_len) &&
+           p4_bthome_parse(sd, sd_len, &v) == ESP_OK && v.has_temperature) {
+           printf("%.2f C\n", v.temperature);
+       }
+   }
+
+**Send example** (advertise with ``p4_ble_advertise_start()``):
+
+.. code-block:: c
+
+   #include "p4_ble.h"
+   #include "p4_bthome.h"
+
+   uint8_t sd[16];
+   p4_bthome_builder_t b;
+   p4_bthome_builder_begin(&b, sd, sizeof(sd), false);
+   p4_bthome_add_packet_id(&b, packet_id);    // increment per new reading
+   p4_bthome_add_temperature(&b, 23.5f);
+
+   uint8_t adv[31];
+   size_t adv_len = 0;
+   const uint8_t flags = P4_BLE_AD_FLAGS_GENERAL;
+   p4_ble_adv_append(adv, sizeof(adv), &adv_len, P4_BLE_AD_FLAGS, &flags, 1);
+   p4_ble_adv_append(adv, sizeof(adv), &adv_len, P4_BLE_AD_SERVICE_DATA16, sd, b.len);
+
+**Notes:**
+
+- Sensors retransmit each reading with the same packet ID; deduplicate button events by checking that the packet ID changed.
+- Append builder objects in ascending ID order (packet ID ``0x00``, temperature ``0x02``, button ``0x3A``, count ``0x3D``) and check ``b.overflow``.
+- Tested compatible devices: Shelly BLU Button1 / H&T / Door/Window (encryption off), Xiaomi LYWSD03MMC (pvvx BTHome firmware), and Android phones using nRF Connect advertising ``FCD2`` (e.g., ``40 02 C4 09 03 BF 13``). iPhones cannot advertise service data.
+
+:pagebreak:`True`

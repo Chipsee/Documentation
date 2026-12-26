@@ -1,0 +1,50 @@
+.. _esp32p4_sw_cn_time_sync:
+
+网络授时（``p4_time_sync``）
+----------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）
+
+通过当前默认网络接口（以太网、Wi-Fi 或 4G）向 NTP 服务器同步时间，在单次阻塞调用中更新系统时钟和 :ref:`p4_rtc <esp32p4_sw_cn_rtc>`，并提供固定偏移的 UTC/本地时间换算工具。
+
+.. list-table:: ``p4_time_sync`` API
+   :align: center
+   :width: 100%
+   :widths: 52 48
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_time_sync_from_network(rtc, &config, &result)``
+     - 执行 SNTP → 更新系统时钟 → 将 UTC 写入 RTC
+   * - ``p4_time_sync_utc_to_local(&utc, offset_min, &local)``
+     - UTC 转本地时间（偏移 −720 至 +840 分钟）
+   * - ``p4_time_sync_local_to_utc(&local, offset_min, &utc)``
+     - 本地时间转回 UTC
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_time_sync``）：
+
+.. code-block:: c
+
+   #include "p4_time_sync.h"
+
+   // rtc：来自 p4_rtc_new()；需确保默认网络已获取 IPv4 地址
+   const p4_time_sync_config_t config = {
+       .server = "pool.ntp.org",  // NULL 使用默认服务器
+       .timeout_ms = 15000,
+   };
+   p4_time_sync_result_t result;
+   esp_err_t err = p4_time_sync_from_network(rtc, &config, &result);
+   if (err == ESP_OK) {
+       p4_rtc_datetime_t local;
+       p4_time_sync_utc_to_local(&result.utc, 8 * 60, &local);  // UTC+8
+       printf("%02u:%02u local\n", local.hour, local.minute);
+   }
+
+**注意事项：**
+
+- 会检查 ``esp_netif_get_default_netif()`` 是否具有 IPv4 地址（无则返回 ``ESP_ERR_NOT_FOUND``），运行 SNTP 直至同步成功或超时（``ESP_ERR_TIMEOUT``），随后停止 SNTP 并写入 RTC（回读校验）。
+- 单次阻塞调用，不运行后台服务；请在独立 FreeRTOS 任务中调用，**切勿**\ 放在 LVGL 回调内。
+- 转换函数使用固定分钟偏移，不处理夏令时，也不会修改全局 ``TZ`` 环境变量。
+
+:pagebreak:`True`

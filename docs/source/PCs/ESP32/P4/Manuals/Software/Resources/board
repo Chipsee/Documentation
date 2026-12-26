@@ -1,0 +1,246 @@
+.. _esp32p4_sw_board:
+
+Board Selection & Pin Map (``p4_board``)
+========================================
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1")
+
+``p4_board`` selects the target board and exposes a macro for every pin and hardware feature so the same application code builds for all three boards. Every other component includes ``p4_board.h``.
+
+Select the board in ``menuconfig`` (**Chipsee ESP32-P4 board → Board**) or via ``sdkconfig.defaults.p4_050``, ``_070``, or ``_101``:
+
+.. list-table:: Board Kconfig Options
+   :align: center
+   :width: 100%
+   :widths: 34 33 33
+   :header-rows: 1
+
+   * - Board
+     - Screen
+     - Kconfig Option
+   * - EPC-ESP32P4-050
+     - 5", UI 1280 x 720
+     - ``CONFIG_P4_BOARD_050``
+   * - EPC-ESP32P4-070
+     - 7", UI 1024 x 600
+     - ``CONFIG_P4_BOARD_070``
+   * - AIO-ESP32P4-101
+     - 10.1", UI 1280 x 800
+     - ``CONFIG_P4_BOARD_101``
+
+Key Macros
+----------
+
+.. code-block:: c
+
+   #include "p4_board.h"
+
+   #if P4_BOARD_HAS_RELAY
+       p4_relay_init();
+   #endif
+   printf("%s, buzzer on GPIO%d\n", P4_BOARD_MODEL, P4_BOARD_BUZZER_GPIO);
+
+.. list-table:: ``p4_board.h`` Macros
+   :align: center
+   :width: 100%
+   :widths: 45 55
+   :header-rows: 1
+
+   * - Macro
+     - Meaning
+   * - ``P4_BOARD_IS_050``, ``_IS_070``, ``_IS_101``
+     - ``1`` for the selected board
+   * - ``P4_BOARD_MODEL``, ``P4_BOARD_TITLE``, ``P4_BOARD_SIZE_INCH``
+     - Board identifiers, e.g. ``"EPC-ESP32P4-050"``
+   * - ``P4_BOARD_*_GPIO``
+     - Pin of a function; ``-1`` when on the 7" I/O expander or absent
+   * - ``P4_BOARD_HAS_*``
+     - ``1`` if the board has the feature (CAN, relay, camera, isolated I/O, etc.)
+   * - ``P4_BOARD_RS485_CHANNELS``, ``P4_BOARD_EXT_GPIO_COUNT``, ``P4_BOARD_SPEAKERS``, ``P4_BOARD_TOUCH_MAX_POINTS``
+     - Hardware counts
+   * - ``P4_BOARD_ID``
+     - ``50``, ``70``, or ``101`` (used by the Modbus / RS485 demos)
+
+Shared Pins & I2C Addresses (All Three Boards)
+----------------------------------------------
+
+.. list-table:: Common Pin Assignments
+   :align: center
+   :width: 100%
+   :widths: 30 48 22
+   :header-rows: 1
+
+   * - Function
+     - Pins
+     - Component
+   * - I2C0 (shared bus)
+     - SDA GPIO7, SCL GPIO8
+     - See I2C table below
+   * - Display backlight PWM
+     - GPIO26
+     - ``p4_display``
+   * - RTC ``/INT``
+     - GPIO0
+     - ``p4_rtc``
+   * - Audio I2S
+     - MCLK 13, SCLK 12, LRCK 10, DSDIN 9, ASDOUT 11
+     - ``p4_audio``
+   * - CAN
+     - TX GPIO22, RX GPIO21
+     - ``p4_can``
+   * - RS232-0 / RS232-2
+     - TX 37 / RX 38, TX 3 / RX 2
+     - ``p4_rs232``
+   * - RS485_3
+     - TX GPIO5, RX GPIO4
+     - ``p4_rs485``, ``p4_modbus``
+   * - microSD (SDMMC slot 0)
+     - CLK 43, CMD 44, D0–D3 39–42
+     - ``p4_sdcard``
+   * - ESP32-C6 (SDIO slot 1)
+     - CLK 18, CMD 19, D0–D3 14–17, reset GPIO54
+     - ``p4_wifi``, ``p4_ble``
+   * - Ethernet RMII
+     - MDC 31, MDIO 52, reset 51, REF_CLK 50, TX_EN 49, TXD0/1 34/35, CRS_DV 28, RXD0/1 29/30
+     - ``p4_ethernet``
+   * - USB 2.0 HS host
+     - Dedicated pins → USB2514B hub
+     - ``p4_usb_host``, ``p4_4g``
+   * - MIPI-DSI display, MIPI-CSI camera
+     - Dedicated pins
+     - ``p4_display``, ``p4_camera``
+
+.. list-table:: Shared I2C0 Device Addresses
+   :align: center
+   :width: 100%
+   :widths: 45 25 30
+   :header-rows: 1
+
+   * - I2C Device
+     - Address
+     - Component
+   * - Audio codec ES8389
+     - ``0x10``
+     - ``p4_audio``
+   * - Touch GT911
+     - ``0x5D`` (or ``0x14``)
+     - ``p4_touch``
+   * - RTC RX-8025T
+     - ``0x32``
+     - ``p4_rtc``
+   * - Camera OV5647 (optional, not supplied)
+     - ``0x36``
+     - ``p4_camera``
+   * - Camera SC2336 (optional, not supplied)
+     - ``0x30``
+     - ``p4_camera``
+   * - FRAM FM24W256 (optional)
+     - ``0x50``
+     - ``p4_fram``
+   * - IMU LSM6DS3TR-C (optional)
+     - ``0x6A``
+     - ``p4_gyro``
+   * - I/O expander PCA9535 (7" only)
+     - ``0x21``
+     - ``p4_io_expander_070``
+
+Board-Specific Pins
+-------------------
+
+.. list-table:: EPC-ESP32P4-050 (5")
+   :align: center
+   :width: 100%
+   :widths: 35 28 37
+   :header-rows: 1
+
+   * - Function
+     - Pin
+     - Macro
+   * - Touch reset / INT
+     - GPIO23 / GPIO33
+     - ``P4_BOARD_TOUCH_RESET_GPIO``, ``P4_BOARD_TOUCH_INT_GPIO``
+   * - Buzzer
+     - GPIO46
+     - ``P4_BOARD_BUZZER_GPIO``
+   * - Speaker amplifier enable
+     - GPIO53
+     - ``P4_BOARD_SPEAKER_GPIO``
+   * - IMU INT1
+     - GPIO20
+     - ``P4_BOARD_GYRO_INT_GPIO``
+   * - Status LED (red, low = on)
+     - GPIO32
+     - ``P4_BOARD_STATUS_LED_GPIO``
+   * - RS485_4
+     - TX GPIO48, RX GPIO47
+     - --
+   * - I2C header (EPC only)
+     - Shared I2C0 bus
+     - ``P4_BOARD_HAS_I2C_HEADER``
+
+.. list-table:: EPC-ESP32P4-070 (7")
+   :align: center
+   :width: 100%
+   :widths: 35 35 30
+   :header-rows: 1
+
+   * - Function
+     - Pin
+     - Macro / Component
+   * - Touch INT
+     - GPIO33
+     - ``P4_BOARD_TOUCH_INT_GPIO``
+   * - I/O expander ``/INT``
+     - GPIO20
+     - ``P4_EXIO_INT_GPIO``
+   * - RS485_4
+     - TX GPIO48, RX GPIO47
+     - --
+   * - Main connector GPIOs
+     - GPIO23 (13), GPIO27 (14), GPIO32 (15), GPIO1 (16)
+     - ``p4_ext_gpio``
+   * - Touch reset, buzzer, speaker enable, IMU INT, status LED, isolated I/O
+     - PCA9535 pins
+     - See :ref:`p4_io_expander_070 <esp32p4_sw_io_expander_070>`
+
+.. list-table:: AIO-ESP32P4-101 (10.1")
+   :align: center
+   :width: 100%
+   :widths: 35 35 30
+   :header-rows: 1
+
+   * - Function
+     - Pin
+     - Macro / Component
+   * - LCD reset
+     - GPIO27
+     - ``P4_BOARD_LCD_RESET_GPIO``
+   * - Touch reset / INT
+     - GPIO23 / GPIO33
+     - ``P4_BOARD_TOUCH_RESET_GPIO``, ``P4_BOARD_TOUCH_INT_GPIO``
+   * - Buzzer
+     - GPIO46
+     - ``P4_BOARD_BUZZER_GPIO``
+   * - Speaker amplifiers enable
+     - GPIO53
+     - ``P4_BOARD_SPEAKER_GPIO``
+   * - IMU INT1
+     - GPIO48
+     - ``P4_BOARD_GYRO_INT_GPIO``
+   * - Status LED (red, low = on)
+     - GPIO32
+     - ``P4_BOARD_STATUS_LED_GPIO``
+   * - Relay coil
+     - GPIO20
+     - ``p4_relay_101``
+   * - Button (keyboard, low = pressed)
+     - GPIO1
+     - ``P4_BOARD_KEY_GPIO``
+   * - BOOT button
+     - GPIO35 (shared with Ethernet TXD1: download mode only)
+     - --
+   * - EN button
+     - ESP32-P4 reset
+     - --
+
+:pagebreak:`True`

@@ -1,0 +1,70 @@
+.. _esp32p4_sw_cn_bthome:
+
+BTHome v2 传感器（``p4_bthome``）
+---------------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）— 纯解析/构造库，配合 :ref:`p4_ble <esp32p4_sw_cn_ble>` 使用
+
+解析和构造 **BTHome v2** 无连接 BLE 传感器广播（服务数据 UUID ``0xFCD2``），无需配对或建链。已支持解析：包序号、电量、温度、湿度、光照、电压、计数、开/关状态、人体感应与按键事件（加密广播仅置位 ``encrypted`` 标志而不返回数值）。
+
+.. list-table:: ``p4_bthome`` API
+   :align: center
+   :width: 100%
+   :widths: 52 48
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_bthome_parse(data, len, &values)``
+     - 解析 UUID ``0xFCD2`` 之后的服务数据
+   * - ``p4_bthome_button_name(event)``
+     - 返回按键事件文本（如 ``"double press"``）
+   * - ``p4_bthome_builder_begin(&b, buf, size, trigger_based)``
+     - 初始化待广播的服务数据缓冲（含 UUID）
+   * - ``p4_bthome_add_packet_id/temperature/button/count(...)``
+     - 按对象 ID 升序追加数据项
+
+**接收示例**\ （``CMakeLists.txt``：``REQUIRES p4_bthome p4_ble``；在 ``p4_ble_scan_start()`` 回调内调用）：
+
+.. code-block:: c
+
+   #include "p4_ble.h"
+   #include "p4_bthome.h"
+
+   static void on_adv(const p4_ble_adv_t *adv, void *ctx)
+   {
+       const uint8_t *sd;
+       size_t sd_len;
+       p4_bthome_data_t v;
+       if (p4_ble_adv_find_service_data16(adv->data, adv->data_len, P4_BTHOME_UUID, &sd, &sd_len) &&
+           p4_bthome_parse(sd, sd_len, &v) == ESP_OK && v.has_temperature) {
+           printf("%.2f C\n", v.temperature);
+       }
+   }
+
+**发送示例**\ （配合 ``p4_ble_advertise_start()`` 广播）：
+
+.. code-block:: c
+
+   #include "p4_ble.h"
+   #include "p4_bthome.h"
+
+   uint8_t sd[16];
+   p4_bthome_builder_t b;
+   p4_bthome_builder_begin(&b, sd, sizeof(sd), false);
+   p4_bthome_add_packet_id(&b, packet_id);    // 每次新读数递增
+   p4_bthome_add_temperature(&b, 23.5f);
+
+   uint8_t adv[31];
+   size_t adv_len = 0;
+   const uint8_t flags = P4_BLE_AD_FLAGS_GENERAL;
+   p4_ble_adv_append(adv, sizeof(adv), &adv_len, P4_BLE_AD_FLAGS, &flags, 1);
+   p4_ble_adv_append(adv, sizeof(adv), &adv_len, P4_BLE_AD_SERVICE_DATA16, sd, b.len);
+
+**注意事项：**
+
+- 传感器会用相同的包序号重复发送同一读数，请仅在包序号变化时统计按键事件。
+- 构造时请按 ID 升序添加对象（包序号 ``0x00``、温度 ``0x02``、按键 ``0x3A``、计数 ``0x3D``），并检查 ``b.overflow``。
+- 已测试兼容设备：Shelly BLU Button1 / H&T / Door/Window（关闭加密）、刷入 pvvx BTHome 固件的小米温湿度计 LYWSD03MMC、使用 nRF Connect 广播 ``FCD2`` 服务数据的安卓手机（如 ``40 02 C4 09 03 BF 13``）。iPhone 不支持广播服务数据。
+
+:pagebreak:`True`

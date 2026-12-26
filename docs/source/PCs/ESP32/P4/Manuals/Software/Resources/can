@@ -1,0 +1,88 @@
+.. _esp32p4_sw_can:
+
+CAN Bus (``p4_can``)
+--------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1")
+
+Provides Classic CAN 2.0 via the ESP32-P4 TWAI controller (ESP-IDF 6 ``esp_twai`` driver), supporting 11-bit standard frames, 29-bit extended frames, and remote frames.
+
+.. list-table:: CAN Hardware (All Boards)
+   :align: center
+   :width: 100%
+   :widths: 26 48 26
+   :header-rows: 1
+
+   * - Item
+     - Value
+     - Macro
+   * - Transceiver
+     - TI SN65HVD230 (3.3 V, high-speed mode)
+     - —
+   * - CAN TX / RX
+     - GPIO22 / GPIO21
+     - ``P4_CAN_TX_GPIO`` / ``P4_CAN_RX_GPIO``
+   * - Connector
+     - ``CAN_H``, ``CAN_L``, ``GND``
+     - —
+   * - Termination
+     - **Not fitted — external 120 Ω resistor required**
+     - —
+
+.. important::
+
+   **A 120 Ω resistor across CAN_H and CAN_L is mandatory.** Each line has a 10 kΩ bias resistor (to 3.3 V and GND). Without 120 Ω termination, the pair sits roughly 2 V apart, making the transceiver report a permanently dominant bus so nothing can transmit—even in self-test mode. With 120 Ω (or 60 Ω for a bus terminated at both ends), the differential voltage drops to tens of mV and communication works normally.
+
+.. list-table:: ``p4_can`` API & Operating Modes
+   :align: center
+   :width: 100%
+   :widths: 44 56
+   :header-rows: 1
+
+   * - Function / Mode
+     - Purpose
+   * - ``p4_can_start(&config, &can)``
+     - Start TWAI (default 500 kbit/s, normal mode, RX queue 32; one instance)
+   * - ``p4_can_send(can, &frame, timeout_ms)``
+     - Send a frame; returns once transmitted or failed
+   * - ``p4_can_receive(can, &frame, timeout_ms)``
+     - Read a frame from the RX queue
+   * - ``p4_can_get_status(can, &status)``
+     - Query error state, error counters, and frame counters
+   * - ``p4_can_recover(can)``
+     - Recover from bus-off state
+   * - ``p4_can_stop(can)``
+     - Stop the controller
+   * - ``P4_CAN_MODE_NORMAL``
+     - Standard bus node (requires ≥1 other node for ACK)
+   * - ``P4_CAN_MODE_LISTEN_ONLY``
+     - Passive monitor (never transmits/ACKs; send returns ``ESP_ERR_NOT_SUPPORTED``)
+   * - ``P4_CAN_MODE_SELF_TEST``
+     - Single-board test: frames exit the transceiver and return on RX without ACK
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_can``):
+
+.. code-block:: c
+
+   #include "p4_can.h"
+
+   p4_can_config_t config = P4_CAN_DEFAULT_CONFIG();
+   config.bitrate = 250000;  // e.g. 125000, 250000, 500000, 1000000
+   p4_can_handle_t can;
+   ESP_ERROR_CHECK(p4_can_start(&config, &can));
+
+   p4_can_frame_t tx = {.id = 0x123, .dlc = 2, .data = {0xAB, 0xCD}};
+   esp_err_t err = p4_can_send(can, &tx, 100);
+
+   p4_can_frame_t rx;
+   if (p4_can_receive(can, &rx, 1000) == ESP_OK) {
+       printf("id 0x%lx, %u bytes\n", (unsigned long)rx.id, rx.dlc);
+   }
+
+**Notes:**
+
+- In normal mode, every frame requires an ACK from another node. Without one, the controller retransmits 3 times before returning ``ESP_FAIL`` (or ``ESP_ERR_TIMEOUT``) and incrementing the TX error counter.
+- No hardware ID filter is applied; all standard and extended frames enter the RX queue. If the queue fills, new frames are dropped and counted in ``status.rx_dropped``.
+- Self-test verifies the GPIOs, transceiver, and transceiver power, not cabling to external nodes.
+
+:pagebreak:`True`

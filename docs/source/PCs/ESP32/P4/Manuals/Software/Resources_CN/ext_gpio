@@ -1,0 +1,78 @@
+.. _esp32p4_sw_cn_ext_gpio:
+
+直连外部 GPIO（``p4_ext_gpio``）
+--------------------------------
+
+**支持设备：** **仅限** EPC-ESP32P4-070（7 寸）（050 和 101 不支持）
+
+对 7 寸板主接口引出的 4 个 ESP32-P4 直连 GPIO 做的轻量封装，方便按端子编号访问。
+
+.. warning::
+
+   每个引脚仅串联 0 Ω 电阻并配有对地 ESD 二极管——即为原生 **3.3 V ESP32-P4 GPIO，不耐 5 V**，无隔离也无限流。驱动继电器、电机等较大负载时请加三极管或驱动芯片。
+
+.. list-table:: 主接口直连 GPIO 引脚（EPC-ESP32P4-070）
+   :align: center
+   :width: 100%
+   :widths: 44 28 28
+   :header-rows: 1
+
+   * - 名称 / 信号
+     - ESP32-P4 引脚
+     - 端子脚号
+   * - ``P4_EXT_GPIO_1``
+     - GPIO23
+     - 13
+   * - ``P4_EXT_GPIO_2``
+     - GPIO27
+     - 14
+   * - ``P4_EXT_GPIO_3``
+     - GPIO32
+     - 15
+   * - ``P4_EXT_GPIO_4``
+     - GPIO1
+     - 16
+   * - 电源输出（5 V，可定制 3.3 V）
+     - —
+     - 1
+   * - GND
+     - —
+     - 2
+
+在 **EPC-ESP32P4-050** 和 **AIO-ESP32P4-101** 上，``P4_EXT_GPIO_COUNT`` 为 ``0``，所有函数均返回 ``ESP_ERR_INVALID_ARG``。
+
+.. list-table:: ``p4_ext_gpio`` API
+   :align: center
+   :width: 100%
+   :widths: 44 56
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_ext_gpio_config(pin, mode)``
+     - 配置浮空/上拉/下拉输入或推挽输出（初始低电平）
+   * - ``p4_ext_gpio_set_level(pin, high)``
+     - 输出高或低电平
+   * - ``p4_ext_gpio_get_level(pin, &high)``
+     - 读取当前电平（输入输出均可）
+   * - ``p4_ext_gpio_reset(pin)``
+     - 将引脚恢复为复位默认状态
+   * - ``p4_ext_gpio_num(pin)``
+     - 获取 ESP32-P4 GPIO 号（用于 LEDC PWM、PCNT、中断等）
+   * - ``p4_ext_gpio_connector_pin(pin)``
+     - 获取对应的物理端子脚号
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_ext_gpio``）：
+
+.. code-block:: c
+
+   #include "p4_ext_gpio.h"
+
+   ESP_ERROR_CHECK(p4_ext_gpio_config(P4_EXT_GPIO_1, P4_EXT_GPIO_MODE_OUTPUT));
+   ESP_ERROR_CHECK(p4_ext_gpio_set_level(P4_EXT_GPIO_1, true));
+
+   ESP_ERROR_CHECK(p4_ext_gpio_config(P4_EXT_GPIO_2, P4_EXT_GPIO_MODE_INPUT_PULLUP));
+   bool level;
+   ESP_ERROR_CHECK(p4_ext_gpio_get_level(P4_EXT_GPIO_2, &level));
+
+:pagebreak:`True`

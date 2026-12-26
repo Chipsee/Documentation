@@ -1,0 +1,50 @@
+.. _esp32p4_sw_cn_audio_player:
+
+WAV 音频播放（``p4_audio_player``）
+-----------------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）
+
+通过 :ref:`p4_audio <esp32p4_sw_cn_audio>` 播放嵌入固件中的 WAV 文件（``components/p4_audio_player/short_music_48k_stereo_16bit.wav``）。函数会校验文件头（48 kHz、16 位、立体声 PCM）并按 4 KB 分块送入 ``p4_audio_write()``；格式不符则返回 ``ESP_ERR_NOT_SUPPORTED``。
+
+在 5 寸和 7 寸板（单喇叭）上播放\ **左声道**；在 10.1 寸板及所有板型的耳机输出上播放双声道。
+
+.. list-table:: ``p4_audio_player`` API
+   :align: center
+   :width: 100%
+   :widths: 45 55
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_audio_player_play_stored(audio)``
+     - 播放内置 WAV 文件；播放完成后返回
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_audio_player``）：
+
+.. code-block:: c
+
+   #include "p4_audio_player.h"
+
+   // audio：来自 p4_audio_new()
+   ESP_ERROR_CHECK(p4_audio_set_speaker_enabled(audio, true));
+   vTaskDelay(pdMS_TO_TICKS(20));  // 等待功放稳定
+   ESP_ERROR_CHECK(p4_audio_player_play_stored(audio));
+   ESP_ERROR_CHECK(p4_audio_set_speaker_enabled(audio, false));
+
+**替换内置音频：**
+
+使用 ``ffmpeg`` 将音频转换为 48 kHz、16 位、立体声 PCM，保持文件名为 ``short_music_48k_stereo_16bit.wav`` 并重新编译。WAV 每秒占用 **192 KB** ``factory`` 分区空间，请控制时长。
+
+.. code-block:: bash
+
+   # 完整转换
+   ffmpeg -i input.mp3 -ar 48000 -ac 2 -sample_fmt s16 -c:a pcm_s16le \
+          -map_metadata -1 short_music_48k_stereo_16bit.wav
+
+   # 从 0:10 截取 25 秒并带 2 秒淡出
+   ffmpeg -ss 10 -i input.flac -t 25 -af "afade=t=out:st=23:d=2" \
+          -ar 48000 -ac 2 -sample_fmt s16 -c:a pcm_s16le \
+          -map_metadata -1 short_music_48k_stereo_16bit.wav
+
+:pagebreak:`True`

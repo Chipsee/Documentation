@@ -1,0 +1,71 @@
+.. _esp32p4_sw_cn_ethernet:
+
+以太网（``p4_ethernet``）
+-------------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）
+
+启动 ESP32-P4 内置 EMAC 及板载 10/100 Mbit/s RJ45 PHY，并通过 DHCP 获取 IPv4 地址。连接成功后，可像普通 ESP32 一样使用 lwIP / ``esp_netif`` socket、HTTP 与 MQTT。
+
+.. list-table:: 以太网硬件（所有板卡共用）
+   :align: center
+   :width: 100%
+   :widths: 36 64
+   :header-rows: 1
+
+   * - 项目
+     - 参数
+   * - PHY
+     - IC+ IP101GRI，RMII，地址 ``1``
+   * - MDC / MDIO
+     - GPIO31 / GPIO52
+   * - PHY 复位（低有效）
+     - GPIO51
+   * - RMII ``REF_CLK``\ （50 MHz 输入）
+     - GPIO50
+   * - ``TX_EN``、``TXD0``、``TXD1``
+     - GPIO49、GPIO34、GPIO35
+   * - ``CRS_DV``、``RXD0``、``RXD1``
+     - GPIO28、GPIO29、GPIO30
+
+.. list-table:: ``p4_ethernet`` API
+   :align: center
+   :width: 100%
+   :widths: 44 56
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_ethernet_start()``
+     - 启动以太网 EMAC 与 DHCP（仅调用一次，运行至重启）
+   * - ``p4_ethernet_get_status(&status)``
+     - 读取链路状态、速率、双工模式、IP/掩码/网关及 MAC
+
+**示例**\ （``CMakeLists.txt``：``REQUIRES p4_ethernet``；``sdkconfig.defaults``：``CONFIG_ETH_USE_ESP32_EMAC=y``）：
+
+.. code-block:: c
+
+   #include "esp_netif.h"
+   #include "p4_ethernet.h"
+
+   ESP_ERROR_CHECK(p4_ethernet_start());
+
+   p4_ethernet_status_t st;
+   do {
+       vTaskDelay(pdMS_TO_TICKS(500));
+       p4_ethernet_get_status(&st);
+   } while (!st.dhcp_has_address);
+
+   esp_ip4_addr_t ip = {.addr = st.ip_address};
+   printf("IP " IPSTR ", %u Mbit/s %s duplex\n", IP2STR(&ip),
+          st.speed_mbps, st.full_duplex ? "full" : "half");
+
+**注意事项：**
+
+- ``p4_ethernet_start()`` 会按需调用 ``esp_netif_init()`` 与创建默认事件循环，可与 Wi-Fi、4G 共存。重复调用返回 ``ESP_ERR_INVALID_STATE``，无停止接口。
+- 也可监听 ``IP_EVENT_ETH_GOT_IP`` 事件而非轮询。IPv4 字段为网络字节序（兼容 ``IP2STR``）。
+- 获取地址后会自动 ping 网关 5 次并将结果写入 ``status`` 的 ``gateway_ping_*`` 字段。
+- 自动处理网线拔插与 DHCP 重获。
+- 请保留 ``components/p4_ethernet/idf_component.yml``，以便自动拉取 ``espressif/ip101`` 驱动。
+
+:pagebreak:`True`

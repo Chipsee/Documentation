@@ -1,0 +1,91 @@
+.. _esp32p4_sw_cn_wifi:
+
+Wi-Fi（``p4_wifi``）
+--------------------
+
+**支持设备：** EPC-ESP32P4-050（5 寸）、EPC-ESP32P4-070（7 寸）、AIO-ESP32P4-101（10.1 寸）— 选配 ESP32-C6 协处理器
+
+通过运行 **ESP-Hosted 3.0.7** 固件的板载 ESP32-C6（经 SDIO 槽 1 连接）提供 2.4 GHz Wi-Fi Station 模式。连接后可直接使用标准 ``esp_wifi``、``esp_netif`` 与 lwIP API。
+
+.. list-table:: ESP32-P4 ↔ ESP32-C6 SDIO 连线（所有板卡共用）
+   :align: center
+   :width: 100%
+   :widths: 34 33 33
+   :header-rows: 1
+
+   * - 信号
+     - ESP32-P4
+     - ESP32-C6
+   * - SDIO CLK
+     - GPIO18
+     - GPIO19
+   * - SDIO CMD
+     - GPIO19
+     - GPIO18
+   * - SDIO D0–D3
+     - GPIO14–GPIO17
+     - GPIO20–GPIO23
+   * - C6 复位（低有效）
+     - GPIO54
+     - ``EN``
+   * - SDIO 控制器
+     - 槽 1（槽 0 用于 microSD）
+     - —
+
+.. list-table:: ``p4_wifi`` API
+   :align: center
+   :width: 100%
+   :widths: 48 52
+   :header-rows: 1
+
+   * - 函数
+     - 作用
+   * - ``p4_wifi_connect(ssid, password)``
+     - 连接并等待 DHCP（超时 30 s，重试 5 次）
+   * - ``p4_wifi_connect_with_config(&config, &ip_info)``
+     - 自定义超时与重试次数，并返回 IP 信息
+   * - ``p4_wifi_scan(records, &count)``
+     - 阻塞扫描 2.4 GHz 热点
+   * - ``p4_wifi_disconnect()``
+     - 断开当前 AP（驱动保持就绪）
+
+**配置**\ （``CMakeLists.txt``：``REQUIRES p4_wifi``）：
+
+首次编译前，将 ESP-Hosted 配置片段追加到 ``sdkconfig.defaults``\ （若已有 ``sdkconfig``，请先删除或在 ``menuconfig`` 中手动应用）：
+
+.. code-block:: bash
+
+   cat components/p4_wifi/sdkconfig.defaults.fragment >> sdkconfig.defaults
+
+**示例：**
+
+.. code-block:: c
+
+   #include "p4_wifi.h"
+
+   wifi_ap_record_t aps[20];
+   uint16_t count = 20;
+   ESP_ERROR_CHECK(p4_wifi_scan(aps, &count));
+   for (uint16_t i = 0; i < count; i++) {
+       printf("%s  ch %u  %d dBm\n", (char *)aps[i].ssid, aps[i].primary, aps[i].rssi);
+   }
+
+   const p4_wifi_config_t config = {
+       .ssid = "my-ssid", .password = "my-password",
+       .timeout_ms = 30000, .max_retries = 5,
+   };
+   esp_netif_ip_info_t ip;
+   ESP_ERROR_CHECK(p4_wifi_connect_with_config(&config, &ip));
+   printf("IP " IPSTR "\n", IP2STR(&ip.ip));
+
+**注意事项：**
+
+- **仅支持 2.4 GHz**\ （ESP32-C6 不支持 5 GHz）。
+- 获取到 DHCP 地址后返回 ``ESP_OK``，超时返回 ``ESP_ERR_TIMEOUT``\ （``0`` 表示无限等待），连续失败 ``max_retries`` 次返回 ``ESP_FAIL``。断线后自动重连最多 ``max_retries`` 次（每次拿到地址后重置计数）。
+- 首次调用（扫描或连接）会自动初始化 ``esp_netif``、默认事件循环与 Wi-Fi Station 模式。
+- 凭据仅存于 C6 RAM（``WIFI_STORAGE_RAM``）；如需持久化请自行保存（例如加密 NVS）。
+- 切勿调用 ``esp_wifi_deinit()``——ESP-Hosted 架构下的 C6 在反初始化后无法可靠恢复。
+- 如出现 SDIO 错误或重试，请将 ``CONFIG_ESP_HOSTED_HOST_SDIO_CLK_KHZ`` 由 ``40000`` 降至 ``20000``。
+- 请保留 ``components/p4_wifi/idf_component.yml``，以便拉取 ESP-Hosted 组件。
+
+:pagebreak:`True`

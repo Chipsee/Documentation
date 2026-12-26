@@ -1,0 +1,139 @@
+Build, Flash & Quick Start
+==========================
+
+Prerequisites
+-------------
+
+Building requires **ESP-IDF 6.1** or newer (see `Espressif ESP32-P4 Get Started <https://docs.espressif.com/projects/esp-idf/en/latest/esp32p4/get-started/>`_).
+
+Each board has its own build directory and ``sdkconfig``, so all three can be built side by side.
+
+Build and Flash
+---------------
+
+Connect the board's USB-C port (USB Serial/JTAG) and run the command for your board:
+
+.. code-block:: bash
+
+   # EPC-ESP32P4-050 (5")
+   idf.py -B build_050 -D SDKCONFIG=sdkconfig.p4_050 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_050" \
+          -p PORT flash monitor
+
+   # EPC-ESP32P4-070 (7")
+   idf.py -B build_070 -D SDKCONFIG=sdkconfig.p4_070 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_070" \
+          -p PORT flash monitor
+
+   # AIO-ESP32P4-101 (10.1")
+   idf.py -B build_101 -D SDKCONFIG=sdkconfig.p4_101 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_101" \
+          -p PORT flash monitor
+
+``PORT`` is the serial port, e.g. ``/dev/ttyACM0`` (Linux), ``/dev/cu.usbmodem*`` (macOS), or ``COM3`` (Windows). Exit the serial monitor with ``Ctrl+]``.
+
+To build only (without a board connected; output binary is in ``build_xxx/CS-ESP32P4-FW-xxx.bin``):
+
+.. code-block:: bash
+
+   # EPC-ESP32P4-050 (5")
+   idf.py -B build_050 -D SDKCONFIG=sdkconfig.p4_050 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_050" build
+
+   # EPC-ESP32P4-070 (7")
+   idf.py -B build_070 -D SDKCONFIG=sdkconfig.p4_070 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_070" build
+
+   # AIO-ESP32P4-101 (10.1")
+   idf.py -B build_101 -D SDKCONFIG=sdkconfig.p4_101 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_101" build
+
+To open ``menuconfig`` for a specific board:
+
+.. code-block:: bash
+
+   # EPC-ESP32P4-050 (5")
+   idf.py -B build_050 -D SDKCONFIG=sdkconfig.p4_050 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_050" menuconfig
+
+   # EPC-ESP32P4-070 (7")
+   idf.py -B build_070 -D SDKCONFIG=sdkconfig.p4_070 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_070" menuconfig
+
+   # AIO-ESP32P4-101 (10.1")
+   idf.py -B build_101 -D SDKCONFIG=sdkconfig.p4_101 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_101" menuconfig
+
+.. attention::
+
+   - Pass all three options every time, with every command: build directory (``-B``), ``SDKCONFIG``, and ``SDKCONFIG_DEFAULTS``.
+   - ``SDKCONFIG_DEFAULTS`` is read only when ``sdkconfig.p4_xxx`` is first created. After editing a defaults file, delete ``sdkconfig.p4_xxx``.
+   - The firmware version shown in the boot log comes from ``version.txt``.
+   - The **Built** timestamp on the **System Info** page is captured when ESP-IDF compiles ``esp_app_desc.c``. To refresh it on an incremental build, delete its object file first (e.g. for ``build_050``):
+
+     .. code-block:: bash
+
+        cmake -E rm -f build_050/esp-idf/esp_app_format/CMakeFiles/__idf_esp_app_format.dir/esp_app_desc.c.obj
+
+EPC-ESP32P4-070 Panel Selection
+-------------------------------
+
+The 7" board is manufactured with one of two 1024 x 600 panels: **JD9165** (default) or **EK79007**. With the wrong panel selected, the backlight turns on but the screen stays black. Select it in ``menuconfig`` under **Chipsee ESP32-P4 board → EPC-ESP32P4-070 panel**:
+
+.. code-block:: bash
+
+   idf.py -B build_070 -D SDKCONFIG=sdkconfig.p4_070 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_070" menuconfig
+
+Both the boot log and the **System Info** page report which panel driver the firmware is using.
+
+Merge and Flash a Complete Image
+--------------------------------
+
+``merge-bin`` builds the firmware if needed and merges the bootloader, partition table, and app into one file that can be flashed at offset ``0x0`` without ESP-IDF (example for the 5" board):
+
+.. code-block:: bash
+
+   idf.py -B build_050 -D SDKCONFIG=sdkconfig.p4_050 \
+          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4_050" \
+          merge-bin -o firmware.bin
+   python -m esptool --chip esp32p4 -p PORT -b 460800 write-flash \
+          --flash-mode dio --flash-freq 80m --flash-size 32MB 0x0 build_050/firmware.bin
+
+Release images (e.g. ``CS-ESP32P4-FW-050-V1.0.bin`` with matching SHA256 checksums) are flashed the same way at offset ``0x0``.
+
+Using a Component in Your Own Project
+-------------------------------------
+
+1. Copy ``components/p4_board`` and the component(s) you need (plus any dependencies listed in their ``CMakeLists.txt``) into your project's ``components/`` directory.
+2. Select your board by adding ``CONFIG_P4_BOARD_050=y``, ``CONFIG_P4_BOARD_070=y``, or ``CONFIG_P4_BOARD_101=y`` to ``sdkconfig.defaults``, or choosing it in ``menuconfig``.
+3. Add the components to ``REQUIRES`` in your ``main/CMakeLists.txt``, and append any required ``sdkconfig.defaults`` entries listed in each section (for example ``components/p4_wifi/sdkconfig.defaults.fragment``).
+4. Create the shared **I2C0 bus** (SDA ``GPIO7``, SCL ``GPIO8``) once and pass it to the components that need it. On the 7" board, call ``p4_io_expander_init(bus)`` before other components (``p4_lvgl_start()`` does this automatically).
+
+.. code-block:: c
+
+   #include "driver/i2c_master.h"
+   #include "p4_lvgl.h"
+   #include "p4_rtc.h"
+
+   void app_main(void)
+   {
+       const i2c_master_bus_config_t bus_config = {
+           .i2c_port = I2C_NUM_0,
+           .sda_io_num = GPIO_NUM_7,
+           .scl_io_num = GPIO_NUM_8,
+           .clk_source = I2C_CLK_SRC_DEFAULT,
+           .glitch_ignore_cnt = 7,
+           .flags.enable_internal_pullup = true,
+       };
+       i2c_master_bus_handle_t bus;
+       ESP_ERROR_CHECK(i2c_new_master_bus(&bus_config, &bus));
+
+       p4_lvgl_handle_t gui;
+       ESP_ERROR_CHECK(p4_lvgl_start(bus, &gui));  // display + touch + LVGL
+
+       p4_rtc_handle_t rtc;
+       ESP_ERROR_CHECK(p4_rtc_new(bus, &rtc));     // same I2C bus
+   }
+
+:pagebreak:`True`

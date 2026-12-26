@@ -1,0 +1,118 @@
+.. _esp32p4_sw_rtc:
+
+Real-Time Clock (``p4_rtc``)
+----------------------------
+
+**Supported Devices:** EPC-ESP32P4-050 (5"), EPC-ESP32P4-070 (7"), AIO-ESP32P4-101 (10.1")
+
+Drives the Epson RX-8025T RTC on shared I2C0 (the older RX-8025SA/NB is also detected and supported). A backup supercapacitor keeps the clock running when power is removed; the 7" and 10.1" boards also support an optional CR1220 or ML1220 coin cell. The ``/INT`` pin can wake the ESP32-P4 from deep sleep.
+
+.. list-table:: RTC Hardware
+   :align: center
+   :width: 100%
+   :widths: 36 40 24
+   :header-rows: 1
+
+   * - Item
+     - Value
+     - Macro
+   * - Chip
+     - Epson RX-8025T (or RX-8025SA/NB)
+     - —
+   * - I2C bus & address
+     - I2C0 (SDA GPIO7, SCL GPIO8), ``0x32``
+     - ``P4_RTC_I2C_ADDRESS``
+   * - ``/INT`` (open-drain, active low)
+     - GPIO0
+     - ``P4_BOARD_RTC_INT_GPIO``
+   * - Default backup
+     - Supercapacitor (all boards)
+     - —
+   * - Optional coin cell
+     - CR1220 or ML1220 (7" and 10.1" only)
+     - —
+
+.. list-table:: ``p4_rtc`` API
+   :align: center
+   :width: 100%
+   :widths: 46 54
+   :header-rows: 1
+
+   * - Function
+     - Purpose
+   * - ``p4_rtc_new(bus, &rtc)``
+     - Attach to the RTC without modifying the time
+   * - ``p4_rtc_get_status(rtc, &status)``
+     - Check ``status.valid`` (false if backup power was lost)
+   * - ``p4_rtc_get_datetime(rtc, &dt)``
+     - Read calendar date and time
+   * - ``p4_rtc_set_datetime(rtc, &dt)``
+     - Write 24-hour date/time (2000–2099), read back to verify
+   * - ``p4_rtc_start_wakeup_timer(rtc, s)``
+     - Pull ``/INT`` low after ``s`` seconds (1–4095, repeats)
+   * - ``p4_rtc_stop_wakeup_timer(rtc, &fired)``
+     - Stop the wake-up timer and release ``/INT``
+   * - ``p4_rtc_get_model(rtc)``
+     - Report detected chip variant (T vs SA/NB)
+   * - ``p4_rtc_del(rtc)``
+     - Detach from the I2C bus
+
+**Example** (``CMakeLists.txt``: ``REQUIRES p4_rtc``):
+
+.. code-block:: c
+
+   #include "p4_rtc.h"
+
+   // bus: shared I2C0 master bus handle created once in app_main
+   p4_rtc_handle_t rtc;
+   ESP_ERROR_CHECK(p4_rtc_new(bus, &rtc));
+
+   p4_rtc_status_t status;
+   ESP_ERROR_CHECK(p4_rtc_get_status(rtc, &status));
+   if (!status.valid) {  // backup ran out: initialize time first
+       const p4_rtc_datetime_t t = {
+           .year = 2026, .month = 1, .day = 1, .hour = 12, .minute = 0, .second = 0,
+       };
+       ESP_ERROR_CHECK(p4_rtc_set_datetime(rtc, &t));
+   }
+
+   p4_rtc_datetime_t now;
+   ESP_ERROR_CHECK(p4_rtc_get_datetime(rtc, &now));
+   printf("%04u-%02u-%02u %02u:%02u:%02u\n",
+          now.year, now.month, now.day, now.hour, now.minute, now.second);
+
+**Wake from deep sleep:**
+
+.. code-block:: c
+
+   #include "driver/rtc_io.h"
+   #include "esp_sleep.h"
+   #include "p4_rtc.h"
+
+   // At startup: if the RTC woke the chip, release /INT (timer repeats until stopped).
+   if (esp_sleep_get_wakeup_causes() & BIT(ESP_SLEEP_WAKEUP_EXT1)) {
+       p4_rtc_stop_wakeup_timer(rtc, NULL);
+   }
+
+   // Sleep for 60 s.
+   ESP_ERROR_CHECK(p4_rtc_start_wakeup_timer(rtc, 60));
+   esp_sleep_enable_ext1_wakeup_io(BIT64(GPIO_NUM_0), ESP_EXT1_WAKEUP_ANY_LOW);
+   rtc_gpio_pulldown_dis(GPIO_NUM_0);
+   rtc_gpio_pullup_en(GPIO_NUM_0);  // /INT is open-drain
+   esp_deep_sleep_start();          // wakes with a reset
+
+**Backup retention check:**
+
+1. Set the time via the Showcase app (or ``p4_rtc_set_datetime()``).
+2. Power off the board for a minute (or longer).
+3. Power back on and verify that the clock advanced while unpowered.
+
+**Notes:**
+
+- Always check ``status.valid``: if the backup depleted or the oscillator stopped, ``p4_rtc_get_datetime()`` returns ``ESP_ERR_INVALID_STATE`` until ``p4_rtc_set_datetime()`` clears it.
+- ``p4_rtc_set_datetime()`` computes ``weekday`` automatically (``0`` = Sunday; input ``weekday`` is ignored) and verifies the write by reading it back.
+- The RTC stores calendar time only (no time zone). Using UTC is recommended; :ref:`p4_time_sync <esp32p4_sw_time_sync>` stores UTC.
+- The older RX-8025SA/NB variant lacks the wake-up timer and returns ``ESP_ERR_NOT_SUPPORTED`` for timer calls.
+- All calls are mutex-protected. Call ``p4_rtc_del()`` before deleting the I2C bus.
+
+:pagebreak:`True`
