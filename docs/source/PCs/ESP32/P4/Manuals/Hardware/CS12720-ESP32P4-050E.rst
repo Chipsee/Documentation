@@ -103,6 +103,8 @@
 
 .. include:: Resources/software_source_post
 
+.. include:: Resources/faq
+
 .. include:: Resources/ordering
 
 .. include:: Resources/HW_features

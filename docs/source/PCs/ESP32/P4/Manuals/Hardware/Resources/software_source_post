@@ -16,7 +16,7 @@
      - GPS/GNSS location
      - NTP time sync
    * - Camera & face detection (if applicable)
+     - LVGL 9
      - And more
-     -
 
 The source code documents the exact ESP32-P4 IO pins and I2C addresses used by each peripheral, along with working examples in our firmware. You can refer to it to write your own app manually or with the help of a capable AI coding agent.
